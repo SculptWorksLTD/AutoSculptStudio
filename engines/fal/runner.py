@@ -60,7 +60,7 @@ def download(url, dest):
             if not chunk:
                 break
             f.write(chunk)
-MODELS = {'trellis2': {'name': 'TRELLIS 2', 'endpoint': 'fal-ai/trellis-2', 'images': 'image_url', 'max': 1, 'params': {'resolution': 1024}, 'output': ('model_glb',)}, 'hunyuan': {'name': 'Hunyuan 3D', 'endpoint': 'fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d', 'images': 'input_image_url', 'max': 1, 'params': {'enable_geometry': True}, 'output': ('model_glb',)}, 'rodin': {'name': 'Rodin', 'endpoint': 'fal-ai/hyper3d/rodin/v2.5', 'images': 'image_urls', 'max': 5, 'params': {'geometry_file_format': 'glb', 'material': 'None', 'tier': 'High'}, 'output': ('model_mesh',)}}
+MODELS = {'trellis2': {'name': 'TRELLIS 2', 'endpoint': 'fal-ai/trellis-2', 'images': 'image_url', 'max': 1, 'params': {'resolution': 1024}, 'output': ('model_glb',)}, 'hunyuan': {'name': 'Hunyuan 3D', 'endpoint': 'fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d', 'images': 'input_image_url', 'max': 1, 'params': {'enable_geometry': True}, 'output': ('model_glb',)}, 'hitem3d': {'name': 'Hitem3D', 'endpoint': 'hitem3d/hi3d/image-to-3d', 'images': 'image_url', 'max': 1, 'params': {'model': 'hitem3dv2.1', 'resolution': '1536fast', 'enable_texture': False, 'face_count': 200000, 'export_format': 'glb'}, 'output': ('model_mesh',)}, 'rodin': {'name': 'Rodin', 'endpoint': 'fal-ai/hyper3d/rodin/v2.5', 'images': 'image_urls', 'max': 5, 'params': {'geometry_file_format': 'glb', 'material': 'None', 'tier': 'High'}, 'output': ('model_mesh',)}}
 
 def main():
     ap = argparse.ArgumentParser()

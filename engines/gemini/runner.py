@@ -348,6 +348,7 @@ def main():
     ap.add_argument('--lang', default='en')
     ap.add_argument('--symmetric', default='0')
     ap.add_argument('--pet', default='0')
+    ap.add_argument('--refkind', default='')
     ap.add_argument('--work', default='.')
     a = ap.parse_args()
     key = os.environ.get('AUTOSCULPT_API_KEY', '')
@@ -361,7 +362,8 @@ def main():
                 raise Fail('Write a description of the subject')
             if a.task == 'prompt':
                 say('PROGRESS', '0.1', '{service} is writing the prompt', service=SERVICE)
-                extra = ' ' + P['pet_subject'] if a.pet == '1' else ''
+                kind = a.refkind if a.refkind in ('person', 'sketch') else 'pet'
+                extra = ' ' + P[kind + '_subject'] if a.pet == '1' or a.refkind in ('person', 'sketch') else ''
                 if a.symmetric == 'auto':
                     reply = ask_text(key, text_body(P['subject'] + extra + ' ' + P['subject_auto'], 'DESCRIPTION:\n' + text))
                     m = re.match('\\s*\\**\\s*SYMMETRIC\\s*:\\s*\\**\\s*(yes|no)\\b\\**', reply, re.I)
@@ -438,7 +440,7 @@ def main():
                 with open(rp, 'rb') as f:
                     refs.append(f.read())
             if refs:
-                prompt = P['pet'] + '\n\n' + prompt
+                prompt = P['ref_' + a.refkind if a.refkind in ('person', 'sketch') else 'pet'] + '\n\n' + prompt
             say('PROGRESS', '0.05', '{service} is drawing the pictures', service=SERVICE)
             done = [0]
 

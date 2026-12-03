@@ -765,7 +765,7 @@ def install_engine(job, spec):
     job.update(1, 'Engine installed')
     job.result = {'engine': eid}
 
-def run_text2image(job, spec, prompt, lang, count, options, reference=None, refs=None):
+def run_text2image(job, spec, prompt, lang, count, options, reference=None, refs=None, refkind=''):
     out = job.dir / 'images'
     pf = job.dir / 'prompt.txt'
     pf.write_text(prompt, encoding='utf-8')
@@ -791,6 +791,8 @@ def run_text2image(job, spec, prompt, lang, count, options, reference=None, refs
         rp = job.dir / f'ref{i + 1}.jpg'
         rp.write_bytes(data)
         cmd += ['--ref', rp]
+    if refs and refkind in ('person', 'sketch'):
+        cmd += ['--refkind', refkind]
     for o in spec.get('options', []):
         if o['id'] in options:
             cmd += ['--' + o['id'], str(options[o['id']])]
@@ -836,7 +838,7 @@ def run_speech2text(job, spec, wav, lang):
         raise UserError('The engine stopped: {detail}', detail='-')
     job.result = {'text': out.read_text(encoding='utf-8').strip()}
 
-def run_text2text(job, spec, task, text, context, symmetric=False, pet=False):
+def run_text2text(job, spec, task, text, context, symmetric=False, pet=False, refkind=''):
     key = load_keys().get(spec.get('key_engine', spec['id']))
     if not key:
         raise UserError('No API key for {name}: add it in Tools → Engines and online services', name=spec['name'])
@@ -850,6 +852,8 @@ def run_text2text(job, spec, task, text, context, symmetric=False, pet=False):
         cmd += ['--symmetric', 'auto' if symmetric == 'auto' else '1']
     if pet:
         cmd += ['--pet', '1']
+    if refkind in ('person', 'sketch'):
+        cmd += ['--refkind', refkind]
     errors = []
     rc = stream(job, cmd, env={'AUTOSCULPT_API_KEY': key}, on_line=lambda l: parse_runner_line(job, l, errors))
     if job.cancelled:
@@ -1523,7 +1527,7 @@ class Handler(BaseHTTPRequestHandler):
                     except Exception:
                         return self.send_json({'error': 'invalid image'}, 400)
                 job = Job('text2image', 'Description to pictures')
-                run_job(job, lambda j: run_text2image(j, spec, prompt, str(b.get('lang') or 'en')[:5], max(1, min(int(b.get('count') or 4), 6)), b.get('options') or {}, refs=refs))
+                run_job(job, lambda j: run_text2image(j, spec, prompt, str(b.get('lang') or 'en')[:5], max(1, min(int(b.get('count') or 4), 6)), b.get('options') or {}, refs=refs, refkind=str(b.get('refkind') or '')))
                 return self.send_json(job.as_dict())
             if path == '/api/multiview':
                 spec = engine_specs().get(b.get('engine') or '')
@@ -1552,7 +1556,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json({'error': 'Write a description of the subject'}, 400)
                 context = str(b.get('context') or '')[:60000] if task == 'metalwork' else ''
                 job = Job('text2text', 'Description to text')
-                run_job(job, lambda j: run_text2text(j, spec, task, text, context, symmetric='auto' if b.get('symmetric') in (None, 'auto') else bool(b.get('symmetric')), pet=bool(b.get('pet'))))
+                run_job(job, lambda j: run_text2text(j, spec, task, text, context, symmetric='auto' if b.get('symmetric') in (None, 'auto') else bool(b.get('symmetric')), pet=bool(b.get('pet')), refkind=str(b.get('refkind') or '')))
                 return self.send_json(job.as_dict())
             if path == '/api/speech2text':
                 spec = engine_specs().get(b.get('engine') or '')
@@ -1611,6 +1615,10 @@ class Handler(BaseHTTPRequestHandler):
                         meta['title'] = str(b.get('title') or '')[:120]
                     if isinstance(b.get('rot'), list) and len(b['rot']) == 3:
                         meta['rot'] = [int(v) % 4 for v in b['rot']]
+                    if isinstance(b.get('tags'), list):
+                        meta['tags'] = sorted({str(t).strip()[:30] for t in b['tags'] if str(t).strip()})[:20]
+                    if 'fav' in b:
+                        meta['fav'] = bool(b.get('fav'))
                     (d / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
                 return self.send_json({'ok': True})
             if path == '/api/phone/enable':
@@ -2051,7 +2059,9 @@ def models_save(b):
         shutil.copyfile(src, d / ('model' + ext))
     else:
         (d / ('model' + ext)).write_bytes(base64.b64decode(b.get('b64') or ''))
-    meta = {k: b.get(k) for k in ('title', 'prompt', 'engine', 'source', 'request', 'faces') if b.get(k) is not None}
+    meta = {k: b.get(k) for k in ('title', 'prompt', 'engine', 'source', 'request', 'faces', 'consent') if b.get(k) is not None}
+    if isinstance(b.get('score'), (int, float)) and 0 <= b['score'] <= 1:
+        meta['score'] = round(float(b['score']), 3)
     meta['created'] = time.strftime('%Y-%m-%d %H:%M')
     pics = []
     for i, uri in enumerate((b.get('pictures') or [])[:4]):

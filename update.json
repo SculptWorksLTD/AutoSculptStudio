@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.12",
-  "notes": "New: «Your pet in steel» — from 1 to 4 photos of a dog, a cat, a horse or another animal, the sculpture of that animal, in the pose you choose. Long descriptions are no longer cut short.",
+  "latest": "1.0.15",
+  "notes": "Tags, favourites and search for the models; two models side by side; faceted preview with a first price; retouch brush; styles and saved prompts; cost before starting; photo guide; models from a video, a sketch or a PDF; notices on the phone; a new online engine for clean shapes.",
   "notes_i18n": {
-    "en": "New: «Your pet in steel» — from 1 to 4 photos of a dog, a cat, a horse or another animal, the sculpture of that animal, in the pose you choose. Long descriptions are no longer cut short.",
-    "it": "Novità: «Il tuo animale in acciaio» — da 1 a 4 foto di un cane, un gatto, un cavallo o un altro animale, la scultura di quell'animale nella posa che scegli. Le descrizioni lunghe non vengono più troncate.",
-    "de": "Neu: «Dein Haustier aus Stahl» — aus 1 bis 4 Fotos eines Hundes, einer Katze, eines Pferdes oder eines anderen Tieres die Skulptur dieses Tieres in der gewählten Pose. Lange Beschreibungen werden nicht mehr abgeschnitten.",
-    "fr": "Nouveau : « Votre animal en acier » — à partir de 1 à 4 photos d'un chien, d'un chat, d'un cheval ou d'un autre animal, la sculpture de cet animal dans la pose choisie. Les longues descriptions ne sont plus coupées.",
-    "es": "Novedad: «Tu mascota en acero» — de 1 a 4 fotos de un perro, un gato, un caballo u otro animal, la escultura de ese animal en la pose que elijas. Las descripciones largas ya no se cortan.",
-    "pt": "Novidade: «O seu animal em aço» — de 1 a 4 fotos de um cão, um gato, um cavalo ou outro animal, a escultura desse animal na pose que escolher. As descrições longas já não são cortadas.",
-    "ja": "新機能：「あなたのペットを鋼で」— 犬・猫・馬などの写真 1〜4 枚から、選んだポーズでその動物の彫刻を作ります。長い説明が途中で切れなくなりました。"
+    "it": "Etichette, preferiti e ricerca dei modelli; confronto di due modelli affiancati; anteprima sfaccettata con un primo prezzo; pennello per ritoccare; stili e prompt salvati; costo prima di partire; guida alle foto; modelli da un video, da uno schizzo o da un PDF; avvisi sul telefono; un nuovo motore online per forme pulite.",
+    "en": "Tags, favourites and search for the models; two models side by side; faceted preview with a first price; retouch brush; styles and saved prompts; cost before starting; photo guide; models from a video, a sketch or a PDF; notices on the phone; a new online engine for clean shapes.",
+    "de": "Schlagwörter, Favoriten und Suche für die Modelle; zwei Modelle nebeneinander; facettierte Vorschau mit erstem Preis; Retuschierpinsel; Stile und gespeicherte Prompts; Kosten vor dem Start; Fotoanleitung; Modelle aus einem Video, einer Skizze oder einem PDF; Hinweise auf dem Telefon; ein neuer Online-Motor für saubere Formen.",
+    "fr": "Étiquettes, favoris et recherche des modèles ; deux modèles côte à côte ; aperçu à facettes avec un premier prix ; pinceau de retouche ; styles et prompts enregistrés ; coût avant de commencer ; guide photo ; modèles depuis une vidéo, un croquis ou un PDF ; notifications sur le téléphone ; un nouveau moteur en ligne pour des formes nettes.",
+    "es": "Etiquetas, favoritos y búsqueda de modelos; dos modelos lado a lado; vista facetada con un primer precio; pincel de retoque; estilos y prompts guardados; coste antes de empezar; guía de fotos; modelos desde un vídeo, un boceto o un PDF; avisos en el teléfono; un nuevo motor en línea para formas limpias.",
+    "pt": "Etiquetas, favoritos e busca dos modelos; dois modelos lado a lado; prévia facetada com um primeiro preço; pincel de retoque; estilos e prompts salvos; custo antes de começar; guia de fotos; modelos a partir de um vídeo, um esboço ou um PDF; avisos no telefone; um novo motor online para formas limpas.",
+    "ja": "モデルのタグ・お気に入り・検索、2つのモデルの並べて比較、最初の価格付きの多面体プレビュー、レタッチブラシ、スタイルと保存したプロンプト、開始前の費用表示、写真ガイド、動画・スケッチ・PDFからのモデル作成、スマートフォンへの通知、きれいな形のための新しいオンラインエンジン。"
   },
   "history": [
+    {
+      "date": "2026-12-03T15:48:31Z",
+      "version": "1.0.15",
+      "notes": {
+        "it": "Etichette, preferiti e ricerca dei modelli; confronto di due modelli affiancati; anteprima sfaccettata con un primo prezzo; pennello per ritoccare; stili e prompt salvati; costo prima di partire; guida alle foto; modelli da un video, da uno schizzo o da un PDF; avvisi sul telefono; un nuovo motore online per forme pulite.",
+        "en": "Tags, favourites and search for the models; two models side by side; faceted preview with a first price; retouch brush; styles and saved prompts; cost before starting; photo guide; models from a video, a sketch or a PDF; notices on the phone; a new online engine for clean shapes.",
+        "de": "Schlagwörter, Favoriten und Suche für die Modelle; zwei Modelle nebeneinander; facettierte Vorschau mit erstem Preis; Retuschierpinsel; Stile und gespeicherte Prompts; Kosten vor dem Start; Fotoanleitung; Modelle aus einem Video, einer Skizze oder einem PDF; Hinweise auf dem Telefon; ein neuer Online-Motor für saubere Formen.",
+        "fr": "Étiquettes, favoris et recherche des modèles ; deux modèles côte à côte ; aperçu à facettes avec un premier prix ; pinceau de retouche ; styles et prompts enregistrés ; coût avant de commencer ; guide photo ; modèles depuis une vidéo, un croquis ou un PDF ; notifications sur le téléphone ; un nouveau moteur en ligne pour des formes nettes.",
+        "es": "Etiquetas, favoritos y búsqueda de modelos; dos modelos lado a lado; vista facetada con un primer precio; pincel de retoque; estilos y prompts guardados; coste antes de empezar; guía de fotos; modelos desde un vídeo, un boceto o un PDF; avisos en el teléfono; un nuevo motor en línea para formas limpias.",
+        "pt": "Etiquetas, favoritos e busca dos modelos; dois modelos lado a lado; prévia facetada com um primeiro preço; pincel de retoque; estilos e prompts salvos; custo antes de começar; guia de fotos; modelos a partir de um vídeo, um esboço ou um PDF; avisos no telefone; um novo motor online para formas limpas.",
+        "ja": "モデルのタグ・お気に入り・検索、2つのモデルの並べて比較、最初の価格付きの多面体プレビュー、レタッチブラシ、スタイルと保存したプロンプト、開始前の費用表示、写真ガイド、動画・スケッチ・PDFからのモデル作成、スマートフォンへの通知、きれいな形のための新しいオンラインエンジン。"
+      }
+    },
     {
       "date": "2026-11-27T19:10:39Z",
       "version": "1.0.12",
@@ -209,62 +222,62 @@
     }
   ],
   "ui": {
-    "version": "1.0.12",
+    "version": "1.0.15",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "bb35ba9740effbf908b3b3ab1175d9b57867c99779c8f0f16fb0f42a5744bbe4"
+        "sha256": "705112c90d839fca2f2f7d19de2314c7ad1f30772e85526226949c2ca5d9efe6"
       }
     ]
   },
   "app": {
-    "version": "1.0.7",
+    "version": "1.0.9",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "0beaa9bd628e1268c596fc894764e7f0bb63eddcca2e15d353d1d50d44f7aa75"
+        "sha256": "118cb1a1584a5157d2dee3406a64b13a24a23f258aaf612b00b50793394c03c5"
       }
     ]
   },
   "engines": [
     {
       "id": "fal",
-      "name": "fal.ai (TRELLIS 2 · Hunyuan 3D · Rodin)",
-      "version": "1.0.0",
+      "name": "fal.ai (TRELLIS 2 · Hunyuan 3D · Hitem3D · Rodin)",
+      "version": "1.0.1",
       "files": [
         {
           "path": "engine.json",
           "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/engines/fal/engine.json",
-          "sha256": "ef893db7e55f8bd8152a5a744b9de4a9ba637a3d3eeb19a771ca2a029b69a25d"
+          "sha256": "e7e05bf6b2814cd88d39601c0ef6620ae5bb1ce47129986222bbda825446949f"
         },
         {
           "path": "runner.py",
           "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/engines/fal/runner.py",
-          "sha256": "bb5de0fc12a561f38712636de2be5462f620420595a9b49446e4b8faf46b87b4"
+          "sha256": "a8462979c4d1b2a21d3ababcc66504fb92b790748a4607559131d4b3bd9bf8f7"
         }
       ]
     },
     {
       "id": "gemini",
       "name": "Google Gemini",
-      "version": "1.1.5",
+      "version": "1.1.6",
       "files": [
         {
           "path": "engine.json",
           "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/engines/gemini/engine.json",
-          "sha256": "88fba5698c24840937ce39d234d607aa2642d2a39140bff19159c770654fdae2"
+          "sha256": "f63b7bce7915cddf2745be449992177b4cf45a87c0610d97b8b6cc196699cc25"
         },
         {
           "path": "runner.py",
           "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/engines/gemini/runner.py",
-          "sha256": "8e98616bc1b38a917bbc1e79dc77518b9293215f3bf793ef6951c9398fedd81e"
+          "sha256": "482cba62ed3f918b2a6bda6f14ce5337063dcb6bc09fddda51de208ce02a8b37"
         },
         {
           "path": "prompts.json",
           "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/engines/gemini/prompts.json",
-          "sha256": "1eb8d4b2ebefead26bd97050d0730740624d087021f8e40aba56d568aea42d2d"
+          "sha256": "40220ae6a9e0c59d2028f5ebb57c874590af5af78e2c382f94770483ef365ed0"
         }
       ]
     },
