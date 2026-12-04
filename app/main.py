@@ -297,6 +297,8 @@ def platform_allows(spec):
     only, hide = (spec.get('only'), spec.get('hide_on'))
     if only == 'apple_chip' and (not APPLE_CHIP) or (only == 'nvidia' and (not nvidia_card())):
         return False
+    if hide == 'intel_mac' and IS_MAC and (not APPLE_CHIP):
+        return False
     if hide == 'apple_chip' and APPLE_CHIP or (hide == 'apple_chip_or_nvidia' and (APPLE_CHIP or nvidia_card())):
         return False
     return True
@@ -1360,6 +1362,14 @@ class Handler(BaseHTTPRequestHandler):
                     f = base / rel
                     if f.is_file():
                         ctype = 'text/javascript' if f.suffix in ('.js', '.mjs') else None
+                        if ctype and rel.parts[:3] == ('vendor', 'three', 'examples'):
+                            body = re.sub('(\\bfrom\\s*|\\bimport\\s*\\(\\s*|\\bimport\\s+)([\'"])three\\2', lambda m: m.group(1) + m.group(2) + '/vendor/three/build/three.module.js' + m.group(2), f.read_text(encoding='utf-8')).encode('utf-8')
+                            self.send_response(200)
+                            self.send_header('Content-Type', 'text/javascript; charset=utf-8')
+                            self.send_header('Content-Length', str(len(body)))
+                            self.end_headers()
+                            self.wfile.write(body)
+                            return
                         return self.send_file(f, ctype)
                 return self.send_error(404)
             m = re.match('^/model-thumb/([0-9a-f-]{10,40})\\.jpg$', path)

@@ -6,7 +6,7 @@
   <conclusion file="conclusion.html" mime-type="text/html"/>
   <options customize="never" require-scripts="false" hostArchitectures="@ARCH@"/>
   <domains enable_localSystem="true"/>
-  <volume-check><allowed-os-versions><os-version min="12.0"/></allowed-os-versions></volume-check>
+  <volume-check><allowed-os-versions><os-version min="@MINOS@"/></allowed-os-versions></volume-check>
   <choices-outline><line choice="default"><line choice="app"/></line></choices-outline>
   <choice id="default"/>
   <choice id="app" visible="false"><pkg-ref id="it.migliorati.autosculptstudio"/></choice>

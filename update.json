@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.15",
-  "notes": "Tags, favourites and search for the models; two models side by side; faceted preview with a first price; retouch brush; styles and saved prompts; cost before starting; photo guide; models from a video, a sketch or a PDF; notices on the phone; a new online engine for clean shapes.",
+  "latest": "1.0.16",
+  "notes": "AutoSculpt Studio now also runs on Macs with an Intel processor, from macOS 10.15 Catalina on, with the online services: there is a dedicated installer on the download page.",
   "notes_i18n": {
-    "it": "Etichette, preferiti e ricerca dei modelli; confronto di due modelli affiancati; anteprima sfaccettata con un primo prezzo; pennello per ritoccare; stili e prompt salvati; costo prima di partire; guida alle foto; modelli da un video, da uno schizzo o da un PDF; avvisi sul telefono; un nuovo motore online per forme pulite.",
-    "en": "Tags, favourites and search for the models; two models side by side; faceted preview with a first price; retouch brush; styles and saved prompts; cost before starting; photo guide; models from a video, a sketch or a PDF; notices on the phone; a new online engine for clean shapes.",
-    "de": "Schlagwörter, Favoriten und Suche für die Modelle; zwei Modelle nebeneinander; facettierte Vorschau mit erstem Preis; Retuschierpinsel; Stile und gespeicherte Prompts; Kosten vor dem Start; Fotoanleitung; Modelle aus einem Video, einer Skizze oder einem PDF; Hinweise auf dem Telefon; ein neuer Online-Motor für saubere Formen.",
-    "fr": "Étiquettes, favoris et recherche des modèles ; deux modèles côte à côte ; aperçu à facettes avec un premier prix ; pinceau de retouche ; styles et prompts enregistrés ; coût avant de commencer ; guide photo ; modèles depuis une vidéo, un croquis ou un PDF ; notifications sur le téléphone ; un nouveau moteur en ligne pour des formes nettes.",
-    "es": "Etiquetas, favoritos y búsqueda de modelos; dos modelos lado a lado; vista facetada con un primer precio; pincel de retoque; estilos y prompts guardados; coste antes de empezar; guía de fotos; modelos desde un vídeo, un boceto o un PDF; avisos en el teléfono; un nuevo motor en línea para formas limpias.",
-    "pt": "Etiquetas, favoritos e busca dos modelos; dois modelos lado a lado; prévia facetada com um primeiro preço; pincel de retoque; estilos e prompts salvos; custo antes de começar; guia de fotos; modelos a partir de um vídeo, um esboço ou um PDF; avisos no telefone; um novo motor online para formas limpas.",
-    "ja": "モデルのタグ・お気に入り・検索、2つのモデルの並べて比較、最初の価格付きの多面体プレビュー、レタッチブラシ、スタイルと保存したプロンプト、開始前の費用表示、写真ガイド、動画・スケッチ・PDFからのモデル作成、スマートフォンへの通知、きれいな形のための新しいオンラインエンジン。"
+    "it": "AutoSculpt Studio funziona anche sui Mac con processore Intel, da macOS 10.15 Catalina in poi, con i servizi online: c'è un installer apposta nella pagina dei download.",
+    "en": "AutoSculpt Studio now also runs on Macs with an Intel processor, from macOS 10.15 Catalina on, with the online services: there is a dedicated installer on the download page.",
+    "de": "AutoSculpt Studio läuft jetzt auch auf Macs mit Intel-Prozessor ab macOS 10.15 Catalina, mit den Online-Diensten: auf der Download-Seite gibt es ein eigenes Installationsprogramm.",
+    "fr": "AutoSculpt Studio fonctionne aussi sur les Mac à processeur Intel, à partir de macOS 10.15 Catalina, avec les services en ligne : un installeur dédié est sur la page de téléchargement.",
+    "es": "AutoSculpt Studio ahora también funciona en Mac con procesador Intel, desde macOS 10.15 Catalina, con los servicios en línea: hay un instalador propio en la página de descargas.",
+    "pt": "O AutoSculpt Studio agora também funciona em Macs com processador Intel, a partir do macOS 10.15 Catalina, com os serviços online: há um instalador próprio na página de downloads.",
+    "ja": "AutoSculpt Studio は Intel プロセッサ搭載の Mac（macOS 10.15 Catalina 以降）でもオンラインサービスで動作するようになりました。ダウンロードページに専用のインストーラーがあります。"
   },
   "history": [
+    {
+      "date": "2026-12-04T12:54:56Z",
+      "version": "1.0.16",
+      "notes": {
+        "it": "AutoSculpt Studio funziona anche sui Mac con processore Intel, da macOS 10.15 Catalina in poi, con i servizi online: c'è un installer apposta nella pagina dei download.",
+        "en": "AutoSculpt Studio now also runs on Macs with an Intel processor, from macOS 10.15 Catalina on, with the online services: there is a dedicated installer on the download page.",
+        "de": "AutoSculpt Studio läuft jetzt auch auf Macs mit Intel-Prozessor ab macOS 10.15 Catalina, mit den Online-Diensten: auf der Download-Seite gibt es ein eigenes Installationsprogramm.",
+        "fr": "AutoSculpt Studio fonctionne aussi sur les Mac à processeur Intel, à partir de macOS 10.15 Catalina, avec les services en ligne : un installeur dédié est sur la page de téléchargement.",
+        "es": "AutoSculpt Studio ahora también funciona en Mac con procesador Intel, desde macOS 10.15 Catalina, con los servicios en línea: hay un instalador propio en la página de descargas.",
+        "pt": "O AutoSculpt Studio agora também funciona em Macs com processador Intel, a partir do macOS 10.15 Catalina, com os serviços online: há um instalador próprio na página de downloads.",
+        "ja": "AutoSculpt Studio は Intel プロセッサ搭載の Mac（macOS 10.15 Catalina 以降）でもオンラインサービスで動作するようになりました。ダウンロードページに専用のインストーラーがあります。"
+      }
+    },
     {
       "date": "2026-12-03T15:48:31Z",
       "version": "1.0.15",
@@ -222,22 +235,22 @@
     }
   ],
   "ui": {
-    "version": "1.0.15",
+    "version": "1.0.16",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "705112c90d839fca2f2f7d19de2314c7ad1f30772e85526226949c2ca5d9efe6"
+        "sha256": "09446b8cedfc4c88a14721db87481c7e5768cb4e082bbc851ea46d6c5a8fff59"
       }
     ]
   },
   "app": {
-    "version": "1.0.9",
+    "version": "1.0.10",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "118cb1a1584a5157d2dee3406a64b13a24a23f258aaf612b00b50793394c03c5"
+        "sha256": "95deb5708d2879a173344424a33c98bb94f9b4d4b7a435ebd48594e8a62833b9"
       }
     ]
   },
@@ -318,19 +331,20 @@
     {
       "id": "triposg",
       "name": "TripoSG",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "files": [
         {
           "path": "engine.json",
           "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/engines/triposg/engine.json",
-          "sha256": "30b0a624b55172a7528be92e6e2360e30b3e18024ee58f97254c1e7a25130f5e"
+          "sha256": "4709f5f55f05cc3cc2d2cceb7f105ce6ed4cda8087cf62801ff71e12d0de825c"
         },
         {
           "path": "runner.py",
           "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/engines/triposg/runner.py",
           "sha256": "0e3ad330f4ad6b847fbe2b5e74732b0f4174d9a8ff2ead1b5b06fc5df073e2c8"
         }
-      ]
+      ],
+      "hide_on": "intel_mac"
     }
   ]
 }

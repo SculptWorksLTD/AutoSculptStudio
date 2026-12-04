@@ -1,7 +1,7 @@
 {
   "id": "triposg",
   "name": "TripoSG",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "install_version": "1.0.0",
   "description": "High-fidelity 3D shapes from a single photo, on this computer: free, offline after installation and much more precise than TripoSR. Slow without an NVIDIA card or an Apple chip.",
   "license": "MIT, commercial use allowed (VAST AI Research)",
@@ -113,5 +113,6 @@
       ]
     }
   ],
-  "order": 80
+  "order": 80,
+  "hide_on": "intel_mac"
 }

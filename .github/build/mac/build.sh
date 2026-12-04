@@ -24,8 +24,8 @@ trap 'printf "\n\033[1;31m✗ Error at line %s: %s\033[0m\n" "$LINENO" "$BASH_CO
 [ "$(uname)" = "Darwin" ] || fail "This script must be run on a Mac."
 ARCH="$(uname -m)"
 case "$ARCH" in
-  arm64) PBS_ARCH="aarch64-apple-darwin"; HOSTARCH="arm64" ;;
-  x86_64) PBS_ARCH="x86_64-apple-darwin"; HOSTARCH="x86_64" ;;
+  arm64) PBS_ARCH="aarch64-apple-darwin"; HOSTARCH="arm64"; MINOS="12.0" ;;
+  x86_64) PBS_ARCH="x86_64-apple-darwin"; HOSTARCH="x86_64"; MINOS="10.15" ;;   # Intel Macs, Catalina included
   *) fail "Unsupported architecture: $ARCH" ;;
 esac
 for t in curl tar pkgbuild productbuild codesign sips iconutil ditto; do command -v $t >/dev/null || fail "Missing system tool: $t"; done
@@ -119,7 +119,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleVersion</key><string>$VERSION</string>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleLocalizations</key><array><string>en</string><string>it</string><string>de</string><string>fr</string><string>es</string><string>pt_BR</string><string>ja</string></array>
-  <key>LSMinimumSystemVersion</key><string>12.0</string>
+  <key>LSMinimumSystemVersion</key><string>$MINOS</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.graphics-design</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSMicrophoneUsageDescription</key><string>AutoSculpt Studio uses the microphone only while you dictate the description of a 3D model.</string>
@@ -147,7 +147,7 @@ cat > "$BUILD/pkg/component.plist" <<CPLIST
 CPLIST
 pkgbuild --root "$BUILD/stage" --component-plist "$BUILD/pkg/component.plist" --identifier "$BUNDLE_ID" \
   --version "$VERSION" --install-location /Applications "$BUILD/pkg/app.pkg"
-sed -e "s/@VERSION@/$VERSION/g" -e "s/@ARCH@/$HOSTARCH/g" "$ROOT/installer/distribution.xml" > "$BUILD/pkg/distribution.xml"
+sed -e "s/@VERSION@/$VERSION/g" -e "s/@ARCH@/$HOSTARCH/g" -e "s/@MINOS@/$MINOS/g" "$ROOT/installer/distribution.xml" > "$BUILD/pkg/distribution.xml"
 OUT="$DIST/AutoSculptStudio-$VERSION.pkg"
 productbuild --distribution "$BUILD/pkg/distribution.xml" --resources "$ROOT/installer" --package-path "$BUILD/pkg" "$OUT"
 rm -rf "$DIST/$APPNAME.app"; ditto "$APP" "$DIST/$APPNAME.app"

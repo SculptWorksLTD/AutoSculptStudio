@@ -15,7 +15,7 @@ Il laboratorio dei modelli 3D per **AutoSculpt 3D**.
 
 **Requisiti:** Mac con macOS 12 o più recente (chip Apple o Intel) oppure Windows 10/11 a 64 bit.
 
-**Download:** [AutoSculpt Studio per Mac](https://github.com/SculptWorksLTD/AutoSculptStudio/raw/main/download/AutoSculptStudio.pkg) · [AutoSculpt Studio per Windows](https://github.com/SculptWorksLTD/AutoSculptStudio/raw/main/download/AutoSculptStudio-Setup.exe)
+**Download:** [AutoSculpt Studio per Mac con chip Apple](https://github.com/SculptWorksLTD/AutoSculptStudio/raw/main/download/AutoSculptStudio.pkg) · [per Mac Intel (da macOS 10.15)](https://github.com/SculptWorksLTD/AutoSculptStudio/raw/main/download/AutoSculptStudio-Intel.pkg) · [AutoSculpt Studio per Windows](https://github.com/SculptWorksLTD/AutoSculptStudio/raw/main/download/AutoSculptStudio-Setup.exe)
 
 Gli aggiornamenti arrivano da soli a ogni avvio.
 
@@ -25,7 +25,7 @@ The 3D-model workshop for **AutoSculpt 3D**: from a typed or dictated descriptio
 
 **Requirements:** Mac with macOS 12 or later (Apple chip or Intel) or 64-bit Windows 10/11.
 
-**Download:** [AutoSculpt Studio for Mac](https://github.com/SculptWorksLTD/AutoSculptStudio/raw/main/download/AutoSculptStudio.pkg) · [AutoSculpt Studio for Windows](https://github.com/SculptWorksLTD/AutoSculptStudio/raw/main/download/AutoSculptStudio-Setup.exe)
+**Download:** [AutoSculpt Studio for Apple-chip Macs](https://github.com/SculptWorksLTD/AutoSculptStudio/raw/main/download/AutoSculptStudio.pkg) · [for Intel Macs (macOS 10.15 or later)](https://github.com/SculptWorksLTD/AutoSculptStudio/raw/main/download/AutoSculptStudio-Intel.pkg) · [AutoSculpt Studio for Windows](https://github.com/SculptWorksLTD/AutoSculptStudio/raw/main/download/AutoSculptStudio-Setup.exe)
 
 ---
 © 2026 Enrico Migliorati. All rights reserved.
