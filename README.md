@@ -1,7 +1,7 @@
 <p align="center"><img src="logo.png" width="160" alt="AutoSculpt Studio"></p>
 
 <h1 align="center">AutoSculpt Studio</h1>
-<p align="center"><i>Dal sogno alla realtà · From dream to reality</i></p>
+<p align="center"><i>Dall'idea alla realtà · From idea to reality</i></p>
 
 ## Italiano
 

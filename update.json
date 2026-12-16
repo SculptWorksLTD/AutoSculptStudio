@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.16",
-  "notes": "AutoSculpt Studio now also runs on Macs with an Intel processor, from macOS 10.15 Catalina on, with the online services: there is a dedicated installer on the download page.",
+  "latest": "1.0.17",
+  "notes": "New motto: «From idea to reality», now the same as the FerroAcciaio logo kit.",
   "notes_i18n": {
-    "it": "AutoSculpt Studio funziona anche sui Mac con processore Intel, da macOS 10.15 Catalina in poi, con i servizi online: c'è un installer apposta nella pagina dei download.",
-    "en": "AutoSculpt Studio now also runs on Macs with an Intel processor, from macOS 10.15 Catalina on, with the online services: there is a dedicated installer on the download page.",
-    "de": "AutoSculpt Studio läuft jetzt auch auf Macs mit Intel-Prozessor ab macOS 10.15 Catalina, mit den Online-Diensten: auf der Download-Seite gibt es ein eigenes Installationsprogramm.",
-    "fr": "AutoSculpt Studio fonctionne aussi sur les Mac à processeur Intel, à partir de macOS 10.15 Catalina, avec les services en ligne : un installeur dédié est sur la page de téléchargement.",
-    "es": "AutoSculpt Studio ahora también funciona en Mac con procesador Intel, desde macOS 10.15 Catalina, con los servicios en línea: hay un instalador propio en la página de descargas.",
-    "pt": "O AutoSculpt Studio agora também funciona em Macs com processador Intel, a partir do macOS 10.15 Catalina, com os serviços online: há um instalador próprio na página de downloads.",
-    "ja": "AutoSculpt Studio は Intel プロセッサ搭載の Mac（macOS 10.15 Catalina 以降）でもオンラインサービスで動作するようになりました。ダウンロードページに専用のインストーラーがあります。"
+    "en": "New motto: «From idea to reality», now the same as the FerroAcciaio logo kit.",
+    "it": "Nuovo motto: «Dall'idea alla realtà», lo stesso del kit del logo di FerroAcciaio.",
+    "de": "Neues Motto: «Von der Idee zur Wirklichkeit», jetzt wie im Logo-Kit von FerroAcciaio.",
+    "fr": "Nouvelle devise : « De l'idée à la réalité », la même que dans le kit du logo FerroAcciaio.",
+    "es": "Nuevo lema: «De la idea a la realidad», el mismo del kit del logotipo de FerroAcciaio.",
+    "pt": "Novo lema: «Da ideia à realidade», o mesmo do kit do logotipo da FerroAcciaio.",
+    "ja": "新しいモットー：「アイデアを現実に」。FerroAcciaioのロゴキットと同じです。"
   },
   "history": [
+    {
+      "date": "2026-12-16T19:28:48Z",
+      "version": "1.0.17",
+      "notes": {
+        "en": "New motto: «From idea to reality», now the same as the FerroAcciaio logo kit.",
+        "it": "Nuovo motto: «Dall'idea alla realtà», lo stesso del kit del logo di FerroAcciaio.",
+        "de": "Neues Motto: «Von der Idee zur Wirklichkeit», jetzt wie im Logo-Kit von FerroAcciaio.",
+        "fr": "Nouvelle devise : « De l'idée à la réalité », la même que dans le kit du logo FerroAcciaio.",
+        "es": "Nuevo lema: «De la idea a la realidad», el mismo del kit del logotipo de FerroAcciaio.",
+        "pt": "Novo lema: «Da ideia à realidade», o mesmo do kit do logotipo da FerroAcciaio.",
+        "ja": "新しいモットー：「アイデアを現実に」。FerroAcciaioのロゴキットと同じです。"
+      }
+    },
     {
       "date": "2026-12-04T12:54:56Z",
       "version": "1.0.16",
@@ -235,12 +248,12 @@
     }
   ],
   "ui": {
-    "version": "1.0.16",
+    "version": "1.0.17",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "09446b8cedfc4c88a14721db87481c7e5768cb4e082bbc851ea46d6c5a8fff59"
+        "sha256": "1e8df4e40e85b7aac65a47666a0a07431cbced6e673492a38b453c4b4acc8cad"
       }
     ]
   },

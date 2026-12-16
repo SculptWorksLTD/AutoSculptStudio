@@ -123,7 +123,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSApplicationCategoryType</key><string>public.app-category.graphics-design</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSMicrophoneUsageDescription</key><string>AutoSculpt Studio uses the microphone only while you dictate the description of a 3D model.</string>
-  <key>NSHumanReadableCopyright</key><string>From dream to reality. © 2026 Enrico Migliorati. All rights reserved.</string>
+  <key>NSHumanReadableCopyright</key><string>From idea to reality. © 2026 Enrico Migliorati. All rights reserved.</string>
   <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
 </dict></plist>
 PLIST
