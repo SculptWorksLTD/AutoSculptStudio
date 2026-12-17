@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.22",
-  "notes": "macOS Catalina: the program now starts (3D view switched on before the page loads).",
+  "latest": "1.0.23",
+  "notes": "More detailed start-up diagnostics for older Macs.",
   "notes_i18n": {
-    "en": "macOS Catalina: the program now starts (3D view switched on before the page loads).",
-    "it": "macOS Catalina: il programma ora parte (vista 3D attivata prima di caricare la pagina).",
-    "de": "macOS Catalina: Das Programm startet jetzt (3D-Ansicht vor dem Laden der Seite eingeschaltet).",
-    "fr": "macOS Catalina : le programme démarre désormais (vue 3D activée avant le chargement de la page).",
-    "es": "macOS Catalina: el programa ya arranca (vista 3D activada antes de cargar la página).",
-    "pt": "macOS Catalina: o programa agora inicia (vista 3D ativada antes de carregar a página).",
-    "ja": "macOS Catalina：プログラムが起動するようになりました（ページの読み込み前に 3D 表示を有効化）。"
+    "en": "More detailed start-up diagnostics for older Macs.",
+    "it": "Diagnosi dell'avvio più dettagliata per i Mac più vecchi.",
+    "de": "Genauere Startdiagnose für ältere Macs.",
+    "fr": "Diagnostic du démarrage plus détaillé pour les Mac plus anciens.",
+    "es": "Diagnóstico del arranque más detallado para los Mac más antiguos.",
+    "pt": "Diagnóstico de inicialização mais detalhado para Macs mais antigos.",
+    "ja": "古い Mac での起動診断をより詳しくしました。"
   },
   "history": [
+    {
+      "date": "2026-12-17T15:28:38Z",
+      "version": "1.0.23",
+      "notes": {
+        "en": "More detailed start-up diagnostics for older Macs.",
+        "it": "Diagnosi dell'avvio più dettagliata per i Mac più vecchi.",
+        "de": "Genauere Startdiagnose für ältere Macs.",
+        "fr": "Diagnostic du démarrage plus détaillé pour les Mac plus anciens.",
+        "es": "Diagnóstico del arranque más detallado para los Mac más antiguos.",
+        "pt": "Diagnóstico de inicialização mais detalhado para Macs mais antigos.",
+        "ja": "古い Mac での起動診断をより詳しくしました。"
+      }
+    },
     {
       "date": "2026-12-17T15:09:04Z",
       "version": "1.0.22",
@@ -313,12 +326,12 @@
     }
   ],
   "ui": {
-    "version": "1.0.22",
+    "version": "1.0.23",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "bcb22a5a262957f1b11581000d05d31ff3599594ee73aed0e9d05cfa946fe8b7"
+        "sha256": "10fefd0e7f8ef65cfb561977a191053b3858fce6f4b4ca8856431b08da4d861c"
       }
     ]
   },
