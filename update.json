@@ -1,28 +1,28 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.23",
-  "notes": "More detailed start-up diagnostics for older Macs.",
+  "latest": "1.0.24",
+  "notes": "Stricter comparison between the model and its pictures: the program now warns you under 70% (it was 55%), so a model of the wrong subject is spotted more easily.",
   "notes_i18n": {
-    "en": "More detailed start-up diagnostics for older Macs.",
-    "it": "Diagnosi dell'avvio più dettagliata per i Mac più vecchi.",
-    "de": "Genauere Startdiagnose für ältere Macs.",
-    "fr": "Diagnostic du démarrage plus détaillé pour les Mac plus anciens.",
-    "es": "Diagnóstico del arranque más detallado para los Mac más antiguos.",
-    "pt": "Diagnóstico de inicialização mais detalhado para Macs mais antigos.",
-    "ja": "古い Mac での起動診断をより詳しくしました。"
+    "en": "Stricter comparison between the model and its pictures: the program now warns you under 70% (it was 55%), so a model of the wrong subject is spotted more easily.",
+    "it": "Confronto più severo tra il modello e le sue immagini: ora il programma avvisa sotto il 70% (prima 55%), così un modello con il soggetto sbagliato si riconosce più facilmente.",
+    "de": "Strengerer Vergleich zwischen Modell und Bildern: Das Programm warnt jetzt unter 70 % (vorher 55 %), so fällt ein Modell mit dem falschen Motiv leichter auf.",
+    "fr": "Comparaison plus stricte entre le modèle et ses images : le programme avertit désormais sous 70 % (55 % auparavant), un modèle du mauvais sujet se repère plus facilement.",
+    "es": "Comparación más estricta entre el modelo y sus imágenes: ahora el programa avisa por debajo del 70 % (antes 55 %), así un modelo del sujeto equivocado se reconoce con más facilidad.",
+    "pt": "Comparação mais rigorosa entre o modelo e as suas imagens: agora o programa avisa abaixo de 70% (antes 55%), e um modelo do assunto errado é percebido com mais facilidade.",
+    "ja": "モデルと元の画像の比較を厳しくしました。一致度が70%未満(以前は55%)で警告するので、違う被写体のモデルに気づきやすくなります。"
   },
   "history": [
     {
-      "date": "2026-12-17T15:28:38Z",
-      "version": "1.0.23",
+      "date": "2026-12-17T15:36:56Z",
+      "version": "1.0.24",
       "notes": {
-        "en": "More detailed start-up diagnostics for older Macs.",
-        "it": "Diagnosi dell'avvio più dettagliata per i Mac più vecchi.",
-        "de": "Genauere Startdiagnose für ältere Macs.",
-        "fr": "Diagnostic du démarrage plus détaillé pour les Mac plus anciens.",
-        "es": "Diagnóstico del arranque más detallado para los Mac más antiguos.",
-        "pt": "Diagnóstico de inicialização mais detalhado para Macs mais antigos.",
-        "ja": "古い Mac での起動診断をより詳しくしました。"
+        "en": "Stricter comparison between the model and its pictures: the program now warns you under 70% (it was 55%), so a model of the wrong subject is spotted more easily.",
+        "it": "Confronto più severo tra il modello e le sue immagini: ora il programma avvisa sotto il 70% (prima 55%), così un modello con il soggetto sbagliato si riconosce più facilmente.",
+        "de": "Strengerer Vergleich zwischen Modell und Bildern: Das Programm warnt jetzt unter 70 % (vorher 55 %), so fällt ein Modell mit dem falschen Motiv leichter auf.",
+        "fr": "Comparaison plus stricte entre le modèle et ses images : le programme avertit désormais sous 70 % (55 % auparavant), un modèle du mauvais sujet se repère plus facilement.",
+        "es": "Comparación más estricta entre el modelo y sus imágenes: ahora el programa avisa por debajo del 70 % (antes 55 %), así un modelo del sujeto equivocado se reconoce con más facilidad.",
+        "pt": "Comparação mais rigorosa entre o modelo e as suas imagens: agora o programa avisa abaixo de 70% (antes 55%), e um modelo do assunto errado é percebido com mais facilidade.",
+        "ja": "モデルと元の画像の比較を厳しくしました。一致度が70%未満(以前は55%)で警告するので、違う被写体のモデルに気づきやすくなります。"
       }
     },
     {
@@ -326,12 +326,12 @@
     }
   ],
   "ui": {
-    "version": "1.0.23",
+    "version": "1.0.24",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "10fefd0e7f8ef65cfb561977a191053b3858fce6f4b4ca8856431b08da4d861c"
+        "sha256": "3a65b4079869e6c5c08124874b4c94cf7654d7b40a2cff8cf054759c5c1209d6"
       }
     ]
   },
