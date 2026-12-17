@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.18",
-  "notes": "If the program cannot start, it now explains why on screen instead of showing a black window.",
+  "latest": "1.0.19",
+  "notes": "Better start-up diagnostics for older Macs (macOS Catalina).",
   "notes_i18n": {
-    "en": "If the program cannot start, it now explains why on screen instead of showing a black window.",
-    "it": "Se il programma non riesce a partire, ora spiega il motivo sullo schermo invece di restare nero.",
-    "de": "Wenn das Programm nicht starten kann, zeigt es jetzt den Grund an statt eines schwarzen Fensters.",
-    "fr": "Si le programme ne peut pas démarrer, il en affiche maintenant la raison au lieu d'une fenêtre noire.",
-    "es": "Si el programa no puede iniciarse, ahora explica el motivo en pantalla en lugar de quedarse en negro.",
-    "pt": "Se o programa não conseguir iniciar, agora explica o motivo na tela em vez de ficar preto.",
-    "ja": "プログラムが起動できない場合、黒い画面のままにせず理由を表示するようになりました。"
+    "en": "Better start-up diagnostics for older Macs (macOS Catalina).",
+    "it": "Diagnosi dell'avvio migliorata per i Mac più vecchi (macOS Catalina).",
+    "de": "Bessere Startdiagnose für ältere Macs (macOS Catalina).",
+    "fr": "Meilleur diagnostic du démarrage sur les Mac plus anciens (macOS Catalina).",
+    "es": "Mejor diagnóstico del arranque en los Mac más antiguos (macOS Catalina).",
+    "pt": "Diagnóstico de inicialização melhorado para Macs mais antigos (macOS Catalina).",
+    "ja": "古い Mac（macOS Catalina）での起動診断を改善しました。"
   },
   "history": [
+    {
+      "date": "2026-12-17T14:14:20Z",
+      "version": "1.0.19",
+      "notes": {
+        "en": "Better start-up diagnostics for older Macs (macOS Catalina).",
+        "it": "Diagnosi dell'avvio migliorata per i Mac più vecchi (macOS Catalina).",
+        "de": "Bessere Startdiagnose für ältere Macs (macOS Catalina).",
+        "fr": "Meilleur diagnostic du démarrage sur les Mac plus anciens (macOS Catalina).",
+        "es": "Mejor diagnóstico del arranque en los Mac más antiguos (macOS Catalina).",
+        "pt": "Diagnóstico de inicialização melhorado para Macs mais antigos (macOS Catalina).",
+        "ja": "古い Mac（macOS Catalina）での起動診断を改善しました。"
+      }
+    },
     {
       "date": "2026-12-17T14:02:30Z",
       "version": "1.0.18",
@@ -261,22 +274,22 @@
     }
   ],
   "ui": {
-    "version": "1.0.18",
+    "version": "1.0.19",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "606436dae8def62a5cedc66cf4b94981baf4323ce84f92e7f6f3deac8e8966b8"
+        "sha256": "7193fe52e4391de114d7c3ff8acc8a98d63ef8733d80548e20921571e767ac73"
       }
     ]
   },
   "app": {
-    "version": "1.0.10",
+    "version": "1.0.11",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "95deb5708d2879a173344424a33c98bb94f9b4d4b7a435ebd48594e8a62833b9"
+        "sha256": "6fbf642e41986b1ebf6b50a217b0725390c78067e69422708e671ae1a944b068"
       }
     ]
   },

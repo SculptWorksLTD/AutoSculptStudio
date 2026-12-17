@@ -1334,9 +1334,15 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urllib.parse.urlparse(self.path).path
         if not self.local_host():
+            if not PAGE_SEEN.get('refused'):
+                PAGE_SEEN['refused'] = True
+                log('Request refused: Host', repr(self.headers.get('Host', '')))
             return self.send_error(403)
         try:
             if path in ('/', '/index.html'):
+                if not PAGE_SEEN.get('page'):
+                    PAGE_SEEN['page'] = True
+                    log('Page requested by', self.headers.get('User-Agent', '?'))
                 d, _ = ui_dir()
                 html = (d / PAGE).read_text(encoding='utf-8')
                 inject = f'<script>window.AS_NATIVE={{token:{json.dumps(TOKEN)},version:{json.dumps(VERSION)},ui:{json.dumps(ui_version())},product:{json.dumps(product_version())},menu:{json.dumps(NATIVE_MENU)},platform:{json.dumps(platform.machine())},os:{json.dumps(sys.platform)}}};</script>'
@@ -2463,6 +2469,7 @@ def wait_previous_instance():
             k32.CloseHandle(h)
     except Exception:
         time.sleep(2)
+PAGE_SEEN = {}
 
 def main():
     wait_previous_instance()
@@ -2521,6 +2528,18 @@ def main():
             threading.Thread(target=lambda: win.evaluate_js('window.AS_QUIT && window.AS_QUIT()'), daemon=True).start()
             return False
         return True
+
+    def page_watchdog():
+        for wait in (20, 25):
+            time.sleep(wait)
+            if PAGE_SEEN.get('page'):
+                return
+            log('The window has not asked for the page yet: loading it again')
+            try:
+                win.load_url(url)
+            except Exception as exc:
+                log('load_url', exc)
+    threading.Thread(target=page_watchdog, daemon=True).start()
     try:
         win.events.closing += on_closing
     except Exception as exc:
