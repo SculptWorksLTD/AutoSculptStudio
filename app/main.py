@@ -2471,6 +2471,22 @@ def wait_previous_instance():
         time.sleep(2)
 PAGE_SEEN = {}
 
+def mac_old_webkit_fix():
+    try:
+        import objc
+        import WebKit
+        if WebKit.WKNavigationAction.instancesRespondToSelector_(b'shouldPerformDownload'):
+            return
+
+        class WKNavigationAction(objc.Category(WebKit.WKNavigationAction)):
+
+            @objc.typedSelector(b'Z@:')
+            def shouldPerformDownload(self):
+                return False
+        log('Old WebKit: shouldPerformDownload added')
+    except Exception as exc:
+        log('mac_old_webkit_fix', exc)
+
 def main():
     wait_previous_instance()
     maybe_run_updated_copy()
@@ -2501,6 +2517,8 @@ def main():
         except KeyboardInterrupt:
             return
     import webview
+    if IS_MAC:
+        mac_old_webkit_fix()
     try:
         from Foundation import NSBundle
         info = NSBundle.mainBundle().infoDictionary()

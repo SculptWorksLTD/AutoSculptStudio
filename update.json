@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.19",
-  "notes": "Better start-up diagnostics for older Macs (macOS Catalina).",
+  "latest": "1.0.20",
+  "notes": "Fixes the black window on macOS Catalina.",
   "notes_i18n": {
-    "en": "Better start-up diagnostics for older Macs (macOS Catalina).",
-    "it": "Diagnosi dell'avvio migliorata per i Mac più vecchi (macOS Catalina).",
-    "de": "Bessere Startdiagnose für ältere Macs (macOS Catalina).",
-    "fr": "Meilleur diagnostic du démarrage sur les Mac plus anciens (macOS Catalina).",
-    "es": "Mejor diagnóstico del arranque en los Mac más antiguos (macOS Catalina).",
-    "pt": "Diagnóstico de inicialização melhorado para Macs mais antigos (macOS Catalina).",
-    "ja": "古い Mac（macOS Catalina）での起動診断を改善しました。"
+    "en": "Fixes the black window on macOS Catalina.",
+    "it": "Corretta la finestra nera su macOS Catalina.",
+    "de": "Behebt das schwarze Fenster unter macOS Catalina.",
+    "fr": "Corrige la fenêtre noire sur macOS Catalina.",
+    "es": "Corrige la ventana negra en macOS Catalina.",
+    "pt": "Corrige a janela preta no macOS Catalina.",
+    "ja": "macOS Catalina でウィンドウが黒いままになる問題を修正しました。"
   },
   "history": [
+    {
+      "date": "2026-12-17T14:34:45Z",
+      "version": "1.0.20",
+      "notes": {
+        "en": "Fixes the black window on macOS Catalina.",
+        "it": "Corretta la finestra nera su macOS Catalina.",
+        "de": "Behebt das schwarze Fenster unter macOS Catalina.",
+        "fr": "Corrige la fenêtre noire sur macOS Catalina.",
+        "es": "Corrige la ventana negra en macOS Catalina.",
+        "pt": "Corrige a janela preta no macOS Catalina.",
+        "ja": "macOS Catalina でウィンドウが黒いままになる問題を修正しました。"
+      }
+    },
     {
       "date": "2026-12-17T14:14:20Z",
       "version": "1.0.19",
@@ -274,7 +287,7 @@
     }
   ],
   "ui": {
-    "version": "1.0.19",
+    "version": "1.0.20",
     "files": [
       {
         "path": "AutoSculptStudio.html",
@@ -284,12 +297,12 @@
     ]
   },
   "app": {
-    "version": "1.0.11",
+    "version": "1.0.12",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "6fbf642e41986b1ebf6b50a217b0725390c78067e69422708e671ae1a944b068"
+        "sha256": "c18fef209ecfdd0d0cea88c948fecbfc26b9f1900eda21cc66cfcdd28d275b7e"
       }
     ]
   },
