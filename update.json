@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.17",
-  "notes": "New motto: «From idea to reality», now the same as the FerroAcciaio logo kit.",
+  "latest": "1.0.18",
+  "notes": "If the program cannot start, it now explains why on screen instead of showing a black window.",
   "notes_i18n": {
-    "en": "New motto: «From idea to reality», now the same as the FerroAcciaio logo kit.",
-    "it": "Nuovo motto: «Dall'idea alla realtà», lo stesso del kit del logo di FerroAcciaio.",
-    "de": "Neues Motto: «Von der Idee zur Wirklichkeit», jetzt wie im Logo-Kit von FerroAcciaio.",
-    "fr": "Nouvelle devise : « De l'idée à la réalité », la même que dans le kit du logo FerroAcciaio.",
-    "es": "Nuevo lema: «De la idea a la realidad», el mismo del kit del logotipo de FerroAcciaio.",
-    "pt": "Novo lema: «Da ideia à realidade», o mesmo do kit do logotipo da FerroAcciaio.",
-    "ja": "新しいモットー：「アイデアを現実に」。FerroAcciaioのロゴキットと同じです。"
+    "en": "If the program cannot start, it now explains why on screen instead of showing a black window.",
+    "it": "Se il programma non riesce a partire, ora spiega il motivo sullo schermo invece di restare nero.",
+    "de": "Wenn das Programm nicht starten kann, zeigt es jetzt den Grund an statt eines schwarzen Fensters.",
+    "fr": "Si le programme ne peut pas démarrer, il en affiche maintenant la raison au lieu d'une fenêtre noire.",
+    "es": "Si el programa no puede iniciarse, ahora explica el motivo en pantalla en lugar de quedarse en negro.",
+    "pt": "Se o programa não conseguir iniciar, agora explica o motivo na tela em vez de ficar preto.",
+    "ja": "プログラムが起動できない場合、黒い画面のままにせず理由を表示するようになりました。"
   },
   "history": [
+    {
+      "date": "2026-12-17T14:02:30Z",
+      "version": "1.0.18",
+      "notes": {
+        "en": "If the program cannot start, it now explains why on screen instead of showing a black window.",
+        "it": "Se il programma non riesce a partire, ora spiega il motivo sullo schermo invece di restare nero.",
+        "de": "Wenn das Programm nicht starten kann, zeigt es jetzt den Grund an statt eines schwarzen Fensters.",
+        "fr": "Si le programme ne peut pas démarrer, il en affiche maintenant la raison au lieu d'une fenêtre noire.",
+        "es": "Si el programa no puede iniciarse, ahora explica el motivo en pantalla en lugar de quedarse en negro.",
+        "pt": "Se o programa não conseguir iniciar, agora explica o motivo na tela em vez de ficar preto.",
+        "ja": "プログラムが起動できない場合、黒い画面のままにせず理由を表示するようになりました。"
+      }
+    },
     {
       "date": "2026-12-16T19:28:48Z",
       "version": "1.0.17",
@@ -248,12 +261,12 @@
     }
   ],
   "ui": {
-    "version": "1.0.17",
+    "version": "1.0.18",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "1e8df4e40e85b7aac65a47666a0a07431cbced6e673492a38b453c4b4acc8cad"
+        "sha256": "606436dae8def62a5cedc66cf4b94981baf4323ce84f92e7f6f3deac8e8966b8"
       }
     ]
   },
