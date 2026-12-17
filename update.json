@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.24",
-  "notes": "Stricter comparison between the model and its pictures: the program now warns you under 70% (it was 55%), so a model of the wrong subject is spotted more easily.",
+  "latest": "1.0.25",
+  "notes": "Each model made from pictures now shows how well the details inside the outline match, and a model whose details look wrong gives a warning. The faceted preview says whether the model is good for sheet, and why not.",
   "notes_i18n": {
-    "en": "Stricter comparison between the model and its pictures: the program now warns you under 70% (it was 55%), so a model of the wrong subject is spotted more easily.",
-    "it": "Confronto più severo tra il modello e le sue immagini: ora il programma avvisa sotto il 70% (prima 55%), così un modello con il soggetto sbagliato si riconosce più facilmente.",
-    "de": "Strengerer Vergleich zwischen Modell und Bildern: Das Programm warnt jetzt unter 70 % (vorher 55 %), so fällt ein Modell mit dem falschen Motiv leichter auf.",
-    "fr": "Comparaison plus stricte entre le modèle et ses images : le programme avertit désormais sous 70 % (55 % auparavant), un modèle du mauvais sujet se repère plus facilement.",
-    "es": "Comparación más estricta entre el modelo y sus imágenes: ahora el programa avisa por debajo del 70 % (antes 55 %), así un modelo del sujeto equivocado se reconoce con más facilidad.",
-    "pt": "Comparação mais rigorosa entre o modelo e as suas imagens: agora o programa avisa abaixo de 70% (antes 55%), e um modelo do assunto errado é percebido com mais facilidade.",
-    "ja": "モデルと元の画像の比較を厳しくしました。一致度が70%未満(以前は55%)で警告するので、違う被写体のモデルに気づきやすくなります。"
+    "en": "Each model made from pictures now shows how well the details inside the outline match, and a model whose details look wrong gives a warning. The faceted preview says whether the model is good for sheet, and why not.",
+    "it": "Ogni modello fatto da immagini mostra anche quanto corrispondono i dettagli dentro la sagoma, e avvisa se non somigliano. L'anteprima sfaccettata dice se il modello è adatto alla lamiera e, se no, perché.",
+    "de": "Jedes aus Bildern erstellte Modell zeigt nun auch, wie gut die Details im Umriss passen, und warnt, wenn sie nicht ähnlich sind. Die facettierte Vorschau sagt, ob das Modell für Blech geeignet ist und warum nicht.",
+    "fr": "Chaque modèle fait à partir d'images indique aussi si les détails à l'intérieur du contour correspondent, et avertit s'ils ne ressemblent pas. L'aperçu à facettes dit si le modèle convient à la tôle et, sinon, pourquoi.",
+    "es": "Cada modelo hecho a partir de imágenes muestra también cuánto coinciden los detalles dentro del contorno, y avisa si no se parecen. La vista facetada dice si el modelo es apto para chapa y, si no, por qué.",
+    "pt": "Cada modelo feito a partir de imagens mostra também quanto os detalhes dentro do contorno correspondem, e avisa se não se parecem. A pré-visualização facetada diz se o modelo é adequado para chapa e, se não, porquê.",
+    "ja": "画像から作ったモデルごとに、輪郭の内側の細部がどれだけ一致するかを表示し、似ていない場合は警告します。ファセット表示では、板金に適しているか、適さない理由も示します。"
   },
   "history": [
+    {
+      "date": "2026-12-17T17:00:20Z",
+      "version": "1.0.25",
+      "notes": {
+        "en": "Each model made from pictures now shows how well the details inside the outline match, and a model whose details look wrong gives a warning. The faceted preview says whether the model is good for sheet, and why not.",
+        "it": "Ogni modello fatto da immagini mostra anche quanto corrispondono i dettagli dentro la sagoma, e avvisa se non somigliano. L'anteprima sfaccettata dice se il modello è adatto alla lamiera e, se no, perché.",
+        "de": "Jedes aus Bildern erstellte Modell zeigt nun auch, wie gut die Details im Umriss passen, und warnt, wenn sie nicht ähnlich sind. Die facettierte Vorschau sagt, ob das Modell für Blech geeignet ist und warum nicht.",
+        "fr": "Chaque modèle fait à partir d'images indique aussi si les détails à l'intérieur du contour correspondent, et avertit s'ils ne ressemblent pas. L'aperçu à facettes dit si le modèle convient à la tôle et, sinon, pourquoi.",
+        "es": "Cada modelo hecho a partir de imágenes muestra también cuánto coinciden los detalles dentro del contorno, y avisa si no se parecen. La vista facetada dice si el modelo es apto para chapa y, si no, por qué.",
+        "pt": "Cada modelo feito a partir de imagens mostra também quanto os detalhes dentro do contorno correspondem, e avisa se não se parecem. A pré-visualização facetada diz se o modelo é adequado para chapa e, se não, porquê.",
+        "ja": "画像から作ったモデルごとに、輪郭の内側の細部がどれだけ一致するかを表示し、似ていない場合は警告します。ファセット表示では、板金に適しているか、適さない理由も示します。"
+      }
+    },
     {
       "date": "2026-12-17T15:36:56Z",
       "version": "1.0.24",
@@ -326,22 +339,22 @@
     }
   ],
   "ui": {
-    "version": "1.0.24",
+    "version": "1.0.25",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "3a65b4079869e6c5c08124874b4c94cf7654d7b40a2cff8cf054759c5c1209d6"
+        "sha256": "47fcc5cef14195ec9aeb22ece89a15b46a80500e1da7d3b31a348c25720b2b97"
       }
     ]
   },
   "app": {
-    "version": "1.0.14",
+    "version": "1.0.15",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "00a86d6c8b085ac2812638529a813b422dea742720b2a7ac161661f998d2b41c"
+        "sha256": "16c1f78310dec1c7159fb7e4e5ff53894ab540022983a56c1833b4f503288260"
       }
     ]
   },

@@ -2078,6 +2078,8 @@ def models_save(b):
     meta = {k: b.get(k) for k in ('title', 'prompt', 'engine', 'source', 'request', 'faces', 'consent') if b.get(k) is not None}
     if isinstance(b.get('score'), (int, float)) and 0 <= b['score'] <= 1:
         meta['score'] = round(float(b['score']), 3)
+    if isinstance(b.get('relief'), (int, float)) and 0 <= b['relief'] <= 1:
+        meta['relief'] = round(float(b['relief']), 3)
     meta['created'] = time.strftime('%Y-%m-%d %H:%M')
     pics = []
     for i, uri in enumerate((b.get('pictures') or [])[:4]):
