@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.21",
-  "notes": "macOS Catalina: the 3D view is switched on in the program window.",
+  "latest": "1.0.22",
+  "notes": "macOS Catalina: the program now starts (3D view switched on before the page loads).",
   "notes_i18n": {
-    "en": "macOS Catalina: the 3D view is switched on in the program window.",
-    "it": "macOS Catalina: la vista 3D viene attivata nella finestra del programma.",
-    "de": "macOS Catalina: Die 3D-Ansicht wird im Programmfenster eingeschaltet.",
-    "fr": "macOS Catalina : la vue 3D est activée dans la fenêtre du programme.",
-    "es": "macOS Catalina: la vista 3D se activa en la ventana del programa.",
-    "pt": "macOS Catalina: a vista 3D é ativada na janela do programa.",
-    "ja": "macOS Catalina：プログラムのウィンドウで 3D 表示を有効にします。"
+    "en": "macOS Catalina: the program now starts (3D view switched on before the page loads).",
+    "it": "macOS Catalina: il programma ora parte (vista 3D attivata prima di caricare la pagina).",
+    "de": "macOS Catalina: Das Programm startet jetzt (3D-Ansicht vor dem Laden der Seite eingeschaltet).",
+    "fr": "macOS Catalina : le programme démarre désormais (vue 3D activée avant le chargement de la page).",
+    "es": "macOS Catalina: el programa ya arranca (vista 3D activada antes de cargar la página).",
+    "pt": "macOS Catalina: o programa agora inicia (vista 3D ativada antes de carregar a página).",
+    "ja": "macOS Catalina：プログラムが起動するようになりました（ページの読み込み前に 3D 表示を有効化）。"
   },
   "history": [
+    {
+      "date": "2026-12-17T15:09:04Z",
+      "version": "1.0.22",
+      "notes": {
+        "en": "macOS Catalina: the program now starts (3D view switched on before the page loads).",
+        "it": "macOS Catalina: il programma ora parte (vista 3D attivata prima di caricare la pagina).",
+        "de": "macOS Catalina: Das Programm startet jetzt (3D-Ansicht vor dem Laden der Seite eingeschaltet).",
+        "fr": "macOS Catalina : le programme démarre désormais (vue 3D activée avant le chargement de la page).",
+        "es": "macOS Catalina: el programa ya arranca (vista 3D activada antes de cargar la página).",
+        "pt": "macOS Catalina: o programa agora inicia (vista 3D ativada antes de carregar a página).",
+        "ja": "macOS Catalina：プログラムが起動するようになりました（ページの読み込み前に 3D 表示を有効化）。"
+      }
+    },
     {
       "date": "2026-12-17T14:46:18Z",
       "version": "1.0.21",
@@ -300,22 +313,22 @@
     }
   ],
   "ui": {
-    "version": "1.0.21",
+    "version": "1.0.22",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "7193fe52e4391de114d7c3ff8acc8a98d63ef8733d80548e20921571e767ac73"
+        "sha256": "bcb22a5a262957f1b11581000d05d31ff3599594ee73aed0e9d05cfa946fe8b7"
       }
     ]
   },
   "app": {
-    "version": "1.0.13",
+    "version": "1.0.14",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "c742509da2da26fa65c0a084d0f88764716d805e79a076a43b0fb8d14a58685e"
+        "sha256": "00a86d6c8b085ac2812638529a813b422dea742720b2a7ac161661f998d2b41c"
       }
     ]
   },

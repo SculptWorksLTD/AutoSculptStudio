@@ -2472,12 +2472,45 @@ def wait_previous_instance():
 PAGE_SEEN = {}
 WEBGL2_DONE = {}
 
+def webgl2_on(wv):
+    import WebKit
+    feats = []
+    for name in ('_experimentalFeatures', '_features'):
+        try:
+            feats = list(getattr(WebKit.WKPreferences, name)() or [])
+            if feats:
+                break
+        except Exception:
+            pass
+    wanted = [f for f in feats if 'webgl2' in str(f.key()).lower()]
+    prefs = wv.configuration().preferences()
+    changed = False
+    for f in wanted:
+        on = None
+        for get in ('_isEnabledForExperimentalFeature_', '_isEnabledForFeature_'):
+            try:
+                on = bool(getattr(prefs, get)(f))
+                break
+            except Exception:
+                pass
+        if on:
+            continue
+        for put in ('_setEnabled_forExperimentalFeature_', '_setEnabled_forFeature_'):
+            try:
+                getattr(prefs, put)(True, f)
+                changed = True
+                break
+            except Exception:
+                pass
+    if changed:
+        log('WebGL 2 switched on in the window:', ', '.join((str(f.key()) for f in wanted)))
+    return changed
+
 def mac_enable_webgl2():
     if not IS_MAC or WEBGL2_DONE.get('done'):
         return
     WEBGL2_DONE['done'] = True
     try:
-        import WebKit
         from PyObjCTools import AppHelper
         from webview.platforms.cocoa import BrowserView
     except Exception as exc:
@@ -2486,40 +2519,8 @@ def mac_enable_webgl2():
 
     def apply():
         try:
-            P = WebKit.WKPreferences
-            feats = []
-            for name in ('_experimentalFeatures', '_features'):
-                try:
-                    feats = list(getattr(P, name)() or [])
-                    if feats:
-                        break
-                except Exception:
-                    pass
-            wanted = [f for f in feats if 'webgl2' in str(f.key()).lower()]
-            if not wanted:
-                return
             for bv in list(BrowserView.instances.values()):
-                prefs = bv.webview.configuration().preferences()
-                changed = False
-                for f in wanted:
-                    on = None
-                    for get in ('_isEnabledForExperimentalFeature_', '_isEnabledForFeature_'):
-                        try:
-                            on = bool(getattr(prefs, get)(f))
-                            break
-                        except Exception:
-                            pass
-                    if on:
-                        continue
-                    for put in ('_setEnabled_forExperimentalFeature_', '_setEnabled_forFeature_'):
-                        try:
-                            getattr(prefs, put)(True, f)
-                            changed = True
-                            break
-                        except Exception:
-                            pass
-                if changed:
-                    log('WebGL 2 switched on in the window:', ', '.join((str(f.key()) for f in wanted)))
+                if webgl2_on(bv.webview):
                     bv.webview.reload_(None)
         except Exception as exc:
             log('webgl2', exc)
@@ -2540,6 +2541,19 @@ def mac_old_webkit_fix():
         log('Old WebKit: shouldPerformDownload added')
     except Exception as exc:
         log('mac_old_webkit_fix', exc)
+    try:
+        from webview.platforms.cocoa import BrowserView
+        orig = BrowserView.load_url
+
+        def load_url(self, url):
+            try:
+                webgl2_on(self.webview)
+            except Exception as exc:
+                log('webgl2', exc)
+            return orig(self, url)
+        BrowserView.load_url = load_url
+    except Exception as exc:
+        log('webgl2 hook', exc)
 
 def main():
     wait_previous_instance()
