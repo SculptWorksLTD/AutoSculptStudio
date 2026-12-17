@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.20",
-  "notes": "Fixes the black window on macOS Catalina.",
+  "latest": "1.0.21",
+  "notes": "macOS Catalina: the 3D view is switched on in the program window.",
   "notes_i18n": {
-    "en": "Fixes the black window on macOS Catalina.",
-    "it": "Corretta la finestra nera su macOS Catalina.",
-    "de": "Behebt das schwarze Fenster unter macOS Catalina.",
-    "fr": "Corrige la fenêtre noire sur macOS Catalina.",
-    "es": "Corrige la ventana negra en macOS Catalina.",
-    "pt": "Corrige a janela preta no macOS Catalina.",
-    "ja": "macOS Catalina でウィンドウが黒いままになる問題を修正しました。"
+    "en": "macOS Catalina: the 3D view is switched on in the program window.",
+    "it": "macOS Catalina: la vista 3D viene attivata nella finestra del programma.",
+    "de": "macOS Catalina: Die 3D-Ansicht wird im Programmfenster eingeschaltet.",
+    "fr": "macOS Catalina : la vue 3D est activée dans la fenêtre du programme.",
+    "es": "macOS Catalina: la vista 3D se activa en la ventana del programa.",
+    "pt": "macOS Catalina: a vista 3D é ativada na janela do programa.",
+    "ja": "macOS Catalina：プログラムのウィンドウで 3D 表示を有効にします。"
   },
   "history": [
+    {
+      "date": "2026-12-17T14:46:18Z",
+      "version": "1.0.21",
+      "notes": {
+        "en": "macOS Catalina: the 3D view is switched on in the program window.",
+        "it": "macOS Catalina: la vista 3D viene attivata nella finestra del programma.",
+        "de": "macOS Catalina: Die 3D-Ansicht wird im Programmfenster eingeschaltet.",
+        "fr": "macOS Catalina : la vue 3D est activée dans la fenêtre du programme.",
+        "es": "macOS Catalina: la vista 3D se activa en la ventana del programa.",
+        "pt": "macOS Catalina: a vista 3D é ativada na janela do programa.",
+        "ja": "macOS Catalina：プログラムのウィンドウで 3D 表示を有効にします。"
+      }
+    },
     {
       "date": "2026-12-17T14:34:45Z",
       "version": "1.0.20",
@@ -287,7 +300,7 @@
     }
   ],
   "ui": {
-    "version": "1.0.20",
+    "version": "1.0.21",
     "files": [
       {
         "path": "AutoSculptStudio.html",
@@ -297,12 +310,12 @@
     ]
   },
   "app": {
-    "version": "1.0.12",
+    "version": "1.0.13",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "c18fef209ecfdd0d0cea88c948fecbfc26b9f1900eda21cc66cfcdd28d275b7e"
+        "sha256": "c742509da2da26fa65c0a084d0f88764716d805e79a076a43b0fb8d14a58685e"
       }
     ]
   },

@@ -2470,6 +2470,60 @@ def wait_previous_instance():
     except Exception:
         time.sleep(2)
 PAGE_SEEN = {}
+WEBGL2_DONE = {}
+
+def mac_enable_webgl2():
+    if not IS_MAC or WEBGL2_DONE.get('done'):
+        return
+    WEBGL2_DONE['done'] = True
+    try:
+        import WebKit
+        from PyObjCTools import AppHelper
+        from webview.platforms.cocoa import BrowserView
+    except Exception as exc:
+        log('webgl2', exc)
+        return
+
+    def apply():
+        try:
+            P = WebKit.WKPreferences
+            feats = []
+            for name in ('_experimentalFeatures', '_features'):
+                try:
+                    feats = list(getattr(P, name)() or [])
+                    if feats:
+                        break
+                except Exception:
+                    pass
+            wanted = [f for f in feats if 'webgl2' in str(f.key()).lower()]
+            if not wanted:
+                return
+            for bv in list(BrowserView.instances.values()):
+                prefs = bv.webview.configuration().preferences()
+                changed = False
+                for f in wanted:
+                    on = None
+                    for get in ('_isEnabledForExperimentalFeature_', '_isEnabledForFeature_'):
+                        try:
+                            on = bool(getattr(prefs, get)(f))
+                            break
+                        except Exception:
+                            pass
+                    if on:
+                        continue
+                    for put in ('_setEnabled_forExperimentalFeature_', '_setEnabled_forFeature_'):
+                        try:
+                            getattr(prefs, put)(True, f)
+                            changed = True
+                            break
+                        except Exception:
+                            pass
+                if changed:
+                    log('WebGL 2 switched on in the window:', ', '.join((str(f.key()) for f in wanted)))
+                    bv.webview.reload_(None)
+        except Exception as exc:
+            log('webgl2', exc)
+    AppHelper.callAfter(apply)
 
 def mac_old_webkit_fix():
     try:
@@ -2558,6 +2612,10 @@ def main():
             except Exception as exc:
                 log('load_url', exc)
     threading.Thread(target=page_watchdog, daemon=True).start()
+    try:
+        win.events.loaded += mac_enable_webgl2
+    except Exception as exc:
+        log('loaded event', exc)
     try:
         win.events.closing += on_closing
     except Exception as exc:
