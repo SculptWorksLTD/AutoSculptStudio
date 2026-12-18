@@ -1240,6 +1240,27 @@ def check_updates():
             out['items'].append({'component': 'engine:' + e['id'], 'from': old.get('version') if old else None, 'to': e.get('version'), 'name': e.get('name', e['id'])})
     out['available'] = bool(out['items'])
     return out
+RESCUE = {'done': False}
+
+def rescue_update():
+    if RESCUE['done']:
+        return
+    RESCUE['done'] = True
+
+    def go():
+        try:
+            job = Job('update', 'Rescue update')
+            apply_updates(job)
+            if (job.result or {}).get('restart'):
+                log('Page could not start: update installed by the program, loading the page again')
+                w = RESCUE.get('win')
+                if w:
+                    w.load_url(RESCUE.get('url'))
+            else:
+                log('Page could not start: no update available')
+        except Exception as exc:
+            log('Rescue update failed', exc)
+    threading.Thread(target=go, daemon=True).start()
 
 def apply_updates(job):
     m = fetch_manifest()
@@ -1610,6 +1631,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json({'error': exc.text, 'values': exc.values}, 502)
             if path == '/api/clientlog':
                 log('Page:', str(b.get('text', ''))[:800].replace('\n', ' | '))
+                if str(b.get('text', '')).startswith('boot failed'):
+                    rescue_update()
                 return self.send_json({'ok': True})
             if path == '/api/models/save':
                 try:
@@ -2616,6 +2639,7 @@ def main():
             threading.Thread(target=lambda: win.evaluate_js('window.AS_QUIT && window.AS_QUIT()'), daemon=True).start()
             return False
         return True
+    RESCUE['win'], RESCUE['url'] = (win, url)
 
     def page_watchdog():
         for wait in (20, 25):

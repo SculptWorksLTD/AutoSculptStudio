@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
   "latest": "1.0.27",
-  "notes": "AutoSculpt Studio now starts on older Macs too (macOS Catalina).",
+  "notes": "If the window cannot start, the program now installs the update by itself and reloads.",
   "notes_i18n": {
-    "en": "AutoSculpt Studio now starts on older Macs too (macOS Catalina).",
-    "it": "AutoSculpt Studio ora parte anche sui Mac più vecchi (macOS Catalina).",
-    "de": "AutoSculpt Studio startet jetzt auch auf älteren Macs (macOS Catalina).",
-    "fr": "AutoSculpt Studio démarre désormais aussi sur les Mac plus anciens (macOS Catalina).",
-    "es": "AutoSculpt Studio ahora también arranca en Mac más antiguos (macOS Catalina).",
-    "pt": "O AutoSculpt Studio agora também abre em Macs mais antigos (macOS Catalina).",
-    "ja": "AutoSculpt Studio は古い Mac（macOS Catalina）でも起動するようになりました。"
+    "en": "If the window cannot start, the program now installs the update by itself and reloads.",
+    "it": "Se la finestra non riesce a partire, ora il programma installa da solo l'aggiornamento e ricarica.",
+    "de": "Wenn das Fenster nicht starten kann, installiert das Programm das Update jetzt selbst und lädt neu.",
+    "fr": "Si la fenêtre ne démarre pas, le programme installe désormais la mise à jour tout seul et recharge.",
+    "es": "Si la ventana no arranca, el programa ahora instala la actualización por sí solo y recarga.",
+    "pt": "Se a janela não conseguir abrir, o programa agora instala a atualização sozinho e recarrega.",
+    "ja": "ウィンドウが起動できない場合、プログラムが自動で更新をインストールして再読み込みします。"
   },
   "history": [
+    {
+      "date": "2026-12-18T08:21:53Z",
+      "version": "1.0.27",
+      "notes": {
+        "en": "If the window cannot start, the program now installs the update by itself and reloads.",
+        "it": "Se la finestra non riesce a partire, ora il programma installa da solo l'aggiornamento e ricarica.",
+        "de": "Wenn das Fenster nicht starten kann, installiert das Programm das Update jetzt selbst und lädt neu.",
+        "fr": "Si la fenêtre ne démarre pas, le programme installe désormais la mise à jour tout seul et recharge.",
+        "es": "Si la ventana no arranca, el programa ahora instala la actualización por sí solo y recarga.",
+        "pt": "Se a janela não conseguir abrir, o programa agora instala a atualização sozinho e recarrega.",
+        "ja": "ウィンドウが起動できない場合、プログラムが自動で更新をインストールして再読み込みします。"
+      }
+    },
     {
       "date": "2026-12-18T08:02:03Z",
       "version": "1.0.27",
@@ -357,17 +370,17 @@
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "a2960739217b80a865230d99f2a18eb429bba95c731c935195a5ce6efc725de1"
+        "sha256": "39914cdde29a2e7e8876ea3a2923c767861e968b91c39ac632497556569a8fe6"
       }
     ]
   },
   "app": {
-    "version": "1.0.15",
+    "version": "1.0.16",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "16c1f78310dec1c7159fb7e4e5ff53894ab540022983a56c1833b4f503288260"
+        "sha256": "56adfdfd4511b9f00ed3aaf7d37244d70ec661b8e694bc56c7f3187c5dd30d01"
       }
     ]
   },
