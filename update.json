@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.27",
-  "notes": "If the window cannot start, the program now installs the update by itself and reloads.",
+  "latest": "1.0.28",
+  "notes": "Windows and dialogs now show correctly on older Macs (macOS Catalina).",
   "notes_i18n": {
-    "en": "If the window cannot start, the program now installs the update by itself and reloads.",
-    "it": "Se la finestra non riesce a partire, ora il programma installa da solo l'aggiornamento e ricarica.",
-    "de": "Wenn das Fenster nicht starten kann, installiert das Programm das Update jetzt selbst und lädt neu.",
-    "fr": "Si la fenêtre ne démarre pas, le programme installe désormais la mise à jour tout seul et recharge.",
-    "es": "Si la ventana no arranca, el programa ahora instala la actualización por sí solo y recarga.",
-    "pt": "Se a janela não conseguir abrir, o programa agora instala a atualização sozinho e recarrega.",
-    "ja": "ウィンドウが起動できない場合、プログラムが自動で更新をインストールして再読み込みします。"
+    "en": "Windows and dialogs now show correctly on older Macs (macOS Catalina).",
+    "it": "Finestre e richieste ora si vedono correttamente anche sui Mac più vecchi (macOS Catalina).",
+    "de": "Fenster und Dialoge werden jetzt auch auf älteren Macs (macOS Catalina) richtig angezeigt.",
+    "fr": "Les fenêtres et boîtes de dialogue s'affichent désormais correctement sur les Mac plus anciens (macOS Catalina).",
+    "es": "Las ventanas y diálogos ahora se ven correctamente en Mac más antiguos (macOS Catalina).",
+    "pt": "Janelas e diálogos agora aparecem corretamente em Macs mais antigos (macOS Catalina).",
+    "ja": "古い Mac（macOS Catalina）でもウィンドウとダイアログが正しく表示されるようになりました。"
   },
   "history": [
+    {
+      "date": "2026-12-18T09:15:39Z",
+      "version": "1.0.28",
+      "notes": {
+        "en": "Windows and dialogs now show correctly on older Macs (macOS Catalina).",
+        "it": "Finestre e richieste ora si vedono correttamente anche sui Mac più vecchi (macOS Catalina).",
+        "de": "Fenster und Dialoge werden jetzt auch auf älteren Macs (macOS Catalina) richtig angezeigt.",
+        "fr": "Les fenêtres et boîtes de dialogue s'affichent désormais correctement sur les Mac plus anciens (macOS Catalina).",
+        "es": "Las ventanas y diálogos ahora se ven correctamente en Mac más antiguos (macOS Catalina).",
+        "pt": "Janelas e diálogos agora aparecem corretamente em Macs mais antigos (macOS Catalina).",
+        "ja": "古い Mac（macOS Catalina）でもウィンドウとダイアログが正しく表示されるようになりました。"
+      }
+    },
     {
       "date": "2026-12-18T08:21:53Z",
       "version": "1.0.27",
@@ -365,12 +378,12 @@
     }
   ],
   "ui": {
-    "version": "1.0.27",
+    "version": "1.0.28",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "39914cdde29a2e7e8876ea3a2923c767861e968b91c39ac632497556569a8fe6"
+        "sha256": "7a3dc0cebe3275857868260779dcd016b9d660fc19ad3788ec8065e9dcbf82a1"
       }
     ]
   },
