@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.28",
-  "notes": "Windows and dialogs now show correctly on older Macs (macOS Catalina).",
+  "latest": "1.0.29",
+  "notes": "New button «Check for updates» at the top of the window.",
   "notes_i18n": {
-    "en": "Windows and dialogs now show correctly on older Macs (macOS Catalina).",
-    "it": "Finestre e richieste ora si vedono correttamente anche sui Mac più vecchi (macOS Catalina).",
-    "de": "Fenster und Dialoge werden jetzt auch auf älteren Macs (macOS Catalina) richtig angezeigt.",
-    "fr": "Les fenêtres et boîtes de dialogue s'affichent désormais correctement sur les Mac plus anciens (macOS Catalina).",
-    "es": "Las ventanas y diálogos ahora se ven correctamente en Mac más antiguos (macOS Catalina).",
-    "pt": "Janelas e diálogos agora aparecem corretamente em Macs mais antigos (macOS Catalina).",
-    "ja": "古い Mac（macOS Catalina）でもウィンドウとダイアログが正しく表示されるようになりました。"
+    "en": "New button «Check for updates» at the top of the window.",
+    "it": "Nuovo pulsante «Verifica aggiornamenti» in alto nella finestra.",
+    "de": "Neue Schaltfläche «Nach Updates suchen» oben im Fenster.",
+    "fr": "Nouveau bouton «Rechercher des mises à jour» en haut de la fenêtre.",
+    "es": "Nuevo botón «Buscar actualizaciones» en la parte superior de la ventana.",
+    "pt": "Novo botão «Verificar atualizações» no topo da janela.",
+    "ja": "ウィンドウ上部に「アップデートを確認」ボタンを追加しました。"
   },
   "history": [
+    {
+      "date": "2026-12-18T09:24:51Z",
+      "version": "1.0.29",
+      "notes": {
+        "en": "New button «Check for updates» at the top of the window.",
+        "it": "Nuovo pulsante «Verifica aggiornamenti» in alto nella finestra.",
+        "de": "Neue Schaltfläche «Nach Updates suchen» oben im Fenster.",
+        "fr": "Nouveau bouton «Rechercher des mises à jour» en haut de la fenêtre.",
+        "es": "Nuevo botón «Buscar actualizaciones» en la parte superior de la ventana.",
+        "pt": "Novo botão «Verificar atualizações» no topo da janela.",
+        "ja": "ウィンドウ上部に「アップデートを確認」ボタンを追加しました。"
+      }
+    },
     {
       "date": "2026-12-18T09:15:39Z",
       "version": "1.0.28",
@@ -378,12 +391,12 @@
     }
   ],
   "ui": {
-    "version": "1.0.28",
+    "version": "1.0.29",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "7a3dc0cebe3275857868260779dcd016b9d660fc19ad3788ec8065e9dcbf82a1"
+        "sha256": "d44c3144a45818f3cf1971ddf6780f5745258838a7f0ff2a6d2abbb9b68593bb"
       }
     ]
   },
