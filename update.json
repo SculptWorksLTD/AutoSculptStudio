@@ -1,41 +1,41 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.25",
-  "notes": "Each model made from pictures now shows how well the details inside the outline match, and a model whose details look wrong gives a warning. The faceted preview says whether the model is good for sheet, and why not.",
+  "latest": "1.0.26",
+  "notes": "A click outside a window that opens at start-up (news, company details, guided tour) now closes it: the program never seems blocked.",
   "notes_i18n": {
-    "en": "Each model made from pictures now shows how well the details inside the outline match, and a model whose details look wrong gives a warning. The faceted preview says whether the model is good for sheet, and why not.",
-    "it": "Ogni modello fatto da immagini mostra anche quanto corrispondono i dettagli dentro la sagoma, e avvisa se non somigliano. L'anteprima sfaccettata dice se il modello è adatto alla lamiera e, se no, perché.",
-    "de": "Jedes aus Bildern erstellte Modell zeigt nun auch, wie gut die Details im Umriss passen, und warnt, wenn sie nicht ähnlich sind. Die facettierte Vorschau sagt, ob das Modell für Blech geeignet ist und warum nicht.",
-    "fr": "Chaque modèle fait à partir d'images indique aussi si les détails à l'intérieur du contour correspondent, et avertit s'ils ne ressemblent pas. L'aperçu à facettes dit si le modèle convient à la tôle et, sinon, pourquoi.",
-    "es": "Cada modelo hecho a partir de imágenes muestra también cuánto coinciden los detalles dentro del contorno, y avisa si no se parecen. La vista facetada dice si el modelo es apto para chapa y, si no, por qué.",
-    "pt": "Cada modelo feito a partir de imagens mostra também quanto os detalhes dentro do contorno correspondem, e avisa se não se parecem. A pré-visualização facetada diz se o modelo é adequado para chapa e, se não, porquê.",
-    "ja": "画像から作ったモデルごとに、輪郭の内側の細部がどれだけ一致するかを表示し、似ていない場合は警告します。ファセット表示では、板金に適しているか、適さない理由も示します。"
+    "en": "A click outside a window that opens at start-up (news, company details, guided tour) now closes it: the program never seems blocked.",
+    "it": "Un clic fuori da una finestra che si apre all'avvio (novità, dati dell'azienda, giro guidato) ora la chiude: il programma non sembra più bloccato.",
+    "de": "Ein Klick außerhalb eines Fensters, das sich beim Start öffnet (Neuigkeiten, Firmendaten, Rundgang), schließt es jetzt: Das Programm wirkt nie mehr blockiert.",
+    "fr": "Un clic en dehors d'une fenêtre ouverte au démarrage (nouveautés, coordonnées de l'entreprise, visite guidée) la ferme désormais : le programme ne semble plus bloqué.",
+    "es": "Un clic fuera de una ventana que se abre al inicio (novedades, datos de la empresa, recorrido guiado) ahora la cierra: el programa ya no parece bloqueado.",
+    "pt": "Um clique fora de uma janela que abre no início (novidades, dados da empresa, tour guiado) agora a fecha: o programa não parece mais travado.",
+    "ja": "起動時に開くウィンドウ（新機能、会社情報、ガイドツアー）の外をクリックすると閉じるようになりました。プログラムが止まったように見えることはもうありません。"
   },
   "history": [
     {
-      "date": "2026-12-17T17:00:20Z",
-      "version": "1.0.25",
+      "date": "2026-12-18T07:54:34Z",
+      "version": "1.0.26",
       "notes": {
-        "en": "Each model made from pictures now shows how well the details inside the outline match, and a model whose details look wrong gives a warning. The faceted preview says whether the model is good for sheet, and why not.",
-        "it": "Ogni modello fatto da immagini mostra anche quanto corrispondono i dettagli dentro la sagoma, e avvisa se non somigliano. L'anteprima sfaccettata dice se il modello è adatto alla lamiera e, se no, perché.",
-        "de": "Jedes aus Bildern erstellte Modell zeigt nun auch, wie gut die Details im Umriss passen, und warnt, wenn sie nicht ähnlich sind. Die facettierte Vorschau sagt, ob das Modell für Blech geeignet ist und warum nicht.",
-        "fr": "Chaque modèle fait à partir d'images indique aussi si les détails à l'intérieur du contour correspondent, et avertit s'ils ne ressemblent pas. L'aperçu à facettes dit si le modèle convient à la tôle et, sinon, pourquoi.",
-        "es": "Cada modelo hecho a partir de imágenes muestra también cuánto coinciden los detalles dentro del contorno, y avisa si no se parecen. La vista facetada dice si el modelo es apto para chapa y, si no, por qué.",
-        "pt": "Cada modelo feito a partir de imagens mostra também quanto os detalhes dentro do contorno correspondem, e avisa se não se parecem. A pré-visualização facetada diz se o modelo é adequado para chapa e, se não, porquê.",
-        "ja": "画像から作ったモデルごとに、輪郭の内側の細部がどれだけ一致するかを表示し、似ていない場合は警告します。ファセット表示では、板金に適しているか、適さない理由も示します。"
+        "en": "A click outside a window that opens at start-up (news, company details, guided tour) now closes it: the program never seems blocked.",
+        "it": "Un clic fuori da una finestra che si apre all'avvio (novità, dati dell'azienda, giro guidato) ora la chiude: il programma non sembra più bloccato.",
+        "de": "Ein Klick außerhalb eines Fensters, das sich beim Start öffnet (Neuigkeiten, Firmendaten, Rundgang), schließt es jetzt: Das Programm wirkt nie mehr blockiert.",
+        "fr": "Un clic en dehors d'une fenêtre ouverte au démarrage (nouveautés, coordonnées de l'entreprise, visite guidée) la ferme désormais : le programme ne semble plus bloqué.",
+        "es": "Un clic fuera de una ventana que se abre al inicio (novedades, datos de la empresa, recorrido guiado) ahora la cierra: el programa ya no parece bloqueado.",
+        "pt": "Um clique fora de uma janela que abre no início (novidades, dados da empresa, tour guiado) agora a fecha: o programa não parece mais travado.",
+        "ja": "起動時に開くウィンドウ（新機能、会社情報、ガイドツアー）の外をクリックすると閉じるようになりました。プログラムが止まったように見えることはもうありません。"
       }
     },
     {
-      "date": "2026-12-17T15:36:56Z",
-      "version": "1.0.24",
+      "date": "2026-12-17T15:28:38Z",
+      "version": "1.0.23",
       "notes": {
-        "en": "Stricter comparison between the model and its pictures: the program now warns you under 70% (it was 55%), so a model of the wrong subject is spotted more easily.",
-        "it": "Confronto più severo tra il modello e le sue immagini: ora il programma avvisa sotto il 70% (prima 55%), così un modello con il soggetto sbagliato si riconosce più facilmente.",
-        "de": "Strengerer Vergleich zwischen Modell und Bildern: Das Programm warnt jetzt unter 70 % (vorher 55 %), so fällt ein Modell mit dem falschen Motiv leichter auf.",
-        "fr": "Comparaison plus stricte entre le modèle et ses images : le programme avertit désormais sous 70 % (55 % auparavant), un modèle du mauvais sujet se repère plus facilement.",
-        "es": "Comparación más estricta entre el modelo y sus imágenes: ahora el programa avisa por debajo del 70 % (antes 55 %), así un modelo del sujeto equivocado se reconoce con más facilidad.",
-        "pt": "Comparação mais rigorosa entre o modelo e as suas imagens: agora o programa avisa abaixo de 70% (antes 55%), e um modelo do assunto errado é percebido com mais facilidade.",
-        "ja": "モデルと元の画像の比較を厳しくしました。一致度が70%未満(以前は55%)で警告するので、違う被写体のモデルに気づきやすくなります。"
+        "en": "More detailed start-up diagnostics for older Macs.",
+        "it": "Diagnosi dell'avvio più dettagliata per i Mac più vecchi.",
+        "de": "Genauere Startdiagnose für ältere Macs.",
+        "fr": "Diagnostic du démarrage plus détaillé pour les Mac plus anciens.",
+        "es": "Diagnóstico del arranque más detallado para los Mac más antiguos.",
+        "pt": "Diagnóstico de inicialização mais detalhado para Macs mais antigos.",
+        "ja": "古い Mac での起動診断をより詳しくしました。"
       }
     },
     {
@@ -339,12 +339,12 @@
     }
   ],
   "ui": {
-    "version": "1.0.25",
+    "version": "1.0.26",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "47fcc5cef14195ec9aeb22ece89a15b46a80500e1da7d3b31a348c25720b2b97"
+        "sha256": "3ca6ecfecf4b2e4ce3a1fe193947b3fc3b4959708080bdcc5714486c76a8592f"
       }
     ]
   },
