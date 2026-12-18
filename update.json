@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.26",
-  "notes": "A click outside a window that opens at start-up (news, company details, guided tour) now closes it: the program never seems blocked.",
+  "latest": "1.0.27",
+  "notes": "AutoSculpt Studio now starts on older Macs too (macOS Catalina).",
   "notes_i18n": {
-    "en": "A click outside a window that opens at start-up (news, company details, guided tour) now closes it: the program never seems blocked.",
-    "it": "Un clic fuori da una finestra che si apre all'avvio (novità, dati dell'azienda, giro guidato) ora la chiude: il programma non sembra più bloccato.",
-    "de": "Ein Klick außerhalb eines Fensters, das sich beim Start öffnet (Neuigkeiten, Firmendaten, Rundgang), schließt es jetzt: Das Programm wirkt nie mehr blockiert.",
-    "fr": "Un clic en dehors d'une fenêtre ouverte au démarrage (nouveautés, coordonnées de l'entreprise, visite guidée) la ferme désormais : le programme ne semble plus bloqué.",
-    "es": "Un clic fuera de una ventana que se abre al inicio (novedades, datos de la empresa, recorrido guiado) ahora la cierra: el programa ya no parece bloqueado.",
-    "pt": "Um clique fora de uma janela que abre no início (novidades, dados da empresa, tour guiado) agora a fecha: o programa não parece mais travado.",
-    "ja": "起動時に開くウィンドウ（新機能、会社情報、ガイドツアー）の外をクリックすると閉じるようになりました。プログラムが止まったように見えることはもうありません。"
+    "en": "AutoSculpt Studio now starts on older Macs too (macOS Catalina).",
+    "it": "AutoSculpt Studio ora parte anche sui Mac più vecchi (macOS Catalina).",
+    "de": "AutoSculpt Studio startet jetzt auch auf älteren Macs (macOS Catalina).",
+    "fr": "AutoSculpt Studio démarre désormais aussi sur les Mac plus anciens (macOS Catalina).",
+    "es": "AutoSculpt Studio ahora también arranca en Mac más antiguos (macOS Catalina).",
+    "pt": "O AutoSculpt Studio agora também abre em Macs mais antigos (macOS Catalina).",
+    "ja": "AutoSculpt Studio は古い Mac（macOS Catalina）でも起動するようになりました。"
   },
   "history": [
+    {
+      "date": "2026-12-18T08:02:03Z",
+      "version": "1.0.27",
+      "notes": {
+        "en": "AutoSculpt Studio now starts on older Macs too (macOS Catalina).",
+        "it": "AutoSculpt Studio ora parte anche sui Mac più vecchi (macOS Catalina).",
+        "de": "AutoSculpt Studio startet jetzt auch auf älteren Macs (macOS Catalina).",
+        "fr": "AutoSculpt Studio démarre désormais aussi sur les Mac plus anciens (macOS Catalina).",
+        "es": "AutoSculpt Studio ahora también arranca en Mac más antiguos (macOS Catalina).",
+        "pt": "O AutoSculpt Studio agora também abre em Macs mais antigos (macOS Catalina).",
+        "ja": "AutoSculpt Studio は古い Mac（macOS Catalina）でも起動するようになりました。"
+      }
+    },
     {
       "date": "2026-12-18T07:54:34Z",
       "version": "1.0.26",
@@ -339,12 +352,12 @@
     }
   ],
   "ui": {
-    "version": "1.0.26",
+    "version": "1.0.27",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "3ca6ecfecf4b2e4ce3a1fe193947b3fc3b4959708080bdcc5714486c76a8592f"
+        "sha256": "a2960739217b80a865230d99f2a18eb429bba95c731c935195a5ce6efc725de1"
       }
     ]
   },
