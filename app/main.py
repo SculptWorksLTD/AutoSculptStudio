@@ -11,6 +11,7 @@ import platform
 import re
 import secrets
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -1475,6 +1476,12 @@ class Handler(BaseHTTPRequestHandler):
                     log('Landscape download failed:', repr(exc))
                     return self.send_json({'error': str(exc)}, 502)
                 return self.send_file(f, 'application/octet-stream')
+            if path == '/api/fab/search':
+                q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+                try:
+                    return self.send_json(fab_search((q.get('q') or [''])[0], (q.get('cursor') or [None])[0]))
+                except UserError as exc:
+                    return self.send_json({'error': exc.text, 'values': exc.values}, 502)
             if path in ('/api/gallery/index', '/api/gallery/model'):
                 q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
                 try:
@@ -1634,6 +1641,11 @@ class Handler(BaseHTTPRequestHandler):
                 if str(b.get('text', '')).startswith('boot failed'):
                     rescue_update()
                 return self.send_json({'ok': True})
+            if path == '/api/fab/import':
+                try:
+                    return self.send_json({'id': fab_import(b.get('uid'), b.get('title') or '', b.get('author') or '')})
+                except UserError as exc:
+                    return self.send_json({'error': exc.text, 'values': exc.values}, 502)
             if path == '/api/models/save':
                 try:
                     return self.send_json({'id': models_save(b)})
@@ -2120,6 +2132,211 @@ def models_save(b):
         meta['pictures'] = pics
         meta['sheet'] = bool(b.get('sheet'))
     (d / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
+    return mid
+FAB_API = 'https://www.fab.com/i'
+FAB_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15'
+FAB_LOWPOLY = re.compile('low[\\s_-]?poly|lowpoly|polygonal|faceted|geometric|origami|papercraft', re.I)
+FAB_MAX = 150 * 2 ** 20
+
+def fab_get(path, timeout=30):
+    req = urllib.request.Request(path if path.startswith('http') else FAB_API + path, headers={'User-Agent': FAB_UA, 'Accept': 'application/json', 'Accept-Language': 'en'})
+    try:
+        with urlopen(req, timeout) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise UserError('Fab replied {code}', code=e.code)
+    except Exception as e:
+        raise UserError('Cannot reach Fab: {error}', error=str(getattr(e, 'reason', e)))
+
+def fab_item(r):
+    thumb = ''
+    for t in r.get('thumbnails') or []:
+        imgs = sorted(t.get('images') or [], key=lambda i: i.get('width') or 0)
+        pick = next((i for i in imgs if (i.get('width') or 0) >= 320), imgs[-1] if imgs else None)
+        if pick:
+            thumb = pick.get('url') or ''
+            break
+    tags = [t.get('name') or '' for t in r.get('tags') or []]
+    polys = 0
+    for a in r.get('assetFormats') or []:
+        rng = (a.get('technicalSpecs') or {}).get('polygonsCountRange') or {}
+        if (rng.get('upper') or 0) > 1:
+            polys = max(polys, int(rng['upper']))
+    lic = ['cc' if l.get('isCc') or (l.get('slug') or l.get('name') or '').lower().startswith('cc') else '' for l in r.get('licenses') or []]
+    return {'uid': r.get('uid'), 'title': r.get('title') or '', 'author': (r.get('user') or {}).get('sellerName') or '', 'thumb': thumb, 'polys': polys, 'lowpoly': bool(FAB_LOWPOLY.search(' '.join([r.get('title') or ''] + tags))), 'cc': any((x.startswith('cc') for x in lic)), 'free': bool(r.get('isFree')), 'words': ' '.join([r.get('title') or ''] + tags).lower()}
+FAB_WORDS = {'lupo': 'wolf', 'lupi': 'wolf', 'cavallo': 'horse', 'cavalli': 'horse', 'cervo': 'deer', 'cervi': 'deer', 'capriolo': 'roe deer', 'alce': 'moose', 'aquila': 'eagle', 'leone': 'lion', 'leonessa': 'lioness', 'orso': 'bear', 'toro': 'bull', 'mucca': 'cow', 'volpe': 'fox', 'cinghiale': 'boar', 'gatto': 'cat', 'cane': 'dog', 'gufo': 'owl', 'civetta': 'owl', 'delfino': 'dolphin', 'pesce': 'fish', 'drago': 'dragon', 'elefante': 'elephant', 'giraffa': 'giraffe', 'rinoceronte': 'rhino', 'ippopotamo': 'hippo', 'coccodrillo': 'crocodile', 'squalo': 'shark', 'balena': 'whale', 'tartaruga': 'turtle', 'rana': 'frog', 'farfalla': 'butterfly', 'coniglio': 'rabbit', 'lepre': 'hare', 'cigno': 'swan', 'airone': 'heron', 'gallo': 'rooster', 'gallina': 'hen', 'maiale': 'pig', 'pecora': 'sheep', 'capra': 'goat', 'stambecco': 'ibex', 'bisonte': 'bison', 'gorilla': 'gorilla', 'scimmia': 'monkey', 'tigre': 'tiger', 'pantera': 'panther', 'ghepardo': 'cheetah', 'zebra': 'zebra', 'canguro': 'kangaroo', 'pinguino': 'penguin', 'polpo': 'octopus', 'cavalluccio': 'seahorse', 'teschio': 'skull', 'testa': 'head', 'falco': 'falcon', 'pappagallo': 'parrot', 'colibrì': 'hummingbird', 'scorpione': 'scorpion', 'ragno': 'spider', 'dinosauro': 'dinosaur', 'unicorno': 'unicorn', 'fenice': 'phoenix', 'albero': 'tree', 'fiore': 'flower', 'rosa': 'rose', 'cuore': 'heart', 'statua': 'statue', 'busto': 'bust', 'scultura': 'sculpture', 'angelo': 'angel', 'cavaliere': 'knight', 'guerriero': 'warrior', 'uccello': 'bird', 'orso polare': 'polar bear'}
+
+def fab_english(q):
+    low = q.lower()
+    for it, en in sorted(FAB_WORDS.items(), key=lambda kv: -len(kv[0])):
+        low = re.sub('(?<!\\w)' + re.escape(it) + '(?!\\w)', en, low)
+    return low
+
+def fab_search(q, cursor=None):
+    q = re.sub('\\s+', ' ', str(q or '')).strip()[:80]
+    if not q:
+        raise UserError('Write what you are looking for')
+    q = fab_english(q)
+    base = '/listings/search?licenses=cc-by&is_free=1&listing_types=3d-model&q='
+    first = fab_get(base + urllib.parse.quote(q + ' low poly')) if not cursor else {'results': []}
+    plain = fab_get(base + urllib.parse.quote(q) + ('&cursor=' + urllib.parse.quote(cursor) if cursor else ''))
+    seen, out = (set(), [])
+    words = [w[:5] for w in re.findall('\\w+', q.lower()) if len(w) > 2 and w not in ('low', 'poly', 'lowpoly')]
+    nfirst = len(first.get('results') or [])
+    for k, r in enumerate((first.get('results') or []) + (plain.get('results') or [])):
+        it = fab_item(r)
+        if not it['uid'] or it['uid'] in seen or (not it['cc']) or (not it['free']):
+            continue
+        if k < nfirst and words and (not any((re.search('\\b' + re.escape(w), it['words']) for w in words))):
+            continue
+        seen.add(it['uid'])
+        it['rank'] = k
+        it['named'] = not words or any((re.search('\\b' + re.escape(w), it['title'].lower()) for w in words))
+        it.pop('words', None)
+        out.append(it)
+    out.sort(key=lambda it: (0 if it['named'] else 1, 0 if it['lowpoly'] else 1, it['rank']))
+    nxt = (plain.get('cursors') or {}).get('next')
+    return {'results': out, 'next': nxt, 'query': q}
+
+def glb_geometry(data):
+    import array
+    if data[:4] != b'glTF':
+        return None
+    off, js, binc = (12, None, b'')
+    while off + 8 <= len(data):
+        ln, ty = struct.unpack_from('<II', data, off)
+        chunk = data[off + 8:off + 8 + ln]
+        off += 8 + ln
+        if ty == 1313821514:
+            js = json.loads(chunk)
+        elif ty == 5130562:
+            binc = chunk
+    if not js or 'KHR_draco_mesh_compression' in (js.get('extensionsUsed') or []):
+        return None
+    sizes = {5126: ('f', 4), 5125: ('I', 4), 5123: ('H', 2), 5121: ('B', 1)}
+    comps = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+
+    def acc(i):
+        a = js['accessors'][i]
+        bv = js['bufferViews'][a['bufferView']]
+        code, size = sizes[a['componentType']]
+        n, cnt = (comps[a['type']], a['count'])
+        start = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        stride = bv.get('byteStride') or n * size
+        arr = array.array(code)
+        if stride == n * size:
+            arr.frombytes(binc[start:start + cnt * n * size])
+        else:
+            for k in range(cnt):
+                arr.frombytes(binc[start + k * stride:start + k * stride + n * size])
+        return arr
+
+    def matrix(nd):
+        if 'matrix' in nd:
+            m = nd['matrix']
+            return [[m[c * 4 + r] for c in range(4)] for r in range(4)]
+        x, y, z, w = nd.get('rotation', [0, 0, 0, 1])
+        sx, sy, sz = nd.get('scale', [1, 1, 1])
+        tx, ty, tz = nd.get('translation', [0, 0, 0])
+        R = [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+        return [[R[0][0] * sx, R[0][1] * sy, R[0][2] * sz, tx], [R[1][0] * sx, R[1][1] * sy, R[1][2] * sz, ty], [R[2][0] * sx, R[2][1] * sy, R[2][2] * sz, tz], [0, 0, 0, 1]]
+
+    def mul(A, B):
+        return [[sum((A[r][k] * B[k][c] for k in range(4))) for c in range(4)] for r in range(4)]
+    P, I = (array.array('f'), array.array('I'))
+
+    def walk(ni, M, depth=0):
+        if depth > 64:
+            return
+        nd = js['nodes'][ni]
+        M = mul(M, matrix(nd))
+        if 'mesh' in nd:
+            for pr in js['meshes'][nd['mesh']].get('primitives', []):
+                if pr.get('mode', 4) != 4 or 'POSITION' not in (pr.get('attributes') or {}):
+                    continue
+                v = acc(pr['attributes']['POSITION'])
+                base = len(P) // 3
+                a, b, c, d = (M[0], M[1], M[2], None)
+                for k in range(0, len(v), 3):
+                    x, y, z = (v[k], v[k + 1], v[k + 2])
+                    P.extend((a[0] * x + a[1] * y + a[2] * z + a[3], b[0] * x + b[1] * y + b[2] * z + b[3], c[0] * x + c[1] * y + c[2] * z + c[3]))
+                idx = acc(pr['indices']) if 'indices' in pr else range(len(v) // 3)
+                I.extend((base + int(t) for t in idx))
+        for ch in nd.get('children', []):
+            walk(ch, M, depth + 1)
+    ident = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    scene = (js.get('scenes') or [{}])[js.get('scene', 0)]
+    for n in scene.get('nodes', range(len(js.get('nodes', [])))):
+        walk(n, ident)
+    if not I:
+        return None
+    pb, ib = (P.tobytes(), I.tobytes())
+    if sys.byteorder != 'little':
+        P.byteswap()
+        I.byteswap()
+        pb, ib = (P.tobytes(), I.tobytes())
+    xs, ys, zs = (P[0::3], P[1::3], P[2::3])
+    doc = {'asset': {'version': '2.0', 'generator': 'AutoSculpt Studio'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0}], 'meshes': [{'primitives': [{'attributes': {'POSITION': 0}, 'indices': 1}]}], 'buffers': [{'byteLength': len(pb) + len(ib)}], 'bufferViews': [{'buffer': 0, 'byteOffset': 0, 'byteLength': len(pb)}, {'buffer': 0, 'byteOffset': len(pb), 'byteLength': len(ib)}], 'accessors': [{'bufferView': 0, 'componentType': 5126, 'count': len(P) // 3, 'type': 'VEC3', 'min': [min(xs), min(ys), min(zs)], 'max': [max(xs), max(ys), max(zs)]}, {'bufferView': 1, 'componentType': 5125, 'count': len(I), 'type': 'SCALAR'}]}
+    jb = json.dumps(doc, separators=(',', ':')).encode()
+    jb += b' ' * (-len(jb) % 4)
+    bb = pb + ib
+    bb += b'\x00' * (-len(bb) % 4)
+    total = 12 + 8 + len(jb) + 8 + len(bb)
+    return struct.pack('<III', 1179937895, 2, total) + struct.pack('<II', len(jb), 1313821514) + jb + struct.pack('<II', len(bb), 5130562) + bb
+
+def fab_import(uid, title='', author=''):
+    if not re.fullmatch('[0-9a-f-]{36}', str(uid or '')):
+        raise UserError('Unknown model')
+    info = fab_get(f'/listings/{uid}')
+    if not any((l.get('isCc') or (l.get('slug') or l.get('name') or '').lower().startswith('cc') for l in info.get('licenses') or [])):
+        raise UserError('This model is not under a Creative Commons licence: it cannot be used for sculptures that are sold')
+    forms = fab_get(f'/listings/{uid}/asset-formats')
+    files = [(a['assetFormatType']['code'], f) for a in forms for f in a.get('files') or []]
+
+    def rank(cf):
+        n = (cf[1].get('name') or '').lower()
+        return 0 if n.endswith('.glb') else 1 if n.endswith('.obj') else 2 if n.endswith('.zip') and cf[0] in ('glb', 'obj', 'gltf') else 3 if n.endswith('.zip') and cf[0] == 'converted-files' and ('gltf' not in n) else 9
+    files = sorted((cf for cf in files if rank(cf) < 9 and (cf[1].get('fileSize') or 0) <= FAB_MAX), key=lambda cf: (rank(cf), cf[1].get('fileSize') or 0))
+    if not files:
+        raise UserError('This model has no file this program can read (GLB or OBJ), or it is too big')
+    code, f = files[0]
+    dl = fab_get(f"/listings/{uid}/asset-formats/{code}/files/{f['uid']}/download-info")
+    url = (dl.get('downloadInfo') or [{}])[0].get('downloadUrl')
+    if not url or not url.startswith('https://'):
+        raise UserError('Fab did not give the download address')
+    req = urllib.request.Request(url, headers={'User-Agent': FAB_UA})
+    with urlopen(req, 120) as r:
+        raw = r.read(FAB_MAX + 1)
+    if len(raw) > FAB_MAX:
+        raise UserError('This model has no file this program can read (GLB or OBJ), or it is too big')
+    name = (f.get('name') or '').lower()
+    ext = 'glb'
+    if name.endswith('.zip'):
+        import io
+        import zipfile
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            inner = [n for n in z.namelist() if not n.startswith('__MACOSX')]
+            pick = next((n for n in inner if n.lower().endswith('.glb')), None) or next((n for n in inner if n.lower().endswith('.obj')), None)
+            if not pick:
+                raise UserError('This model has no file this program can read (GLB or OBJ), or it is too big')
+            raw, ext = (z.read(pick), pick.rsplit('.', 1)[1].lower())
+    elif name.endswith('.obj'):
+        ext = 'obj'
+    if ext == 'glb':
+        try:
+            g = glb_geometry(raw)
+            if g:
+                raw = g
+        except Exception as exc:
+            log('Fab: shape not extracted, the GLB is kept as it is:', repr(exc))
+    seller = (info.get('user') or {}).get('sellerName') or author
+    t = (info.get('title') or title or 'Fab model').strip()[:80]
+    mid = models_save({'b64': base64.b64encode(raw).decode(), 'ext': ext, 'title': t, 'source': 'fab'})
+    d = MODELS_DIR / mid
+    meta = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
+    meta.update(author=seller, license='CC-BY 4.0', url=f'https://www.fab.com/listings/{uid}', credit=f'«{t}» — {seller}, CC-BY 4.0 (Fab)')
+    (d / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
+    log('Fab: model kept', uid, ext, len(raw))
     return mid
 
 def qr_svg(text):

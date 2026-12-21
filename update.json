@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.29",
-  "notes": "New button «Check for updates» at the top of the window.",
+  "latest": "1.0.30",
+  "notes": "New: «Search Fab». Search free 3D models on Fab (Epic Games) — only the ones with the CC-BY licence, which may also be used for sculptures you sell, naming the author. Models already low poly come first; you can write in Italian. The author and the licence stay in the model's card.",
   "notes_i18n": {
-    "en": "New button «Check for updates» at the top of the window.",
-    "it": "Nuovo pulsante «Verifica aggiornamenti» in alto nella finestra.",
-    "de": "Neue Schaltfläche «Nach Updates suchen» oben im Fenster.",
-    "fr": "Nouveau bouton «Rechercher des mises à jour» en haut de la fenêtre.",
-    "es": "Nuevo botón «Buscar actualizaciones» en la parte superior de la ventana.",
-    "pt": "Novo botão «Verificar atualizações» no topo da janela.",
-    "ja": "ウィンドウ上部に「アップデートを確認」ボタンを追加しました。"
+    "en": "New: «Search Fab». Search free 3D models on Fab (Epic Games) — only the ones with the CC-BY licence, which may also be used for sculptures you sell, naming the author. Models already low poly come first; you can write in Italian. The author and the licence stay in the model's card.",
+    "it": "Novità: «Cerca su Fab». Cerchi modelli 3D gratuiti su Fab (Epic Games): solo quelli con licenza CC-BY, che si possono usare anche per sculture da vendere scrivendo il nome dell'autore. Prima vengono quelli già low poly; puoi scrivere in italiano. Autore e licenza restano nella scheda del modello.",
+    "de": "Neu: «Auf Fab suchen». Kostenlose 3D-Modelle auf Fab (Epic Games) — nur mit CC-BY-Lizenz, auch für verkaufte Skulpturen mit Nennung des Autors. Low-Poly-Modelle zuerst. Autor und Lizenz bleiben in der Karte des Modells.",
+    "fr": "Nouveau : « Chercher sur Fab ». Modèles 3D gratuits sur Fab (Epic Games), uniquement sous licence CC-BY, utilisables aussi pour des sculptures vendues en citant l'auteur. Les modèles low poly d'abord. L'auteur et la licence restent dans la fiche du modèle.",
+    "es": "Nuevo: «Buscar en Fab». Modelos 3D gratuitos en Fab (Epic Games), solo con licencia CC-BY, que se pueden usar también para esculturas que se venden citando al autor. Primero los low poly. El autor y la licencia quedan en la ficha del modelo.",
+    "pt": "Novo: «Procurar no Fab». Modelos 3D gratuitos no Fab (Epic Games), só com licença CC-BY, que podem ser usados também em esculturas vendidas citando o autor. Primeiro os low poly. O autor e a licença ficam na ficha do modelo.",
+    "ja": "新機能「Fab で探す」：Fab（Epic Games）の無料3Dモデルを検索。販売する彫刻にも作者名を記せば使える CC-BY ライセンスのものだけを表示し、ローポリを優先します。作者とライセンスはモデル情報に保存されます。"
   },
   "history": [
+    {
+      "date": "2026-12-21T08:19:42Z",
+      "version": "1.0.30",
+      "notes": {
+        "en": "New: «Search Fab». Search free 3D models on Fab (Epic Games) — only the ones with the CC-BY licence, which may also be used for sculptures you sell, naming the author. Models already low poly come first; you can write in Italian. The author and the licence stay in the model's card.",
+        "it": "Novità: «Cerca su Fab». Cerchi modelli 3D gratuiti su Fab (Epic Games): solo quelli con licenza CC-BY, che si possono usare anche per sculture da vendere scrivendo il nome dell'autore. Prima vengono quelli già low poly; puoi scrivere in italiano. Autore e licenza restano nella scheda del modello.",
+        "de": "Neu: «Auf Fab suchen». Kostenlose 3D-Modelle auf Fab (Epic Games) — nur mit CC-BY-Lizenz, auch für verkaufte Skulpturen mit Nennung des Autors. Low-Poly-Modelle zuerst. Autor und Lizenz bleiben in der Karte des Modells.",
+        "fr": "Nouveau : « Chercher sur Fab ». Modèles 3D gratuits sur Fab (Epic Games), uniquement sous licence CC-BY, utilisables aussi pour des sculptures vendues en citant l'auteur. Les modèles low poly d'abord. L'auteur et la licence restent dans la fiche du modèle.",
+        "es": "Nuevo: «Buscar en Fab». Modelos 3D gratuitos en Fab (Epic Games), solo con licencia CC-BY, que se pueden usar también para esculturas que se venden citando al autor. Primero los low poly. El autor y la licencia quedan en la ficha del modelo.",
+        "pt": "Novo: «Procurar no Fab». Modelos 3D gratuitos no Fab (Epic Games), só com licença CC-BY, que podem ser usados também em esculturas vendidas citando o autor. Primeiro os low poly. O autor e a licença ficam na ficha do modelo.",
+        "ja": "新機能「Fab で探す」：Fab（Epic Games）の無料3Dモデルを検索。販売する彫刻にも作者名を記せば使える CC-BY ライセンスのものだけを表示し、ローポリを優先します。作者とライセンスはモデル情報に保存されます。"
+      }
+    },
     {
       "date": "2026-12-18T09:24:51Z",
       "version": "1.0.29",
@@ -391,22 +404,22 @@
     }
   ],
   "ui": {
-    "version": "1.0.29",
+    "version": "1.0.30",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "d44c3144a45818f3cf1971ddf6780f5745258838a7f0ff2a6d2abbb9b68593bb"
+        "sha256": "981fffdd4933cd96cfa4a11ae5cbc2855a944431c99711d7d68c84fffdd321ea"
       }
     ]
   },
   "app": {
-    "version": "1.0.16",
+    "version": "1.0.17",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "56adfdfd4511b9f00ed3aaf7d37244d70ec661b8e694bc56c7f3187c5dd30d01"
+        "sha256": "cc8d0db7660c9a205c7728ac681f3f65c5236cc49036e55a95192a69466bc4ab"
       }
     ]
   },
