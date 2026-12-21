@@ -1476,6 +1476,14 @@ class Handler(BaseHTTPRequestHandler):
                     log('Landscape download failed:', repr(exc))
                     return self.send_json({'error': str(exc)}, 502)
                 return self.send_file(f, 'application/octet-stream')
+            if path == '/api/pp/search':
+                q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+                try:
+                    return self.send_json(pp_search((q.get('q') or [''])[0], (q.get('page') or ['0'])[0]))
+                except (UserError, ValueError) as exc:
+                    return self.send_json({'error': getattr(exc, 'text', str(exc)), 'values': getattr(exc, 'values', {})}, 502)
+            if path == '/api/pp/status':
+                return self.send_json({'key_set': bool(pp_key())})
             if path == '/api/fab/search':
                 q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
                 try:
@@ -1615,7 +1623,7 @@ class Handler(BaseHTTPRequestHandler):
                 run_job(job, lambda j: run_speech2text(j, spec, wav, str(b.get('lang') or '')[:5]))
                 return self.send_json(job.as_dict())
             if path == '/api/keys':
-                if (b.get('engine') or '') not in engine_specs():
+                if (b.get('engine') or '') not in engine_specs() and b.get('engine') != 'polypizza':
                     return self.send_json({'error': 'unknown engine'}, 404)
                 save_key(b['engine'], str(b.get('key') or '').strip())
                 return self.send_json({'ok': True})
@@ -1641,6 +1649,11 @@ class Handler(BaseHTTPRequestHandler):
                 if str(b.get('text', '')).startswith('boot failed'):
                     rescue_update()
                 return self.send_json({'ok': True})
+            if path == '/api/pp/import':
+                try:
+                    return self.send_json({'id': pp_import(b.get('uid'))})
+                except UserError as exc:
+                    return self.send_json({'error': exc.text, 'values': exc.values}, 502)
             if path == '/api/fab/import':
                 try:
                     return self.send_json({'id': fab_import(b.get('uid'), b.get('title') or '', b.get('author') or '')})
@@ -2358,6 +2371,89 @@ def fab_import(uid, title='', author=''):
     meta.update(author=seller, license='CC-BY 4.0', url=f'https://www.fab.com/listings/{uid}', credit=f'«{t}» — {seller}, CC-BY 4.0 (Fab)')
     (d / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
     log('Fab: model kept', uid, ext, len(raw))
+    return mid
+PP_API = os.environ.get('AUTOSCULPT_POLYPIZZA_URL', 'https://api.poly.pizza/v1.1')
+PP_FILES = os.environ.get('AUTOSCULPT_POLYPIZZA_FILES', 'https://static.poly.pizza/')
+PP_PAGE = 32
+
+def pp_key():
+    try:
+        k = json.loads(KEYS_FILE.read_text()).get('polypizza')
+        if isinstance(k, str) and re.fullmatch('[0-9A-Za-z]{16,64}', k):
+            return k
+    except Exception:
+        pass
+    return ''
+
+def pp_get(path, timeout=30):
+    k = pp_key()
+    if not k:
+        raise UserError('The Poly Pizza key is missing')
+    req = urllib.request.Request(PP_API + path, headers={'X-Auth-Token': k, 'Accept': 'application/json', 'User-Agent': 'AutoSculptStudio/' + VERSION})
+    try:
+        with urlopen(req, timeout) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise UserError('Poly Pizza replied {code}', code=e.code)
+    except Exception as e:
+        raise UserError('Cannot reach Poly Pizza: {error}', error=str(getattr(e, 'reason', e)))
+
+def pp_free(lic):
+    lic = str(lic or '').upper()
+    return (lic.startswith('CC0') or lic.startswith('CC-BY') or lic.startswith('CC BY')) and 'NC' not in lic and ('ND' not in lic)
+
+def pp_search(q, page=0):
+    q = re.sub('\\s+', ' ', str(q or '')).strip()[:80]
+    if not q:
+        raise UserError('Write what you are looking for')
+    q = fab_english(q)
+    page = max(0, min(50, int(page or 0)))
+    j = pp_get('/search/' + urllib.parse.quote(q) + f'?Limit={PP_PAGE}&Page={page}')
+    out = []
+    for r in j.get('results') or []:
+        if not pp_free(r.get('Licence')) or not re.fullmatch('[\\w-]{4,40}', str(r.get('ID') or '')):
+            continue
+        thumb = str(r.get('Thumbnail') or '')
+        out.append({'uid': 'pp:' + r['ID'], 'src': 'pp', 'title': str(r.get('Title') or '')[:80], 'author': str((r.get('Creator') or {}).get('Username') or '')[:60], 'thumb': thumb if thumb.startswith(PP_FILES) else '', 'tris': int(r.get('Tri Count') or 0), 'license': str(r.get('Licence') or ''), 'lowpoly': True, 'animated': bool(r.get('Animated'))})
+    total = int(j.get('total') or 0)
+    return {'results': out, 'next': page + 1 if (page + 1) * PP_PAGE < total else None, 'query': q, 'total': total}
+
+def pp_import(pid):
+    pid = str(pid or '').replace('pp:', '', 1)
+    if not re.fullmatch('[\\w-]{4,40}', pid):
+        raise UserError('Unknown model')
+    r = pp_get('/model/' + urllib.parse.quote(pid))
+    lic = str(r.get('Licence') or '')
+    if not pp_free(lic):
+        raise UserError('This model is not under a Creative Commons licence: it cannot be used for sculptures that are sold')
+    url = str(r.get('Download') or '')
+    if not url.startswith(PP_FILES) or not url.lower().endswith('.glb'):
+        raise UserError('This model has no file this program can read (GLB or OBJ), or it is too big')
+    req = urllib.request.Request(url, headers={'User-Agent': 'AutoSculptStudio/' + VERSION})
+    try:
+        with urlopen(req, 120) as h:
+            raw = h.read(FAB_MAX + 1)
+    except urllib.error.HTTPError as e:
+        raise UserError('Poly Pizza replied {code}', code=e.code)
+    except Exception as e:
+        raise UserError('Cannot reach Poly Pizza: {error}', error=str(getattr(e, 'reason', e)))
+    if len(raw) > FAB_MAX or raw[:4] != b'glTF':
+        raise UserError('This model has no file this program can read (GLB or OBJ), or it is too big')
+    try:
+        g = glb_geometry(raw)
+        if g:
+            raw = g
+    except Exception as exc:
+        log('Poly Pizza: shape not extracted, the GLB is kept as it is:', repr(exc))
+    author = str((r.get('Creator') or {}).get('Username') or '')[:60]
+    t = str(r.get('Title') or 'Poly Pizza model').strip()[:80]
+    mid = models_save({'b64': base64.b64encode(raw).decode(), 'ext': 'glb', 'title': t, 'source': 'polypizza'})
+    d = MODELS_DIR / mid
+    meta = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
+    cc0 = lic.upper().startswith('CC0')
+    meta.update(author=author, license='CC0' if cc0 else lic, url=f'https://poly.pizza/m/{pid}', credit=f"«{t}» — {author}, {('CC0' if cc0 else lic)} (Poly Pizza)", attribution=str(r.get('Attribution') or '')[:300])
+    (d / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
+    log('Poly Pizza: model kept', pid, len(raw))
     return mid
 
 def qr_svg(text):
