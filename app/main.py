@@ -1883,7 +1883,7 @@ class Bridge:
         return {'path': path, 'name': Path(path).name}
 
     def open_file(self, kind='all', label=None):
-        exts = {'project': '*.as3d;*.json', 'image': '*.jpg;*.jpeg;*.png;*.heic;*.webp' if IS_MAC else '*.jpg;*.jpeg;*.png;*.webp', 'dxf': '*.dxf;*.svg', 'all': '*.as3d;*.obj;*.stl;*.glb;*.gltf;*.ply;*.json;*.dxf;*.svg'}.get(kind, '*.*')
+        exts = {'project': '*.as3d;*.json', 'image': '*.jpg;*.jpeg;*.png;*.heic;*.webp' if IS_MAC else '*.jpg;*.jpeg;*.png;*.webp', 'dxf': '*.dxf;*.svg', 'all': '*.as3d;*.obj;*.stl;*.glb;*.gltf;*.ply;*.dae;*.json;*.dxf;*.svg'}.get(kind, '*.*')
         default = {'project': 'AutoSculpt 3D projects', 'image': 'Images', 'dxf': 'DXF and SVG drawings', 'all': '3D models and projects'}.get(kind, 'Files')
         types = (f'{label or default} ({exts})',)
         path = self._dialog('open', file_types=types, directory=str(Path.home()))
@@ -1970,7 +1970,7 @@ def maybe_run_updated_copy():
             subprocess.Popen([sys.executable, str(upd), *sys.argv[1:]], env=os.environ.copy(), close_fds=True)
             sys.exit(0)
         os.execv(sys.executable, [sys.executable, str(upd), *sys.argv[1:]])
-OPENABLE = {'.as3d', '.json', '.obj', '.stl', '.glb', '.gltf', '.ply'}
+OPENABLE = {'.as3d', '.json', '.obj', '.stl', '.glb', '.gltf', '.ply', '.dae'}
 OPEN_DIR = SUPPORT / 'open-requests'
 PID_FILE = SUPPORT / 'instance.pid'
 _open_lock = threading.Lock()
