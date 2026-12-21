@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.30",
-  "notes": "Mac: «Send to AutoSculpt 3D» now really opens the model. macOS did not let AutoSculpt 3D read the Documents folder of Studio; the model now goes through a folder both programs may use.",
+  "latest": "1.0.31",
+  "notes": "Clean up the model: it now also removes the thin uneven ground that the engines leave under the paws, and bases that are not a neat box (seen from above wide, low and flat, with only the feet going on upwards). The model is stood up first, so it also works on models lying on a side.",
   "notes_i18n": {
-    "en": "Mac: «Send to AutoSculpt 3D» now really opens the model. macOS did not let AutoSculpt 3D read the Documents folder of Studio; the model now goes through a folder both programs may use.",
-    "it": "Mac: «Manda ad AutoSculpt 3D» ora apre davvero il modello. macOS non lasciava leggere ad AutoSculpt 3D la cartella Documenti di Studio; adesso il modello passa da una cartella che i due programmi possono usare.",
-    "de": "Mac: «An AutoSculpt 3D senden» öffnet das Modell jetzt wirklich. macOS ließ AutoSculpt 3D den Dokumente-Ordner von Studio nicht lesen; das Modell geht jetzt über einen Ordner, den beide Programme nutzen dürfen.",
-    "fr": "Mac : « Envoyer à AutoSculpt 3D » ouvre maintenant vraiment le modèle. macOS empêchait AutoSculpt 3D de lire le dossier Documents de Studio ; le modèle passe désormais par un dossier accessible aux deux programmes.",
-    "es": "Mac: «Enviar a AutoSculpt 3D» ahora abre de verdad el modelo. macOS no dejaba a AutoSculpt 3D leer la carpeta Documentos de Studio; ahora el modelo pasa por una carpeta que ambos programas pueden usar.",
-    "pt": "Mac: «Enviar para o AutoSculpt 3D» agora abre mesmo o modelo. O macOS não deixava o AutoSculpt 3D ler a pasta Documentos do Studio; agora o modelo passa por uma pasta que os dois programas podem usar.",
-    "ja": "Mac：「AutoSculpt 3D に送る」で確実にモデルが開くようになりました。macOS が Studio の書類フォルダの読み取りを許可していなかったため、両方のプログラムが使えるフォルダ経由で渡します。"
+    "en": "Clean up the model: it now also removes the thin uneven ground that the engines leave under the paws, and bases that are not a neat box (seen from above wide, low and flat, with only the feet going on upwards). The model is stood up first, so it also works on models lying on a side.",
+    "it": "Pulisci il modello: ora toglie anche il terreno sottile e irregolare che i motori lasciano sotto le zampe, e le basi che non sono una scatola regolare (viste dall'alto larghe, basse e piatte, con solo i piedi che salgono). Il modello viene prima raddrizzato, così funziona anche sui modelli sdraiati.",
+    "de": "Modell bereinigen: entfernt jetzt auch den dünnen, unebenen Boden, den die Engines unter den Pfoten lassen, und Sockel, die keine saubere Box sind (von oben breit, niedrig und flach, nur die Füße gehen nach oben). Das Modell wird zuerst aufgerichtet, so klappt es auch bei liegenden Modellen.",
+    "fr": "Nettoyer le modèle : retire maintenant aussi le sol fin et irrégulier que les moteurs laissent sous les pattes, et les socles qui ne sont pas une boîte nette (vus de dessus larges, bas et plats, seuls les pieds montent). Le modèle est d'abord redressé, cela marche donc aussi sur les modèles couchés.",
+    "es": "Limpiar el modelo: ahora quita también el suelo fino e irregular que los motores dejan bajo las patas, y las bases que no son una caja regular (vistas desde arriba anchas, bajas y planas, con solo los pies subiendo). Primero se endereza el modelo, así funciona también con modelos tumbados.",
+    "pt": "Limpar o modelo: agora retira também o chão fino e irregular que os motores deixam sob as patas, e as bases que não são uma caixa regular (vistas de cima largas, baixas e planas, só com os pés a subir). Primeiro o modelo é endireitado, assim funciona também com modelos deitados.",
+    "ja": "モデルのクリーンアップ：エンジンが足元に残す薄くでこぼこした地面や、整った箱ではない台座（上から見て広く低く平らで、足だけが上に伸びるもの）も取り除くようになりました。先にモデルを立てるので、横になったモデルでも機能します。"
   },
   "history": [
+    {
+      "date": "2026-12-21T12:33:47Z",
+      "version": "1.0.31",
+      "notes": {
+        "en": "Clean up the model: it now also removes the thin uneven ground that the engines leave under the paws, and bases that are not a neat box (seen from above wide, low and flat, with only the feet going on upwards). The model is stood up first, so it also works on models lying on a side.",
+        "it": "Pulisci il modello: ora toglie anche il terreno sottile e irregolare che i motori lasciano sotto le zampe, e le basi che non sono una scatola regolare (viste dall'alto larghe, basse e piatte, con solo i piedi che salgono). Il modello viene prima raddrizzato, così funziona anche sui modelli sdraiati.",
+        "de": "Modell bereinigen: entfernt jetzt auch den dünnen, unebenen Boden, den die Engines unter den Pfoten lassen, und Sockel, die keine saubere Box sind (von oben breit, niedrig und flach, nur die Füße gehen nach oben). Das Modell wird zuerst aufgerichtet, so klappt es auch bei liegenden Modellen.",
+        "fr": "Nettoyer le modèle : retire maintenant aussi le sol fin et irrégulier que les moteurs laissent sous les pattes, et les socles qui ne sont pas une boîte nette (vus de dessus larges, bas et plats, seuls les pieds montent). Le modèle est d'abord redressé, cela marche donc aussi sur les modèles couchés.",
+        "es": "Limpiar el modelo: ahora quita también el suelo fino e irregular que los motores dejan bajo las patas, y las bases que no son una caja regular (vistas desde arriba anchas, bajas y planas, con solo los pies subiendo). Primero se endereza el modelo, así funciona también con modelos tumbados.",
+        "pt": "Limpar o modelo: agora retira também o chão fino e irregular que os motores deixam sob as patas, e as bases que não são uma caixa regular (vistas de cima largas, baixas e planas, só com os pés a subir). Primeiro o modelo é endireitado, assim funciona também com modelos deitados.",
+        "ja": "モデルのクリーンアップ：エンジンが足元に残す薄くでこぼこした地面や、整った箱ではない台座（上から見て広く低く平らで、足だけが上に伸びるもの）も取り除くようになりました。先にモデルを立てるので、横になったモデルでも機能します。"
+      }
+    },
     {
       "date": "2026-12-21T08:37:40Z",
       "version": "1.0.30",
@@ -430,12 +443,12 @@
     }
   ],
   "ui": {
-    "version": "1.0.30",
+    "version": "1.0.31",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "981fffdd4933cd96cfa4a11ae5cbc2855a944431c99711d7d68c84fffdd321ea"
+        "sha256": "c39eee042225e8e7ae5f0c48d033e543397659f560aafad4c3c3ce8a11b0f85e"
       }
     ]
   },
