@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.37",
-  "notes": "Studio now opens Collada models (.dae), as found in many free low poly packs: Open a model… and choose the file.",
+  "latest": "1.0.38",
+  "notes": "The gallery has 243 more models. Each one keeps its author and licence; for models that ask for it, write the author's name if you sell the sculpture.",
   "notes_i18n": {
-    "en": "Studio now opens Collada models (.dae), as found in many free low poly packs: Open a model… and choose the file.",
-    "it": "Studio ora apre anche i modelli Collada (.dae), il formato di molti pacchetti low poly gratuiti: «Apri un modello…» e scegli il file.",
-    "de": "Studio öffnet jetzt auch Collada-Modelle (.dae).",
-    "fr": "Studio ouvre maintenant aussi les modèles Collada (.dae).",
-    "es": "Studio ahora abre también modelos Collada (.dae).",
-    "pt": "O Studio agora abre também modelos Collada (.dae).",
-    "ja": "Studio で Collada モデル(.dae)も開けるようになりました。"
+    "en": "The gallery has 243 more models. Each one keeps its author and licence; for models that ask for it, write the author's name if you sell the sculpture.",
+    "it": "La galleria ha 243 modelli in più. Ognuno tiene autore e licenza; per i modelli che lo chiedono, se vendi la scultura scrivi il nome dell'autore.",
+    "de": "Die Galerie hat 243 Modelle mehr. Jedes behält Autor und Lizenz.",
+    "fr": "La galerie compte 243 modèles de plus. Chacun garde son auteur et sa licence.",
+    "es": "La galería tiene 243 modelos más. Cada uno conserva autor y licencia.",
+    "pt": "A galeria tem mais 243 modelos. Cada um mantém autor e licença.",
+    "ja": "ギャラリーに243体のモデルを追加しました。各モデルの作者とライセンスが保存されます。"
   },
   "history": [
+    {
+      "date": "2026-12-21T19:03:34Z",
+      "version": "1.0.38",
+      "notes": {
+        "en": "The gallery has 243 more models. Each one keeps its author and licence; for models that ask for it, write the author's name if you sell the sculpture.",
+        "it": "La galleria ha 243 modelli in più. Ognuno tiene autore e licenza; per i modelli che lo chiedono, se vendi la scultura scrivi il nome dell'autore.",
+        "de": "Die Galerie hat 243 Modelle mehr. Jedes behält Autor und Lizenz.",
+        "fr": "La galerie compte 243 modèles de plus. Chacun garde son auteur et sa licence.",
+        "es": "La galería tiene 243 modelos más. Cada uno conserva autor y licencia.",
+        "pt": "A galeria tem mais 243 modelos. Cada um mantém autor e licença.",
+        "ja": "ギャラリーに243体のモデルを追加しました。各モデルの作者とライセンスが保存されます。"
+      }
+    },
     {
       "date": "2026-12-21T15:18:26Z",
       "version": "1.0.37",
@@ -521,22 +534,22 @@
     }
   ],
   "ui": {
-    "version": "1.0.37",
+    "version": "1.0.38",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "7bba2776fd177c25d4872c027929d4fe01620c9ae9739b10bd4fe448b7317639"
+        "sha256": "343d233005b4860dda1507afbc5d4198802bebf9d3b5fc20dbc3f268955b96e7"
       }
     ]
   },
   "app": {
-    "version": "1.0.22",
+    "version": "1.0.23",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "0eb755134844940d6a5debba3a912f695b031cc4daa2955f94e98392c2496c07"
+        "sha256": "882a70abc2f0874a66608f884c2beb77da5e34a01ee7d06d8f052d4087876e3f"
       }
     ]
   },

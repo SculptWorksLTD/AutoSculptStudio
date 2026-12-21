@@ -2152,6 +2152,9 @@ def models_save(b):
     else:
         (d / ('model' + ext)).write_bytes(base64.b64decode(b.get('b64') or ''))
     meta = {k: b.get(k) for k in ('title', 'prompt', 'engine', 'source', 'request', 'faces', 'consent') if b.get(k) is not None}
+    for k in ('author', 'license', 'credit'):
+        if b.get(k):
+            meta[k] = str(b[k])[:300]
     if isinstance(b.get('score'), (int, float)) and 0 <= b['score'] <= 1:
         meta['score'] = round(float(b['score']), 3)
     if isinstance(b.get('relief'), (int, float)) and 0 <= b['relief'] <= 1:
