@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.40",
-  "notes": "Gallery → «Make the library ready for AutoSculpt 3D»: every model of the gallery (and, if you want, of yours) becomes the low poly sculpture AutoSculpt 3D makes, mended and checked; the bad ones are hidden. «Throw away» and «Keep in the gallery» on each model. Vehicles, monuments and buildings are no longer in the gallery.",
+  "latest": "1.0.41",
+  "notes": "The gallery now arrives already low poly and checked: the old models and the copies made on this computer are removed by themselves. Studio is lighter: unused parts taken out.",
   "notes_i18n": {
-    "en": "Gallery → «Make the library ready for AutoSculpt 3D»: every model of the gallery (and, if you want, of yours) becomes the low poly sculpture AutoSculpt 3D makes, mended and checked; the bad ones are hidden. «Throw away» and «Keep in the gallery» on each model. Vehicles, monuments and buildings are no longer in the gallery.",
-    "it": "Galleria → «Prepara la libreria per AutoSculpt 3D»: ogni modello della galleria (e, se vuoi, dei tuoi) diventa la scultura low poly che fa AutoSculpt 3D, aggiustato e controllato; quelli brutti vengono nascosti. «Scarta» e «Tieni nella galleria» su ogni modello. Veicoli, monumenti ed edifici non sono più nella galleria.",
-    "de": "Galerie → «Bibliothek für AutoSculpt 3D vorbereiten»: jedes Galeriemodell (und auf Wunsch deine) wird zur Low-Poly-Skulptur von AutoSculpt 3D, repariert und geprüft; schlechte werden ausgeblendet. «Verwerfen» und «In der Galerie behalten» bei jedem Modell. Fahrzeuge, Denkmäler und Gebäude sind nicht mehr in der Galerie.",
-    "fr": "Galerie → « Préparer la bibliothèque pour AutoSculpt 3D » : chaque modèle de la galerie (et, si tu veux, les tiens) devient la sculpture low poly d'AutoSculpt 3D, réparé et contrôlé ; les mauvais sont cachés. « Écarter » et « Garder dans la galerie » sur chaque modèle. Véhicules, monuments et bâtiments ne sont plus dans la galerie.",
-    "es": "Galería → «Preparar la biblioteca para AutoSculpt 3D»: cada modelo de la galería (y, si quieres, los tuyos) se convierte en la escultura low poly de AutoSculpt 3D, arreglado y comprobado; los malos se ocultan. «Descartar» y «Mantener en la galería» en cada modelo. Vehículos, monumentos y edificios ya no están en la galería.",
-    "pt": "Galeria → «Preparar a biblioteca para o AutoSculpt 3D»: cada modelo da galeria (e, se quiseres, os teus) torna-se a escultura low poly do AutoSculpt 3D, corrigido e verificado; os maus ficam escondidos. «Descartar» e «Manter na galeria» em cada modelo. Veículos, monumentos e edifícios já não estão na galeria.",
-    "ja": "ギャラリー →「AutoSculpt 3D 用にライブラリを準備」：ギャラリーの各モデル（希望すれば自分のモデルも）を AutoSculpt 3D のローポリ彫刻にし、修正・確認します。悪いものは隠します。各モデルに「除外」と「ギャラリーに残す」。乗り物・記念碑・建物はギャラリーから外しました。"
+    "en": "The gallery now arrives already low poly and checked: the old models and the copies made on this computer are removed by themselves. Studio is lighter: unused parts taken out.",
+    "it": "La galleria ora arriva già low poly e controllata: i modelli vecchi e le copie fatte su questo computer si cancellano da sole. Studio è più leggero: tolte le parti che non servivano.",
+    "de": "Die Galerie kommt jetzt schon als Low Poly und geprüft: alte Modelle und auf diesem Computer gemachte Kopien werden von selbst gelöscht. Studio ist leichter: ungenutzte Teile entfernt.",
+    "fr": "La galerie arrive maintenant déjà low poly et contrôlée : les anciens modèles et les copies faites sur cet ordinateur sont supprimés d'eux-mêmes. Studio est plus léger : parties inutiles retirées.",
+    "es": "La galería llega ahora ya low poly y comprobada: los modelos viejos y las copias hechas en este ordenador se borran solos. Studio es más ligero: quitadas las partes que no servían.",
+    "pt": "A galeria chega agora já low poly e verificada: os modelos antigos e as cópias feitas neste computador apagam-se sozinhos. O Studio está mais leve: retiradas as partes que não serviam.",
+    "ja": "ギャラリーはローポリ化・確認済みで届くようになりました：古いモデルとこのコンピューターで作ったコピーは自動で削除されます。Studio は不要な部分を外して軽くなりました。"
   },
   "history": [
+    {
+      "date": "2026-12-21T20:25:12Z",
+      "version": "1.0.41",
+      "notes": {
+        "en": "The gallery now arrives already low poly and checked: the old models and the copies made on this computer are removed by themselves. Studio is lighter: unused parts taken out.",
+        "it": "La galleria ora arriva già low poly e controllata: i modelli vecchi e le copie fatte su questo computer si cancellano da sole. Studio è più leggero: tolte le parti che non servivano.",
+        "de": "Die Galerie kommt jetzt schon als Low Poly und geprüft: alte Modelle und auf diesem Computer gemachte Kopien werden von selbst gelöscht. Studio ist leichter: ungenutzte Teile entfernt.",
+        "fr": "La galerie arrive maintenant déjà low poly et contrôlée : les anciens modèles et les copies faites sur cet ordinateur sont supprimés d'eux-mêmes. Studio est plus léger : parties inutiles retirées.",
+        "es": "La galería llega ahora ya low poly y comprobada: los modelos viejos y las copias hechas en este ordenador se borran solos. Studio es más ligero: quitadas las partes que no servían.",
+        "pt": "A galeria chega agora já low poly e verificada: os modelos antigos e as cópias feitas neste computador apagam-se sozinhos. O Studio está mais leve: retiradas as partes que não serviam.",
+        "ja": "ギャラリーはローポリ化・確認済みで届くようになりました：古いモデルとこのコンピューターで作ったコピーは自動で削除されます。Studio は不要な部分を外して軽くなりました。"
+      }
+    },
     {
       "date": "2026-12-21T19:51:54Z",
       "version": "1.0.40",
@@ -518,38 +531,25 @@
         "pt": "O Gemini ficou muito mais rápido: o prompt chega em poucos segundos e, se uma imagem não puder ser desenhada, o motivo aparece na hora. Uma imagem por descrição, e o Gemini decide sozinho se o objeto é simétrico.",
         "ja": "Gemini が大幅に速くなりました。プロンプトは数秒で書かれ、画像を描けない場合はすぐに理由が表示されます。説明ごとに画像は1枚で、題材が左右対称かどうかは Gemini が判断します。"
       }
-    },
-    {
-      "date": "2026-11-26T17:57:47Z",
-      "version": "1.0.2",
-      "notes": {
-        "en": "New icon for AutoSculpt Studio.",
-        "it": "Nuova icona per AutoSculpt Studio.",
-        "de": "Neues Symbol für AutoSculpt Studio.",
-        "fr": "Nouvelle icône pour AutoSculpt Studio.",
-        "es": "Nuevo icono para AutoSculpt Studio.",
-        "pt": "Novo ícone para o AutoSculpt Studio.",
-        "ja": "AutoSculpt Studio の新しいアイコン。"
-      }
     }
   ],
   "ui": {
-    "version": "1.0.40",
+    "version": "1.0.41",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "4b8e4edfd6bc5d949c2610187c130d8bbd7e71536ef74969a20b050fa1263d41"
+        "sha256": "c67b2ab36daa2cb150c3c10f13dd42a5706c5a64e791b5854653b70d66549674"
       }
     ]
   },
   "app": {
-    "version": "1.0.25",
+    "version": "1.0.26",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "3cfa29c6c7fb580e47397ae37e18d19e3720a547ff070ad2a6d78f66364f3771"
+        "sha256": "279992cbb55ecba509e89c168f698c87396df7ef27ec1826145f64ea2a4736db"
       }
     ]
   },

@@ -381,19 +381,6 @@ def service_balance(eid):
         return {'credits': d['data']['balance'], 'held': d['data'].get('frozen') or 0}
     return {'error': 'unexpected answer'}
 QUIT = {'dirty': False, 'allow': False, 'win': None}
-GALLERY_URL = os.environ.get('AUTOSCULPT_GALLERY_URL', 'https://pub-6a60f5de67aa452fa66fa8d7cc451b99.r2.dev/gallery/v1')
-_gallery_index = [None]
-
-def gallery_get(rel, binary=True, timeout=40):
-    req = urllib.request.Request(GALLERY_URL + '/' + rel, headers={'User-Agent': f'AutoSculptStudio/{VERSION}'})
-    try:
-        with urlopen(req, timeout) as r:
-            data = r.read()
-    except urllib.error.HTTPError as e:
-        raise UserError('The model gallery replied {code}', code=e.code)
-    except Exception as e:
-        raise UserError('Cannot reach the model gallery: {error}', error=str(getattr(e, 'reason', e)))
-    return data if binary else json.loads(data)
 CHANNEL_BASE = os.environ.get('AUTOSCULPT_CHANNEL_URL', AUTOSCULPT_CHANNEL)
 GALLERY_DIR = SUPPORT / 'gallery'
 GALLERY_SYNC = {'state': 'idle', 'done': 0, 'total': 0, 'error': ''}
@@ -472,6 +459,9 @@ def gallery_sync(only_pack=None):
                     if f.name[:-len(ext)] not in keep:
                         f.unlink(missing_ok=True)
             GALLERY_SYNC.update(state='done')
+            if idx['models'] and all((m.get('lowpoly') for m in idx['models'])) and LOWPOLY_DIR.exists():
+                for f in list(LOWPOLY_DIR.glob('*.obj')) + list(LOWPOLY_DIR.glob('*.jpg')):
+                    f.unlink(missing_ok=True)
             shutil.rmtree(SUPPORT / 'library' / 'gallery', ignore_errors=True)
         return True
 
@@ -556,28 +546,16 @@ def gallery_index():
         return out
     if gallery_sync(only_pack=-1) and gallery_local_index():
         return gallery_index()
-    if _gallery_index[0] is not None:
-        return _gallery_index[0]
-    cache = SUPPORT / 'library' / 'gallery'
-    cache.mkdir(parents=True, exist_ok=True)
-    try:
-        data = gallery_get('index.json?t=' + str(int(time.time() // 3600)), binary=False)
-        (cache / 'index.json').write_text(json.dumps(data), encoding='utf-8')
-    except UserError:
-        if not (cache / 'index.json').exists():
-            raise
-        data = json.loads((cache / 'index.json').read_text(encoding='utf-8'))
-    _gallery_index[0] = data
-    return data
+    raise UserError('Cannot reach the model gallery: {error}', error=GALLERY_SYNC.get('error') or '?')
 
 def gallery_model(cat, mid, orig=False):
     if not re.match('^[a-z0-9_]{1,40}$', cat or '') or not re.match('^[a-z0-9_@-]{1,120}$', mid or ''):
         raise UserError('Unknown model')
-    if not orig and (LOWPOLY_DIR / (mid + '.obj')).exists():
-        return LOWPOLY_DIR / (mid + '.obj')
     idx = gallery_local_index()
+    m = next((x for x in idx['models'] if x.get('id') == mid), None) if idx else None
+    if not orig and (not (m and m.get('lowpoly'))) and (LOWPOLY_DIR / (mid + '.obj')).exists():
+        return LOWPOLY_DIR / (mid + '.obj')
     if idx:
-        m = next((x for x in idx['models'] if x.get('id') == mid), None)
         if not m:
             raise UserError('Unknown model')
         gz = GALLERY_DIR / 'models' / (mid + '.obj.gz')
@@ -591,15 +569,7 @@ def gallery_model(cat, mid, orig=False):
             tmp.write_bytes(gzip.decompress(gz.read_bytes()))
             tmp.replace(f)
         return f
-    cache = SUPPORT / 'library' / 'gallery' / cat
-    cache.mkdir(parents=True, exist_ok=True)
-    f = cache / (mid + '.obj')
-    if not f.exists() or f.stat().st_size == 0:
-        raw = gzip.decompress(gallery_get(f'{cat}/{mid}.obj.gz'))
-        tmp = f.with_suffix('.part')
-        tmp.write_bytes(raw)
-        tmp.replace(f)
-    return f
+    raise UserError('Cannot reach the model gallery: {error}', error='?')
 
 def folder_bytes(path):
     total = 0
