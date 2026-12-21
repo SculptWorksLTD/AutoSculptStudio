@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.39",
-  "notes": "The gallery now shows the new models as soon as they arrive on the computer, without reopening the program.",
+  "latest": "1.0.40",
+  "notes": "Gallery → «Make the library ready for AutoSculpt 3D»: every model of the gallery (and, if you want, of yours) becomes the low poly sculpture AutoSculpt 3D makes, mended and checked; the bad ones are hidden. «Throw away» and «Keep in the gallery» on each model. Vehicles, monuments and buildings are no longer in the gallery.",
   "notes_i18n": {
-    "en": "The gallery now shows the new models as soon as they arrive on the computer, without reopening the program.",
-    "it": "La galleria mostra i modelli nuovi appena arrivano sul computer, senza riaprire il programma.",
-    "de": "Die Galerie zeigt neue Modelle, sobald sie auf dem Computer angekommen sind, ohne Neustart des Programms.",
-    "fr": "La galerie affiche les nouveaux modèles dès qu'ils arrivent sur l'ordinateur, sans rouvrir le programme.",
-    "es": "La galería muestra los modelos nuevos en cuanto llegan al ordenador, sin volver a abrir el programa.",
-    "pt": "A galeria mostra os novos modelos assim que chegam ao computador, sem reabrir o programa.",
-    "ja": "新しいモデルはコンピューターに届きしだいギャラリーに表示され、プログラムを開き直す必要はありません。"
+    "en": "Gallery → «Make the library ready for AutoSculpt 3D»: every model of the gallery (and, if you want, of yours) becomes the low poly sculpture AutoSculpt 3D makes, mended and checked; the bad ones are hidden. «Throw away» and «Keep in the gallery» on each model. Vehicles, monuments and buildings are no longer in the gallery.",
+    "it": "Galleria → «Prepara la libreria per AutoSculpt 3D»: ogni modello della galleria (e, se vuoi, dei tuoi) diventa la scultura low poly che fa AutoSculpt 3D, aggiustato e controllato; quelli brutti vengono nascosti. «Scarta» e «Tieni nella galleria» su ogni modello. Veicoli, monumenti ed edifici non sono più nella galleria.",
+    "de": "Galerie → «Bibliothek für AutoSculpt 3D vorbereiten»: jedes Galeriemodell (und auf Wunsch deine) wird zur Low-Poly-Skulptur von AutoSculpt 3D, repariert und geprüft; schlechte werden ausgeblendet. «Verwerfen» und «In der Galerie behalten» bei jedem Modell. Fahrzeuge, Denkmäler und Gebäude sind nicht mehr in der Galerie.",
+    "fr": "Galerie → « Préparer la bibliothèque pour AutoSculpt 3D » : chaque modèle de la galerie (et, si tu veux, les tiens) devient la sculpture low poly d'AutoSculpt 3D, réparé et contrôlé ; les mauvais sont cachés. « Écarter » et « Garder dans la galerie » sur chaque modèle. Véhicules, monuments et bâtiments ne sont plus dans la galerie.",
+    "es": "Galería → «Preparar la biblioteca para AutoSculpt 3D»: cada modelo de la galería (y, si quieres, los tuyos) se convierte en la escultura low poly de AutoSculpt 3D, arreglado y comprobado; los malos se ocultan. «Descartar» y «Mantener en la galería» en cada modelo. Vehículos, monumentos y edificios ya no están en la galería.",
+    "pt": "Galeria → «Preparar a biblioteca para o AutoSculpt 3D»: cada modelo da galeria (e, se quiseres, os teus) torna-se a escultura low poly do AutoSculpt 3D, corrigido e verificado; os maus ficam escondidos. «Descartar» e «Manter na galeria» em cada modelo. Veículos, monumentos e edifícios já não estão na galeria.",
+    "ja": "ギャラリー →「AutoSculpt 3D 用にライブラリを準備」：ギャラリーの各モデル（希望すれば自分のモデルも）を AutoSculpt 3D のローポリ彫刻にし、修正・確認します。悪いものは隠します。各モデルに「除外」と「ギャラリーに残す」。乗り物・記念碑・建物はギャラリーから外しました。"
   },
   "history": [
+    {
+      "date": "2026-12-21T19:51:54Z",
+      "version": "1.0.40",
+      "notes": {
+        "en": "Gallery → «Make the library ready for AutoSculpt 3D»: every model of the gallery (and, if you want, of yours) becomes the low poly sculpture AutoSculpt 3D makes, mended and checked; the bad ones are hidden. «Throw away» and «Keep in the gallery» on each model. Vehicles, monuments and buildings are no longer in the gallery.",
+        "it": "Galleria → «Prepara la libreria per AutoSculpt 3D»: ogni modello della galleria (e, se vuoi, dei tuoi) diventa la scultura low poly che fa AutoSculpt 3D, aggiustato e controllato; quelli brutti vengono nascosti. «Scarta» e «Tieni nella galleria» su ogni modello. Veicoli, monumenti ed edifici non sono più nella galleria.",
+        "de": "Galerie → «Bibliothek für AutoSculpt 3D vorbereiten»: jedes Galeriemodell (und auf Wunsch deine) wird zur Low-Poly-Skulptur von AutoSculpt 3D, repariert und geprüft; schlechte werden ausgeblendet. «Verwerfen» und «In der Galerie behalten» bei jedem Modell. Fahrzeuge, Denkmäler und Gebäude sind nicht mehr in der Galerie.",
+        "fr": "Galerie → « Préparer la bibliothèque pour AutoSculpt 3D » : chaque modèle de la galerie (et, si tu veux, les tiens) devient la sculpture low poly d'AutoSculpt 3D, réparé et contrôlé ; les mauvais sont cachés. « Écarter » et « Garder dans la galerie » sur chaque modèle. Véhicules, monuments et bâtiments ne sont plus dans la galerie.",
+        "es": "Galería → «Preparar la biblioteca para AutoSculpt 3D»: cada modelo de la galería (y, si quieres, los tuyos) se convierte en la escultura low poly de AutoSculpt 3D, arreglado y comprobado; los malos se ocultan. «Descartar» y «Mantener en la galería» en cada modelo. Vehículos, monumentos y edificios ya no están en la galería.",
+        "pt": "Galeria → «Preparar a biblioteca para o AutoSculpt 3D»: cada modelo da galeria (e, se quiseres, os teus) torna-se a escultura low poly do AutoSculpt 3D, corrigido e verificado; os maus ficam escondidos. «Descartar» e «Manter na galeria» em cada modelo. Veículos, monumentos e edifícios já não estão na galeria.",
+        "ja": "ギャラリー →「AutoSculpt 3D 用にライブラリを準備」：ギャラリーの各モデル（希望すれば自分のモデルも）を AutoSculpt 3D のローポリ彫刻にし、修正・確認します。悪いものは隠します。各モデルに「除外」と「ギャラリーに残す」。乗り物・記念碑・建物はギャラリーから外しました。"
+      }
+    },
     {
       "date": "2026-12-21T19:33:30Z",
       "version": "1.0.39",
@@ -518,38 +531,25 @@
         "pt": "Novo ícone para o AutoSculpt Studio.",
         "ja": "AutoSculpt Studio の新しいアイコン。"
       }
-    },
-    {
-      "date": "2026-11-26T17:02:21Z",
-      "version": "1.0.1",
-      "notes": {
-        "en": "Two engines at once: the same pictures go to two engines, both models are kept and the one closer to the pictures is shown first.",
-        "it": "Due motori insieme: le stesse immagini vanno a due motori, si tengono tutti e due i modelli e prima compare quello più vicino alle immagini.",
-        "de": "Zwei Engines gleichzeitig: dieselben Bilder gehen an zwei Engines, beide Modelle bleiben erhalten und das, das den Bildern näher ist, wird zuerst gezeigt.",
-        "fr": "Deux moteurs à la fois : les mêmes images vont à deux moteurs, les deux modèles sont gardés et le plus proche des images s'affiche en premier.",
-        "es": "Dos motores a la vez: las mismas imágenes van a dos motores, se guardan los dos modelos y primero aparece el más parecido a las imágenes.",
-        "pt": "Dois motores ao mesmo tempo: as mesmas imagens vão para dois motores, os dois modelos são mantidos e primeiro aparece o mais parecido com as imagens.",
-        "ja": "2 つのエンジンを同時に：同じ画像を 2 つのエンジンに送り、両方のモデルを保存して、画像に近いほうを先に表示します。"
-      }
     }
   ],
   "ui": {
-    "version": "1.0.39",
+    "version": "1.0.40",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "3c87d91f2d65851c192db44f5fdc7e229dc59e916749a644bbf67374055ff388"
+        "sha256": "4b8e4edfd6bc5d949c2610187c130d8bbd7e71536ef74969a20b050fa1263d41"
       }
     ]
   },
   "app": {
-    "version": "1.0.24",
+    "version": "1.0.25",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "a79b183c712567d0a3248f068067d13a053ab6e1d62c55ee76075476adad1306"
+        "sha256": "3cfa29c6c7fb580e47397ae37e18d19e3720a547ff070ad2a6d78f66364f3771"
       }
     ]
   },

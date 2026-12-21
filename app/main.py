@@ -397,6 +397,7 @@ def gallery_get(rel, binary=True, timeout=40):
 CHANNEL_BASE = os.environ.get('AUTOSCULPT_CHANNEL_URL', AUTOSCULPT_CHANNEL)
 GALLERY_DIR = SUPPORT / 'gallery'
 GALLERY_SYNC = {'state': 'idle', 'done': 0, 'total': 0, 'error': ''}
+LOWPOLY_DIR = GALLERY_DIR / 'lowpoly'
 _gallery_lock = threading.Lock()
 
 def channel_get(rel, timeout=60):
@@ -473,6 +474,58 @@ def gallery_sync(only_pack=None):
             GALLERY_SYNC.update(state='done')
             shutil.rmtree(SUPPORT / 'library' / 'gallery', ignore_errors=True)
         return True
+
+def lowpoly_state():
+    f = LOWPOLY_DIR / 'state.json'
+    try:
+        d = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+    except Exception:
+        d = {}
+    if not isinstance(d.get('items'), dict):
+        d['items'] = {}
+    return d
+_lowpoly_lock = threading.Lock()
+
+def lowpoly_save(b):
+    mid = str(b.get('id') or '')
+    if not re.match('^[a-z0-9_@-]{1,120}$', mid):
+        raise UserError('Unknown model')
+    with _lowpoly_lock:
+        LOWPOLY_DIR.mkdir(parents=True, exist_ok=True)
+        if b.get('obj'):
+            data = base64.b64decode(b['obj'])
+            if len(data) > 4000000:
+                raise UserError('The file is too big')
+            tmp = LOWPOLY_DIR / (mid + '.obj.part')
+            tmp.write_bytes(data)
+            tmp.replace(LOWPOLY_DIR / (mid + '.obj'))
+        if b.get('thumb'):
+            data = base64.b64decode(b['thumb'])
+            if len(data) < 1000000:
+                (LOWPOLY_DIR / (mid + '.jpg')).write_bytes(data)
+        st = lowpoly_state()
+        rec = dict(st['items'].get(mid) or {})
+        r = b.get('rec')
+        if isinstance(r, dict):
+            for k in ('ok', 'faces', 'pieces', 'weldM', 'short', 'stands', 'ver'):
+                if k in r and isinstance(r[k], (bool, int, float)):
+                    rec[k] = r[k]
+            if isinstance(r.get('why'), list):
+                rec['why'] = [str(x)[:20] for x in r['why'][:8]]
+            if isinstance(r.get('done'), list):
+                rec['done'] = [str(x)[:20] for x in r['done'][:8]]
+        if b.get('user') in ('keep', 'drop', ''):
+            if b['user']:
+                rec['user'] = b['user']
+            else:
+                rec.pop('user', None)
+        st['items'][mid] = rec
+        (LOWPOLY_DIR / 'state.json').write_text(json.dumps(st), encoding='utf-8')
+        return rec
+
+def lowpoly_reset():
+    with _lowpoly_lock:
+        shutil.rmtree(LOWPOLY_DIR, ignore_errors=True)
 _gallery_started = [False, 0.0]
 
 def gallery_sync_later(delay=15, again=False):
@@ -497,6 +550,7 @@ def gallery_index():
         if not _gallery_started[0] or GALLERY_SYNC['state'] == 'error' or stale:
             gallery_sync_later(0, again=stale)
         out = dict(idx)
+        out['lowpoly'] = lowpoly_state()['items']
         out['local'] = True
         out['sync'] = dict(GALLERY_SYNC)
         return out
@@ -516,9 +570,11 @@ def gallery_index():
     _gallery_index[0] = data
     return data
 
-def gallery_model(cat, mid):
+def gallery_model(cat, mid, orig=False):
     if not re.match('^[a-z0-9_]{1,40}$', cat or '') or not re.match('^[a-z0-9_@-]{1,120}$', mid or ''):
         raise UserError('Unknown model')
+    if not orig and (LOWPOLY_DIR / (mid + '.obj')).exists():
+        return LOWPOLY_DIR / (mid + '.obj')
     idx = gallery_local_index()
     if idx:
         m = next((x for x in idx['models'] if x.get('id') == mid), None)
@@ -1388,8 +1444,10 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_error(404)
             m = re.match('^/gallery-thumb/([a-z0-9_@-]{1,120})\\.jpg$', path)
             if m:
-                f = GALLERY_DIR / 'thumbs' / (m.group(1) + '.jpg')
-                return self.send_file(f, 'image/jpeg', {'Cache-Control': 'max-age=86400'}) if f.exists() else self.send_error(404)
+                f = LOWPOLY_DIR / (m.group(1) + '.jpg')
+                if not f.exists():
+                    f = GALLERY_DIR / 'thumbs' / (m.group(1) + '.jpg')
+                return self.send_file(f, 'image/jpeg', {'Cache-Control': 'no-cache'}) if f.exists() else self.send_error(404)
             if path.startswith('/vendor/'):
                 d, bundled = ui_dir()
                 rel = Path(urllib.parse.unquote(path[1:]))
@@ -1504,7 +1562,7 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     if path.endswith('index'):
                         return self.send_json(gallery_index())
-                    f = gallery_model((q.get('cat') or [''])[0], (q.get('id') or [''])[0])
+                    f = gallery_model((q.get('cat') or [''])[0], (q.get('id') or [''])[0], (q.get('orig') or [''])[0] == '1')
                     return self.send_file(f, 'text/plain; charset=utf-8')
                 except UserError as exc:
                     return self.send_json({'error': exc.text, 'error_values': exc.values}, 502)
@@ -1668,6 +1726,14 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json({'id': fab_import(b.get('uid'), b.get('title') or '', b.get('author') or '')})
                 except UserError as exc:
                     return self.send_json({'error': exc.text, 'values': exc.values}, 502)
+            if path == '/api/gallery/lowpoly':
+                if b.get('reset'):
+                    lowpoly_reset()
+                    return self.send_json({'ok': True})
+                try:
+                    return self.send_json(lowpoly_save(b))
+                except UserError as exc:
+                    return self.send_json({'error': exc.text, 'values': exc.values}, 400)
             if path == '/api/models/save':
                 try:
                     return self.send_json({'id': models_save(b)})
