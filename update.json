@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.34",
-  "notes": "Poly Pizza is back, with previews. Cleaning no longer removes ears, tails and legs that low poly models have as separate pieces stuck into the body: only bits floating apart go.",
+  "latest": "1.0.35",
+  "notes": "Engines and keys now also lists Poly Pizza (add or change the key) and Fab (no key needed). The «Poly Pizza key…» button stays in the free models search.",
   "notes_i18n": {
-    "en": "Poly Pizza is back, with previews. Cleaning no longer removes ears, tails and legs that low poly models have as separate pieces stuck into the body: only bits floating apart go.",
-    "it": "Poly Pizza è di nuovo attivo, con le anteprime. La pulizia non toglie più orecchie, code e zampe che nei modelli low poly sono pezzi separati infilati nel corpo: vanno via solo i pezzetti staccati.",
-    "de": "Poly Pizza ist wieder da, mit Vorschauen. Die Bereinigung entfernt keine Ohren, Schwänze und Beine mehr, die bei Low-Poly-Modellen eigene, in den Körper gesteckte Teile sind: nur frei schwebende Teile gehen.",
-    "fr": "Poly Pizza est de retour, avec les aperçus. Le nettoyage n'enlève plus les oreilles, queues et pattes qui, dans les modèles low poly, sont des pièces séparées enfoncées dans le corps : seuls les morceaux détachés partent.",
-    "es": "Poly Pizza vuelve, con las vistas previas. La limpieza ya no quita orejas, colas y patas que en los modelos low poly son piezas aparte metidas en el cuerpo: solo se van los trozos sueltos.",
-    "pt": "O Poly Pizza voltou, com as prévias. A limpeza não remove mais orelhas, caudas e patas que nos modelos low poly são peças separadas encaixadas no corpo: só saem os pedaços soltos.",
-    "ja": "Poly Pizza がプレビュー付きで戻りました。クリーンアップは、ローポリモデルで胴体に差し込まれた別パーツの耳・尾・脚を消さなくなりました。離れた小片だけを取り除きます。"
+    "en": "Engines and keys now also lists Poly Pizza (add or change the key) and Fab (no key needed). The «Poly Pizza key…» button stays in the free models search.",
+    "it": "In «Motori e chiavi» ci sono anche Poly Pizza (aggiungi o cambia la chiave) e Fab (non serve chiave). Il pulsante «Chiave di Poly Pizza…» resta nella ricerca dei modelli gratuiti.",
+    "de": "«Engines und Schlüssel» zeigt jetzt auch Poly Pizza (Schlüssel hinzufügen oder ändern) und Fab (kein Schlüssel nötig).",
+    "fr": "«Moteurs et clés» affiche aussi Poly Pizza (ajouter ou changer la clé) et Fab (aucune clé).",
+    "es": "«Motores y claves» muestra también Poly Pizza (añadir o cambiar la clave) y Fab (sin clave).",
+    "pt": "«Motores e chaves» mostra também Poly Pizza (adicionar ou trocar a chave) e Fab (sem chave).",
+    "ja": "「エンジンとキー」に Poly Pizza(キーの追加・変更)と Fab(キー不要)を追加しました。"
   },
   "history": [
+    {
+      "date": "2026-12-21T14:39:42Z",
+      "version": "1.0.35",
+      "notes": {
+        "en": "Engines and keys now also lists Poly Pizza (add or change the key) and Fab (no key needed). The «Poly Pizza key…» button stays in the free models search.",
+        "it": "In «Motori e chiavi» ci sono anche Poly Pizza (aggiungi o cambia la chiave) e Fab (non serve chiave). Il pulsante «Chiave di Poly Pizza…» resta nella ricerca dei modelli gratuiti.",
+        "de": "«Engines und Schlüssel» zeigt jetzt auch Poly Pizza (Schlüssel hinzufügen oder ändern) und Fab (kein Schlüssel nötig).",
+        "fr": "«Moteurs et clés» affiche aussi Poly Pizza (ajouter ou changer la clé) et Fab (aucune clé).",
+        "es": "«Motores y claves» muestra también Poly Pizza (añadir o cambiar la clave) y Fab (sin clave).",
+        "pt": "«Motores e chaves» mostra também Poly Pizza (adicionar ou trocar a chave) e Fab (sem chave).",
+        "ja": "「エンジンとキー」に Poly Pizza(キーの追加・変更)と Fab(キー不要)を追加しました。"
+      }
+    },
     {
       "date": "2026-12-21T14:12:32Z",
       "version": "1.0.34",
@@ -482,12 +495,12 @@
     }
   ],
   "ui": {
-    "version": "1.0.34",
+    "version": "1.0.35",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "aef6568837be8f50e7cbf182b344dbd0b374e211d1ffd64025380050118509aa"
+        "sha256": "c1798b372c07dc7bccc6951ea37552b1811cdf8f1abf8460a25fd4f010781183"
       }
     ]
   },
