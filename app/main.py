@@ -1695,7 +1695,7 @@ class Handler(BaseHTTPRequestHandler):
                     while f.exists():
                         f, n = (folder / f'{Path(name).stem} {n}{Path(name).suffix}', n + 1)
                     f.write_bytes(base64.b64decode(b.get('b64') or ''))
-                    how = send_to_autosculpt(f)
+                    how = send_to_autosculpt(handoff_copy(f))
                     log('Model sent to AutoSculpt 3D:', f.name, how)
                     return self.send_json({'ok': True, 'path': str(f), 'how': how})
                 except UserError as exc:
@@ -2053,6 +2053,24 @@ def adopt_autosculpt_data():
             log('Taken over from AutoSculpt 3D:', ', '.join((m if not m.startswith('key ') else 'a key' for m in moved)))
     except Exception as e:
         log('Could not take over the engines of AutoSculpt 3D:', e)
+
+def handoff_copy(f):
+    if not IS_MAC:
+        return f
+    inbox = autosculpt_support() / 'incoming'
+    try:
+        inbox.mkdir(parents=True, exist_ok=True)
+        for old in inbox.iterdir():
+            if time.time() - old.stat().st_mtime > 7 * 86400:
+                shutil.rmtree(old, ignore_errors=True) if old.is_dir() else old.unlink(missing_ok=True)
+        d = inbox / f"{time.strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(2)}"
+        d.mkdir()
+        dst = d / f.name
+        shutil.copyfile(f, dst)
+        return dst
+    except Exception as exc:
+        log('Could not hand the model over through Application Support:', repr(exc))
+        return f
 
 def send_to_autosculpt(path):
     path = Path(path)

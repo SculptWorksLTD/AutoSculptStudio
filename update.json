@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
   "latest": "1.0.30",
-  "notes": "«Send to AutoSculpt 3D» works again on the Mac: the model is handed to AutoSculpt 3D through its open requests, also when it is still starting.",
+  "notes": "Mac: «Send to AutoSculpt 3D» now really opens the model. macOS did not let AutoSculpt 3D read the Documents folder of Studio; the model now goes through a folder both programs may use.",
   "notes_i18n": {
-    "en": "«Send to AutoSculpt 3D» works again on the Mac: the model is handed to AutoSculpt 3D through its open requests, also when it is still starting.",
-    "it": "«Manda ad AutoSculpt 3D» funziona di nuovo sul Mac: il modello passa ad AutoSculpt 3D dalle sue richieste di apertura, anche mentre si sta avviando.",
-    "de": "«An AutoSculpt 3D senden» funktioniert auf dem Mac wieder: Das Modell wird über die Öffnungsanfragen übergeben, auch während AutoSculpt 3D startet.",
-    "fr": "« Envoyer à AutoSculpt 3D » fonctionne de nouveau sur Mac : le modèle passe par les demandes d'ouverture, même pendant le démarrage.",
-    "es": "«Enviar a AutoSculpt 3D» vuelve a funcionar en Mac: el modelo pasa por las solicitudes de apertura, también mientras arranca.",
-    "pt": "«Enviar para o AutoSculpt 3D» volta a funcionar no Mac: o modelo passa pelos pedidos de abertura, também enquanto ele inicia.",
-    "ja": "Mac で「AutoSculpt 3D に送る」が再び動作します。起動中でもオープン要求を通じてモデルが渡されます。"
+    "en": "Mac: «Send to AutoSculpt 3D» now really opens the model. macOS did not let AutoSculpt 3D read the Documents folder of Studio; the model now goes through a folder both programs may use.",
+    "it": "Mac: «Manda ad AutoSculpt 3D» ora apre davvero il modello. macOS non lasciava leggere ad AutoSculpt 3D la cartella Documenti di Studio; adesso il modello passa da una cartella che i due programmi possono usare.",
+    "de": "Mac: «An AutoSculpt 3D senden» öffnet das Modell jetzt wirklich. macOS ließ AutoSculpt 3D den Dokumente-Ordner von Studio nicht lesen; das Modell geht jetzt über einen Ordner, den beide Programme nutzen dürfen.",
+    "fr": "Mac : « Envoyer à AutoSculpt 3D » ouvre maintenant vraiment le modèle. macOS empêchait AutoSculpt 3D de lire le dossier Documents de Studio ; le modèle passe désormais par un dossier accessible aux deux programmes.",
+    "es": "Mac: «Enviar a AutoSculpt 3D» ahora abre de verdad el modelo. macOS no dejaba a AutoSculpt 3D leer la carpeta Documentos de Studio; ahora el modelo pasa por una carpeta que ambos programas pueden usar.",
+    "pt": "Mac: «Enviar para o AutoSculpt 3D» agora abre mesmo o modelo. O macOS não deixava o AutoSculpt 3D ler a pasta Documentos do Studio; agora o modelo passa por uma pasta que os dois programas podem usar.",
+    "ja": "Mac：「AutoSculpt 3D に送る」で確実にモデルが開くようになりました。macOS が Studio の書類フォルダの読み取りを許可していなかったため、両方のプログラムが使えるフォルダ経由で渡します。"
   },
   "history": [
+    {
+      "date": "2026-12-21T08:37:40Z",
+      "version": "1.0.30",
+      "notes": {
+        "en": "Mac: «Send to AutoSculpt 3D» now really opens the model. macOS did not let AutoSculpt 3D read the Documents folder of Studio; the model now goes through a folder both programs may use.",
+        "it": "Mac: «Manda ad AutoSculpt 3D» ora apre davvero il modello. macOS non lasciava leggere ad AutoSculpt 3D la cartella Documenti di Studio; adesso il modello passa da una cartella che i due programmi possono usare.",
+        "de": "Mac: «An AutoSculpt 3D senden» öffnet das Modell jetzt wirklich. macOS ließ AutoSculpt 3D den Dokumente-Ordner von Studio nicht lesen; das Modell geht jetzt über einen Ordner, den beide Programme nutzen dürfen.",
+        "fr": "Mac : « Envoyer à AutoSculpt 3D » ouvre maintenant vraiment le modèle. macOS empêchait AutoSculpt 3D de lire le dossier Documents de Studio ; le modèle passe désormais par un dossier accessible aux deux programmes.",
+        "es": "Mac: «Enviar a AutoSculpt 3D» ahora abre de verdad el modelo. macOS no dejaba a AutoSculpt 3D leer la carpeta Documentos de Studio; ahora el modelo pasa por una carpeta que ambos programas pueden usar.",
+        "pt": "Mac: «Enviar para o AutoSculpt 3D» agora abre mesmo o modelo. O macOS não deixava o AutoSculpt 3D ler a pasta Documentos do Studio; agora o modelo passa por uma pasta que os dois programas podem usar.",
+        "ja": "Mac：「AutoSculpt 3D に送る」で確実にモデルが開くようになりました。macOS が Studio の書類フォルダの読み取りを許可していなかったため、両方のプログラムが使えるフォルダ経由で渡します。"
+      }
+    },
     {
       "date": "2026-12-21T08:28:40Z",
       "version": "1.0.30",
@@ -427,12 +440,12 @@
     ]
   },
   "app": {
-    "version": "1.0.18",
+    "version": "1.0.19",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "36163566bf613587a07559c4ac9cc755448f2f4096010329a690023baadf088d"
+        "sha256": "148330a0283a047de997ae2c95cc22cad6b08b173abe79069d8a514a178350d0"
       }
     ]
   },
