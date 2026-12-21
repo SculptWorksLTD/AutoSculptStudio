@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.38",
-  "notes": "The gallery has 243 more models. Each one keeps its author and licence; for models that ask for it, write the author's name if you sell the sculpture.",
+  "latest": "1.0.39",
+  "notes": "The gallery now shows the new models as soon as they arrive on the computer, without reopening the program.",
   "notes_i18n": {
-    "en": "The gallery has 243 more models. Each one keeps its author and licence; for models that ask for it, write the author's name if you sell the sculpture.",
-    "it": "La galleria ha 243 modelli in più. Ognuno tiene autore e licenza; per i modelli che lo chiedono, se vendi la scultura scrivi il nome dell'autore.",
-    "de": "Die Galerie hat 243 Modelle mehr. Jedes behält Autor und Lizenz.",
-    "fr": "La galerie compte 243 modèles de plus. Chacun garde son auteur et sa licence.",
-    "es": "La galería tiene 243 modelos más. Cada uno conserva autor y licencia.",
-    "pt": "A galeria tem mais 243 modelos. Cada um mantém autor e licença.",
-    "ja": "ギャラリーに243体のモデルを追加しました。各モデルの作者とライセンスが保存されます。"
+    "en": "The gallery now shows the new models as soon as they arrive on the computer, without reopening the program.",
+    "it": "La galleria mostra i modelli nuovi appena arrivano sul computer, senza riaprire il programma.",
+    "de": "Die Galerie zeigt neue Modelle, sobald sie auf dem Computer angekommen sind, ohne Neustart des Programms.",
+    "fr": "La galerie affiche les nouveaux modèles dès qu'ils arrivent sur l'ordinateur, sans rouvrir le programme.",
+    "es": "La galería muestra los modelos nuevos en cuanto llegan al ordenador, sin volver a abrir el programa.",
+    "pt": "A galeria mostra os novos modelos assim que chegam ao computador, sem reabrir o programa.",
+    "ja": "新しいモデルはコンピューターに届きしだいギャラリーに表示され、プログラムを開き直す必要はありません。"
   },
   "history": [
+    {
+      "date": "2026-12-21T19:33:30Z",
+      "version": "1.0.39",
+      "notes": {
+        "en": "The gallery now shows the new models as soon as they arrive on the computer, without reopening the program.",
+        "it": "La galleria mostra i modelli nuovi appena arrivano sul computer, senza riaprire il programma.",
+        "de": "Die Galerie zeigt neue Modelle, sobald sie auf dem Computer angekommen sind, ohne Neustart des Programms.",
+        "fr": "La galerie affiche les nouveaux modèles dès qu'ils arrivent sur l'ordinateur, sans rouvrir le programme.",
+        "es": "La galería muestra los modelos nuevos en cuanto llegan al ordenador, sin volver a abrir el programa.",
+        "pt": "A galeria mostra os novos modelos assim que chegam ao computador, sem reabrir o programa.",
+        "ja": "新しいモデルはコンピューターに届きしだいギャラリーに表示され、プログラムを開き直す必要はありません。"
+      }
+    },
     {
       "date": "2026-12-21T19:03:34Z",
       "version": "1.0.38",
@@ -518,38 +531,25 @@
         "pt": "Dois motores ao mesmo tempo: as mesmas imagens vão para dois motores, os dois modelos são mantidos e primeiro aparece o mais parecido com as imagens.",
         "ja": "2 つのエンジンを同時に：同じ画像を 2 つのエンジンに送り、両方のモデルを保存して、画像に近いほうを先に表示します。"
       }
-    },
-    {
-      "date": "2026-11-26T16:18:01Z",
-      "version": "1.0.0",
-      "notes": {
-        "en": "First version of AutoSculpt Studio: 3D models from a description, photos, the phone or the gallery, sent to AutoSculpt 3D with one click.",
-        "it": "Prima versione di AutoSculpt Studio: modelli 3D da una descrizione, da foto, dal telefono o dalla galleria, mandati ad AutoSculpt 3D con un clic.",
-        "de": "Erste Version von AutoSculpt Studio: 3D-Modelle aus einer Beschreibung, aus Fotos, vom Handy oder aus der Galerie, mit einem Klick an AutoSculpt 3D gesendet.",
-        "fr": "Première version d'AutoSculpt Studio : modèles 3D à partir d'une description, de photos, du téléphone ou de la galerie, envoyés à AutoSculpt 3D en un clic.",
-        "es": "Primera versión de AutoSculpt Studio: modelos 3D a partir de una descripción, de fotos, del teléfono o de la galería, enviados a AutoSculpt 3D con un clic.",
-        "pt": "Primeira versão do AutoSculpt Studio: modelos 3D a partir de uma descrição, de fotos, do celular ou da galeria, enviados ao AutoSculpt 3D com um clique.",
-        "ja": "AutoSculpt Studio の最初のバージョン：説明、写真、スマートフォン、ギャラリーから 3D モデルを作り、ワンクリックで AutoSculpt 3D に送ります。"
-      }
     }
   ],
   "ui": {
-    "version": "1.0.38",
+    "version": "1.0.39",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "343d233005b4860dda1507afbc5d4198802bebf9d3b5fc20dbc3f268955b96e7"
+        "sha256": "3c87d91f2d65851c192db44f5fdc7e229dc59e916749a644bbf67374055ff388"
       }
     ]
   },
   "app": {
-    "version": "1.0.23",
+    "version": "1.0.24",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "882a70abc2f0874a66608f884c2beb77da5e34a01ee7d06d8f052d4087876e3f"
+        "sha256": "a79b183c712567d0a3248f068067d13a053ab6e1d62c55ee76075476adad1306"
       }
     ]
   },

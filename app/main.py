@@ -473,12 +473,13 @@ def gallery_sync(only_pack=None):
             GALLERY_SYNC.update(state='done')
             shutil.rmtree(SUPPORT / 'library' / 'gallery', ignore_errors=True)
         return True
-_gallery_started = [False]
+_gallery_started = [False, 0.0]
 
-def gallery_sync_later(delay=15):
-    if _gallery_started[0] and GALLERY_SYNC['state'] != 'error':
+def gallery_sync_later(delay=15, again=False):
+    if _gallery_started[0] and GALLERY_SYNC['state'] != 'error' and (not again):
         return
     _gallery_started[0] = True
+    _gallery_started[1] = time.time() + delay
     GALLERY_SYNC.update(state='running', error='')
 
     def run():
@@ -492,8 +493,9 @@ def gallery_sync_later(delay=15):
 def gallery_index():
     idx = gallery_local_index()
     if idx:
-        if not _gallery_started[0] or GALLERY_SYNC['state'] == 'error':
-            gallery_sync_later(0)
+        stale = GALLERY_SYNC['state'] == 'done' and time.time() - _gallery_started[1] > 1800
+        if not _gallery_started[0] or GALLERY_SYNC['state'] == 'error' or stale:
+            gallery_sync_later(0, again=stale)
         out = dict(idx)
         out['local'] = True
         out['sync'] = dict(GALLERY_SYNC)
