@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.41",
-  "notes": "The gallery now arrives already low poly and checked: the old models and the copies made on this computer are removed by themselves. Studio is lighter: unused parts taken out.",
+  "latest": "1.0.42",
+  "notes": "The gallery and «Make the library ready» now make 60 cm sculptures (330 facets, sides of at least 10 mm): opened in AutoSculpt 3D they stay as in the preview.",
   "notes_i18n": {
-    "en": "The gallery now arrives already low poly and checked: the old models and the copies made on this computer are removed by themselves. Studio is lighter: unused parts taken out.",
-    "it": "La galleria ora arriva già low poly e controllata: i modelli vecchi e le copie fatte su questo computer si cancellano da sole. Studio è più leggero: tolte le parti che non servivano.",
-    "de": "Die Galerie kommt jetzt schon als Low Poly und geprüft: alte Modelle und auf diesem Computer gemachte Kopien werden von selbst gelöscht. Studio ist leichter: ungenutzte Teile entfernt.",
-    "fr": "La galerie arrive maintenant déjà low poly et contrôlée : les anciens modèles et les copies faites sur cet ordinateur sont supprimés d'eux-mêmes. Studio est plus léger : parties inutiles retirées.",
-    "es": "La galería llega ahora ya low poly y comprobada: los modelos viejos y las copias hechas en este ordenador se borran solos. Studio es más ligero: quitadas las partes que no servían.",
-    "pt": "A galeria chega agora já low poly e verificada: os modelos antigos e as cópias feitas neste computador apagam-se sozinhos. O Studio está mais leve: retiradas as partes que não serviam.",
-    "ja": "ギャラリーはローポリ化・確認済みで届くようになりました：古いモデルとこのコンピューターで作ったコピーは自動で削除されます。Studio は不要な部分を外して軽くなりました。"
+    "en": "The gallery and «Make the library ready» now make 60 cm sculptures (330 facets, sides of at least 10 mm): opened in AutoSculpt 3D they stay as in the preview.",
+    "it": "La galleria e «Prepara la libreria» ora fanno sculture da 60 cm (330 facce, lati di almeno 10 mm): aperte in AutoSculpt 3D restano come nell'anteprima.",
+    "de": "Galerie fertiger Modelle für 60-cm-Skulpturen neu gemacht (330 Facetten, Seiten ab 10 mm): in AutoSculpt 3D geöffnet bleiben sie wie in der Vorschau.",
+    "fr": "Galerie de modèles prêts refaite pour des sculptures de 60 cm (330 facettes, côtés d'au moins 10 mm) : ouverts dans AutoSculpt 3D, ils restent comme dans l'aperçu.",
+    "es": "Galería de modelos listos rehecha para esculturas de 60 cm (330 caras, lados de al menos 10 mm): abiertos en AutoSculpt 3D quedan como en la vista previa.",
+    "pt": "Galeria de modelos prontos refeita para esculturas de 60 cm (330 faces, lados de pelo menos 10 mm): abertos no AutoSculpt 3D ficam como na pré-visualização.",
+    "ja": "完成モデルのギャラリーを 60 cm の彫刻用に作り直しました（330 面、辺は 10 mm 以上）：AutoSculpt 3D で開いてもプレビューのままです。"
   },
   "history": [
+    {
+      "date": "2026-12-21T21:15:06Z",
+      "version": "1.0.42",
+      "notes": {
+        "en": "The gallery and «Make the library ready» now make 60 cm sculptures (330 facets, sides of at least 10 mm): opened in AutoSculpt 3D they stay as in the preview.",
+        "it": "La galleria e «Prepara la libreria» ora fanno sculture da 60 cm (330 facce, lati di almeno 10 mm): aperte in AutoSculpt 3D restano come nell'anteprima.",
+        "de": "Galerie fertiger Modelle für 60-cm-Skulpturen neu gemacht (330 Facetten, Seiten ab 10 mm): in AutoSculpt 3D geöffnet bleiben sie wie in der Vorschau.",
+        "fr": "Galerie de modèles prêts refaite pour des sculptures de 60 cm (330 facettes, côtés d'au moins 10 mm) : ouverts dans AutoSculpt 3D, ils restent comme dans l'aperçu.",
+        "es": "Galería de modelos listos rehecha para esculturas de 60 cm (330 caras, lados de al menos 10 mm): abiertos en AutoSculpt 3D quedan como en la vista previa.",
+        "pt": "Galeria de modelos prontos refeita para esculturas de 60 cm (330 faces, lados de pelo menos 10 mm): abertos no AutoSculpt 3D ficam como na pré-visualização.",
+        "ja": "完成モデルのギャラリーを 60 cm の彫刻用に作り直しました（330 面、辺は 10 mm 以上）：AutoSculpt 3D で開いてもプレビューのままです。"
+      }
+    },
     {
       "date": "2026-12-21T20:25:12Z",
       "version": "1.0.41",
@@ -518,28 +531,15 @@
         "pt": "Imagens sem pagar a API: «Copiar e abrir o Gemini» copia o prompt e abre o Gemini; cole ou arraste no AutoSculpt Studio a imagem feita lá e o modelo 3D é construído a partir das três vistas. Funciona também pelo celular.",
         "ja": "API の支払いなしで画像を作成：「コピーして Gemini を開く」でプロンプトをコピーして Gemini を開き、そこで作った画像を AutoSculpt Studio に貼り付けるかドラッグすると、3つのビューから 3D モデルを作ります。スマートフォンからも使えます。"
       }
-    },
-    {
-      "date": "2026-11-26T18:11:17Z",
-      "version": "1.0.3",
-      "notes": {
-        "en": "Gemini is much faster: the prompt is written in a few seconds, and a picture that cannot be drawn tells you why at once. One picture per description, and Gemini decides by itself whether the subject is symmetric.",
-        "it": "Gemini molto più veloce: il prompt arriva in pochi secondi e, se un'immagine non si può disegnare, il motivo compare subito. Una sola immagine per descrizione, e Gemini decide da solo se il soggetto è simmetrico.",
-        "de": "Gemini ist viel schneller: Der Prompt kommt in wenigen Sekunden, und wenn ein Bild nicht gezeichnet werden kann, steht der Grund sofort da. Ein Bild pro Beschreibung, und Gemini entscheidet selbst, ob das Motiv symmetrisch ist.",
-        "fr": "Gemini est beaucoup plus rapide : le prompt arrive en quelques secondes et, si une image ne peut pas être dessinée, la raison s'affiche tout de suite. Une seule image par description, et Gemini décide seul si le sujet est symétrique.",
-        "es": "Gemini es mucho más rápido: el prompt llega en pocos segundos y, si una imagen no se puede dibujar, el motivo aparece enseguida. Una sola imagen por descripción, y Gemini decide solo si el sujeto es simétrico.",
-        "pt": "O Gemini ficou muito mais rápido: o prompt chega em poucos segundos e, se uma imagem não puder ser desenhada, o motivo aparece na hora. Uma imagem por descrição, e o Gemini decide sozinho se o objeto é simétrico.",
-        "ja": "Gemini が大幅に速くなりました。プロンプトは数秒で書かれ、画像を描けない場合はすぐに理由が表示されます。説明ごとに画像は1枚で、題材が左右対称かどうかは Gemini が判断します。"
-      }
     }
   ],
   "ui": {
-    "version": "1.0.41",
+    "version": "1.0.42",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "c67b2ab36daa2cb150c3c10f13dd42a5706c5a64e791b5854653b70d66549674"
+        "sha256": "29dee3a087b9cc95dfc4015ee4b62af3c7de264f36a11d99d018d3eef03433de"
       }
     ]
   },
