@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.35",
-  "notes": "Engines and keys now also lists Poly Pizza (add or change the key) and Fab (no key needed). The «Poly Pizza key…» button stays in the free models search.",
+  "latest": "1.0.36",
+  "notes": "Poly Pizza previews now show also on old Macs (Catalina), which cannot read WebP pictures by themselves. New ready models in the gallery: figures, trees, palms, cactuses, sea animals and a dragon.",
   "notes_i18n": {
-    "en": "Engines and keys now also lists Poly Pizza (add or change the key) and Fab (no key needed). The «Poly Pizza key…» button stays in the free models search.",
-    "it": "In «Motori e chiavi» ci sono anche Poly Pizza (aggiungi o cambia la chiave) e Fab (non serve chiave). Il pulsante «Chiave di Poly Pizza…» resta nella ricerca dei modelli gratuiti.",
-    "de": "«Engines und Schlüssel» zeigt jetzt auch Poly Pizza (Schlüssel hinzufügen oder ändern) und Fab (kein Schlüssel nötig).",
-    "fr": "«Moteurs et clés» affiche aussi Poly Pizza (ajouter ou changer la clé) et Fab (aucune clé).",
-    "es": "«Motores y claves» muestra también Poly Pizza (añadir o cambiar la clave) y Fab (sin clave).",
-    "pt": "«Motores e chaves» mostra também Poly Pizza (adicionar ou trocar a chave) e Fab (sem chave).",
-    "ja": "「エンジンとキー」に Poly Pizza(キーの追加・変更)と Fab(キー不要)を追加しました。"
+    "en": "Poly Pizza previews now show also on old Macs (Catalina), which cannot read WebP pictures by themselves. New ready models in the gallery: figures, trees, palms, cactuses, sea animals and a dragon.",
+    "it": "Le anteprime di Poly Pizza ora si vedono anche sui Mac vecchi (Catalina), che da soli non leggono le immagini WebP. Nuovi modelli pronti in galleria: figure, alberi, palme, cactus, animali marini e un drago.",
+    "de": "Die Vorschauen von Poly Pizza erscheinen jetzt auch auf alten Macs (Catalina). Neue fertige Modelle in der Galerie.",
+    "fr": "Les aperçus de Poly Pizza s'affichent maintenant aussi sur les anciens Mac (Catalina). Nouveaux modèles prêts dans la galerie.",
+    "es": "Las vistas previas de Poly Pizza ahora se ven también en Mac antiguos (Catalina). Nuevos modelos listos en la galería.",
+    "pt": "As prévias do Poly Pizza agora aparecem também em Macs antigos (Catalina). Novos modelos prontos na galeria.",
+    "ja": "古い Mac(Catalina)でも Poly Pizza のプレビューが表示されるようになりました。ギャラリーに新しいモデル。"
   },
   "history": [
+    {
+      "date": "2026-12-21T15:05:37Z",
+      "version": "1.0.36",
+      "notes": {
+        "en": "Poly Pizza previews now show also on old Macs (Catalina), which cannot read WebP pictures by themselves. New ready models in the gallery: figures, trees, palms, cactuses, sea animals and a dragon.",
+        "it": "Le anteprime di Poly Pizza ora si vedono anche sui Mac vecchi (Catalina), che da soli non leggono le immagini WebP. Nuovi modelli pronti in galleria: figure, alberi, palme, cactus, animali marini e un drago.",
+        "de": "Die Vorschauen von Poly Pizza erscheinen jetzt auch auf alten Macs (Catalina). Neue fertige Modelle in der Galerie.",
+        "fr": "Les aperçus de Poly Pizza s'affichent maintenant aussi sur les anciens Mac (Catalina). Nouveaux modèles prêts dans la galerie.",
+        "es": "Las vistas previas de Poly Pizza ahora se ven también en Mac antiguos (Catalina). Nuevos modelos listos en la galería.",
+        "pt": "As prévias do Poly Pizza agora aparecem também em Macs antigos (Catalina). Novos modelos prontos na galeria.",
+        "ja": "古い Mac(Catalina)でも Poly Pizza のプレビューが表示されるようになりました。ギャラリーに新しいモデル。"
+      }
+    },
     {
       "date": "2026-12-21T14:39:42Z",
       "version": "1.0.35",
@@ -495,12 +508,12 @@
     }
   ],
   "ui": {
-    "version": "1.0.35",
+    "version": "1.0.36",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "c1798b372c07dc7bccc6951ea37552b1811cdf8f1abf8460a25fd4f010781183"
+        "sha256": "a445d95138db1e0e914235254c30297b30e4f3f74c92da52954291c0e6767d56"
       }
     ]
   },
