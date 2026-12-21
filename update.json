@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.33",
-  "notes": "The search is back to Fab only: Poly Pizza's file server blocks downloads from programs.",
+  "latest": "1.0.34",
+  "notes": "Poly Pizza is back, with previews. Cleaning no longer removes ears, tails and legs that low poly models have as separate pieces stuck into the body: only bits floating apart go.",
   "notes_i18n": {
-    "en": "The search is back to Fab only: Poly Pizza's file server blocks downloads from programs.",
-    "it": "La ricerca torna solo su Fab: il server dei file di Poly Pizza blocca gli scaricamenti dai programmi.",
-    "de": "Die Suche läuft wieder nur über Fab: Der Dateiserver von Poly Pizza blockiert Downloads aus Programmen.",
-    "fr": "La recherche revient à Fab seul : le serveur de fichiers de Poly Pizza bloque les téléchargements depuis les programmes.",
-    "es": "La búsqueda vuelve a ser solo en Fab: el servidor de archivos de Poly Pizza bloquea las descargas desde programas.",
-    "pt": "A busca volta a ser só no Fab: o servidor de arquivos do Poly Pizza bloqueia downloads feitos por programas.",
-    "ja": "検索は Fab のみに戻りました。Poly Pizza のファイルサーバーがプログラムからのダウンロードをブロックするためです。"
+    "en": "Poly Pizza is back, with previews. Cleaning no longer removes ears, tails and legs that low poly models have as separate pieces stuck into the body: only bits floating apart go.",
+    "it": "Poly Pizza è di nuovo attivo, con le anteprime. La pulizia non toglie più orecchie, code e zampe che nei modelli low poly sono pezzi separati infilati nel corpo: vanno via solo i pezzetti staccati.",
+    "de": "Poly Pizza ist wieder da, mit Vorschauen. Die Bereinigung entfernt keine Ohren, Schwänze und Beine mehr, die bei Low-Poly-Modellen eigene, in den Körper gesteckte Teile sind: nur frei schwebende Teile gehen.",
+    "fr": "Poly Pizza est de retour, avec les aperçus. Le nettoyage n'enlève plus les oreilles, queues et pattes qui, dans les modèles low poly, sont des pièces séparées enfoncées dans le corps : seuls les morceaux détachés partent.",
+    "es": "Poly Pizza vuelve, con las vistas previas. La limpieza ya no quita orejas, colas y patas que en los modelos low poly son piezas aparte metidas en el cuerpo: solo se van los trozos sueltos.",
+    "pt": "O Poly Pizza voltou, com as prévias. A limpeza não remove mais orelhas, caudas e patas que nos modelos low poly são peças separadas encaixadas no corpo: só saem os pedaços soltos.",
+    "ja": "Poly Pizza がプレビュー付きで戻りました。クリーンアップは、ローポリモデルで胴体に差し込まれた別パーツの耳・尾・脚を消さなくなりました。離れた小片だけを取り除きます。"
   },
   "history": [
+    {
+      "date": "2026-12-21T14:12:32Z",
+      "version": "1.0.34",
+      "notes": {
+        "en": "Poly Pizza is back, with previews. Cleaning no longer removes ears, tails and legs that low poly models have as separate pieces stuck into the body: only bits floating apart go.",
+        "it": "Poly Pizza è di nuovo attivo, con le anteprime. La pulizia non toglie più orecchie, code e zampe che nei modelli low poly sono pezzi separati infilati nel corpo: vanno via solo i pezzetti staccati.",
+        "de": "Poly Pizza ist wieder da, mit Vorschauen. Die Bereinigung entfernt keine Ohren, Schwänze und Beine mehr, die bei Low-Poly-Modellen eigene, in den Körper gesteckte Teile sind: nur frei schwebende Teile gehen.",
+        "fr": "Poly Pizza est de retour, avec les aperçus. Le nettoyage n'enlève plus les oreilles, queues et pattes qui, dans les modèles low poly, sont des pièces séparées enfoncées dans le corps : seuls les morceaux détachés partent.",
+        "es": "Poly Pizza vuelve, con las vistas previas. La limpieza ya no quita orejas, colas y patas que en los modelos low poly son piezas aparte metidas en el cuerpo: solo se van los trozos sueltos.",
+        "pt": "O Poly Pizza voltou, com as prévias. A limpeza não remove mais orelhas, caudas e patas que nos modelos low poly são peças separadas encaixadas no corpo: só saem os pedaços soltos.",
+        "ja": "Poly Pizza がプレビュー付きで戻りました。クリーンアップは、ローポリモデルで胴体に差し込まれた別パーツの耳・尾・脚を消さなくなりました。離れた小片だけを取り除きます。"
+      }
+    },
     {
       "date": "2026-12-21T13:56:20Z",
       "version": "1.0.33",
@@ -469,22 +482,22 @@
     }
   ],
   "ui": {
-    "version": "1.0.33",
+    "version": "1.0.34",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "84ec628892833af218898f529aea7e5f02bcaafa769ac9cc34a18d1c3d36e26d"
+        "sha256": "aef6568837be8f50e7cbf182b344dbd0b374e211d1ffd64025380050118509aa"
       }
     ]
   },
   "app": {
-    "version": "1.0.20",
+    "version": "1.0.21",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "3bf789dc2752c20f688550c505c798f386dc3258f158ea7a81efde029e742cbf"
+        "sha256": "40722a19e8fdbd593f461069d38601054deef1b489a06b030ebea21950b7d2da"
       }
     ]
   },

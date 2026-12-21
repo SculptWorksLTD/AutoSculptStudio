@@ -1377,6 +1377,13 @@ class Handler(BaseHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(body)
                 return
+            m = re.match('^/pp-thumb/([A-Za-z0-9_-][A-Za-z0-9_.-]{3,120}\\.(webp|jpg|jpeg|png))$', path)
+            if m:
+                try:
+                    return self.send_file(*pp_thumb(m.group(1)), {'Cache-Control': 'max-age=604800'})
+                except Exception as exc:
+                    log('Poly Pizza preview failed:', m.group(1), repr(exc))
+                    return self.send_error(404)
             m = re.match('^/gallery-thumb/([a-z0-9_@-]{1,120})\\.jpg$', path)
             if m:
                 f = GALLERY_DIR / 'thumbs' / (m.group(1) + '.jpg')
@@ -2417,6 +2424,23 @@ def pp_search(q, page=0):
         out.append({'uid': 'pp:' + r['ID'], 'src': 'pp', 'title': str(r.get('Title') or '')[:80], 'author': str((r.get('Creator') or {}).get('Username') or '')[:60], 'thumb': thumb if thumb.startswith(PP_FILES) else '', 'tris': int(r.get('Tri Count') or 0), 'license': str(r.get('Licence') or ''), 'lowpoly': True, 'animated': bool(r.get('Animated'))})
     total = int(j.get('total') or 0)
     return {'results': out, 'next': page + 1 if (page + 1) * PP_PAGE < total else None, 'query': q, 'total': total}
+
+def pp_thumb(name):
+    d = SUPPORT / 'cache' / 'pp-thumbs'
+    d.mkdir(parents=True, exist_ok=True)
+    f = d / name
+    ext = name.rsplit('.', 1)[1].lower()
+    ctype = {'webp': 'image/webp', 'png': 'image/png'}.get(ext, 'image/jpeg')
+    if not f.exists():
+        req = urllib.request.Request(PP_FILES + urllib.parse.quote(name), headers={'User-Agent': 'AutoSculptStudio/' + VERSION})
+        with urlopen(req, 30) as h:
+            raw = h.read(2 * 2 ** 20 + 1)
+        if len(raw) > 2 * 2 ** 20 or raw[:1] == b'<':
+            raise ValueError('not a picture')
+        tmp = f.with_suffix(f.suffix + '.part')
+        tmp.write_bytes(raw)
+        tmp.replace(f)
+    return (f, ctype)
 
 def pp_import(pid):
     pid = str(pid or '').replace('pp:', '', 1)
