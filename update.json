@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.32",
-  "notes": "Search free models: Poly Pizza (thousands of low poly models, CC0 or CC-BY) now appears alongside Fab, with source and licence on every card.",
+  "latest": "1.0.33",
+  "notes": "The search is back to Fab only: Poly Pizza's file server blocks downloads from programs.",
   "notes_i18n": {
-    "en": "Search free models: Poly Pizza (thousands of low poly models, CC0 or CC-BY) now appears alongside Fab, with source and licence on every card.",
-    "it": "Cerca modelli gratuiti: oltre a Fab ora c'è Poly Pizza (migliaia di modelli già low poly, CC0 o CC-BY), con fonte e licenza su ogni scheda.",
-    "de": "Kostenlose Modelle suchen: neben Fab jetzt auch Poly Pizza (tausende Low-Poly-Modelle, CC0 oder CC-BY), mit Quelle und Lizenz auf jeder Karte.",
-    "fr": "Chercher des modèles gratuits : en plus de Fab, Poly Pizza (des milliers de modèles low poly, CC0 ou CC-BY), avec source et licence sur chaque carte.",
-    "es": "Buscar modelos gratuitos: además de Fab ahora está Poly Pizza (miles de modelos low poly, CC0 o CC-BY), con fuente y licencia en cada ficha.",
-    "pt": "Buscar modelos gratuitos: além do Fab agora há o Poly Pizza (milhares de modelos low poly, CC0 ou CC-BY), com fonte e licença em cada cartão.",
-    "ja": "無料モデルを探す：Fab に加えて Poly Pizza（CC0 または CC-BY のローポリモデル数千点）も検索。各カードに出典とライセンスを表示。"
+    "en": "The search is back to Fab only: Poly Pizza's file server blocks downloads from programs.",
+    "it": "La ricerca torna solo su Fab: il server dei file di Poly Pizza blocca gli scaricamenti dai programmi.",
+    "de": "Die Suche läuft wieder nur über Fab: Der Dateiserver von Poly Pizza blockiert Downloads aus Programmen.",
+    "fr": "La recherche revient à Fab seul : le serveur de fichiers de Poly Pizza bloque les téléchargements depuis les programmes.",
+    "es": "La búsqueda vuelve a ser solo en Fab: el servidor de archivos de Poly Pizza bloquea las descargas desde programas.",
+    "pt": "A busca volta a ser só no Fab: o servidor de arquivos do Poly Pizza bloqueia downloads feitos por programas.",
+    "ja": "検索は Fab のみに戻りました。Poly Pizza のファイルサーバーがプログラムからのダウンロードをブロックするためです。"
   },
   "history": [
+    {
+      "date": "2026-12-21T13:56:20Z",
+      "version": "1.0.33",
+      "notes": {
+        "en": "The search is back to Fab only: Poly Pizza's file server blocks downloads from programs.",
+        "it": "La ricerca torna solo su Fab: il server dei file di Poly Pizza blocca gli scaricamenti dai programmi.",
+        "de": "Die Suche läuft wieder nur über Fab: Der Dateiserver von Poly Pizza blockiert Downloads aus Programmen.",
+        "fr": "La recherche revient à Fab seul : le serveur de fichiers de Poly Pizza bloque les téléchargements depuis les programmes.",
+        "es": "La búsqueda vuelve a ser solo en Fab: el servidor de archivos de Poly Pizza bloquea las descargas desde programas.",
+        "pt": "A busca volta a ser só no Fab: o servidor de arquivos do Poly Pizza bloqueia downloads feitos por programas.",
+        "ja": "検索は Fab のみに戻りました。Poly Pizza のファイルサーバーがプログラムからのダウンロードをブロックするためです。"
+      }
+    },
     {
       "date": "2026-12-21T13:49:34Z",
       "version": "1.0.32",
@@ -456,12 +469,12 @@
     }
   ],
   "ui": {
-    "version": "1.0.32",
+    "version": "1.0.33",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "553de2a9b807d1fa7fc903c9d4e09fb5c2e822e16d6c5822bea63a86811fc5c6"
+        "sha256": "84ec628892833af218898f529aea7e5f02bcaafa769ac9cc34a18d1c3d36e26d"
       }
     ]
   },
