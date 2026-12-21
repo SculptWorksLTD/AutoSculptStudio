@@ -2062,7 +2062,10 @@ def send_to_autosculpt(path):
     if app is None:
         raise UserError('AutoSculpt 3D is not installed on this computer')
     if IS_MAC:
-        subprocess.Popen(['open', '-a', str(app), str(path)], env=other_app_env())
+        req = autosculpt_support() / 'open-requests'
+        req.mkdir(parents=True, exist_ok=True)
+        (req / f'{time.time_ns()}-studio.txt').write_text(str(path), encoding='utf-8')
+        subprocess.Popen(['open', '-a', str(app)], env=other_app_env())
         return 'opened'
     pid = autosculpt_support() / 'instance.pid'
     try:
