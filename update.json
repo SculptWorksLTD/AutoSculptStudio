@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.45",
-  "notes": "The engine on this computer now makes the model three times (from the three views of the sheet, or with three different starts from a single photo), compares each with the pictures and keeps only the closest. Free; it takes three times as long. It can be turned off in the window before the model is made.",
+  "latest": "1.0.46",
+  "notes": "«Make it three times» is on by default only where the engine is quick (Macs with an Apple chip, PCs with an NVIDIA card); on computers without a graphics card it is off and can be turned on by hand.",
   "notes_i18n": {
-    "it": "Il motore su questo computer ora fa il modello tre volte (dalle tre viste della scheda, o con tre partenze diverse da una sola foto), lo confronta con le immagini e tiene solo il più somigliante. Gratis; ci mette tre volte tanto. Si spegne nella finestra prima di creare il modello.",
-    "en": "The engine on this computer now makes the model three times (from the three views of the sheet, or with three different starts from a single photo), compares each with the pictures and keeps only the closest. Free; it takes three times as long. It can be turned off in the window before the model is made.",
-    "de": "Die Engine auf diesem Computer erstellt das Modell jetzt dreimal (aus den drei Ansichten des Blatts oder mit drei verschiedenen Starts aus einem Foto), vergleicht jedes mit den Bildern und behält nur das ähnlichste. Kostenlos; dauert dreimal so lange. Im Fenster vor dem Erstellen abschaltbar.",
-    "fr": "Le moteur sur cet ordinateur fait maintenant le modèle trois fois (depuis les trois vues de la planche, ou avec trois départs différents depuis une seule photo), compare chacun aux images et ne garde que le plus proche. Gratuit ; trois fois plus long. Désactivable dans la fenêtre avant la création.",
-    "es": "El motor de este ordenador ahora hace el modelo tres veces (desde las tres vistas de la hoja, o con tres inicios distintos desde una sola foto), compara cada uno con las imágenes y conserva solo el más parecido. Gratis; tarda tres veces más. Se puede desactivar en la ventana antes de crear el modelo.",
-    "pt": "O motor deste computador agora faz o modelo três vezes (a partir das três vistas da folha, ou com três inícios diferentes a partir de uma só foto), compara cada um com as imagens e mantém só o mais parecido. Grátis; demora três vezes mais. Pode ser desligado na janela antes de criar o modelo.",
-    "ja": "このコンピューターのエンジンはモデルを3回作るようになりました（シートの3つのビューから、または1枚の写真から3つの異なる開始で）。それぞれを画像と比較し、最も近いものだけを残します。無料、時間は3倍。作成前のウィンドウでオフにできます。"
+    "it": "«Fallo tre volte» è acceso di serie solo dove il motore è veloce (Mac con chip Apple, PC con scheda NVIDIA); sui computer senza scheda grafica è spento e si può accendere a mano.",
+    "en": "«Make it three times» is on by default only where the engine is quick (Macs with an Apple chip, PCs with an NVIDIA card); on computers without a graphics card it is off and can be turned on by hand.",
+    "de": "«Dreimal erstellen» ist nur dort standardmäßig an, wo die Engine schnell ist (Mac mit Apple-Chip, PC mit NVIDIA-Karte); auf Computern ohne Grafikkarte ist es aus und kann von Hand eingeschaltet werden.",
+    "fr": "« Le faire trois fois » est activé par défaut seulement là où le moteur est rapide (Mac avec puce Apple, PC avec carte NVIDIA) ; sur les ordinateurs sans carte graphique il est désactivé et peut être activé à la main.",
+    "es": "«Hacerlo tres veces» está activado de serie solo donde el motor es rápido (Mac con chip Apple, PC con tarjeta NVIDIA); en los ordenadores sin tarjeta gráfica está desactivado y se puede activar a mano.",
+    "pt": "«Fazer três vezes» vem ligado só onde o motor é rápido (Mac com chip Apple, PC com placa NVIDIA); nos computadores sem placa gráfica vem desligado e pode ser ligado à mão.",
+    "ja": "「3回作る」は、エンジンが速い環境（Apple チップの Mac、NVIDIA カードの PC）でのみ最初からオンです。グラフィックカードのないコンピューターではオフで、手動でオンにできます。"
   },
   "history": [
+    {
+      "date": "2026-12-22T10:33:29Z",
+      "version": "1.0.46",
+      "notes": {
+        "it": "«Fallo tre volte» è acceso di serie solo dove il motore è veloce (Mac con chip Apple, PC con scheda NVIDIA); sui computer senza scheda grafica è spento e si può accendere a mano.",
+        "en": "«Make it three times» is on by default only where the engine is quick (Macs with an Apple chip, PCs with an NVIDIA card); on computers without a graphics card it is off and can be turned on by hand.",
+        "de": "«Dreimal erstellen» ist nur dort standardmäßig an, wo die Engine schnell ist (Mac mit Apple-Chip, PC mit NVIDIA-Karte); auf Computern ohne Grafikkarte ist es aus und kann von Hand eingeschaltet werden.",
+        "fr": "« Le faire trois fois » est activé par défaut seulement là où le moteur est rapide (Mac avec puce Apple, PC avec carte NVIDIA) ; sur les ordinateurs sans carte graphique il est désactivé et peut être activé à la main.",
+        "es": "«Hacerlo tres veces» está activado de serie solo donde el motor es rápido (Mac con chip Apple, PC con tarjeta NVIDIA); en los ordenadores sin tarjeta gráfica está desactivado y se puede activar a mano.",
+        "pt": "«Fazer três vezes» vem ligado só onde o motor é rápido (Mac com chip Apple, PC com placa NVIDIA); nos computadores sem placa gráfica vem desligado e pode ser ligado à mão.",
+        "ja": "「3回作る」は、エンジンが速い環境（Apple チップの Mac、NVIDIA カードの PC）でのみ最初からオンです。グラフィックカードのないコンピューターではオフで、手動でオンにできます。"
+      }
+    },
     {
       "date": "2026-12-22T10:10:34Z",
       "version": "1.0.45",
@@ -518,28 +531,15 @@
         "pt": "O motor 3D rápido foi removido: seus arquivos são apagados sozinhos deste computador.",
         "ja": "高速3Dエンジンを削除しました。ファイルはこのコンピューターから自動的に削除されます。"
       }
-    },
-    {
-      "date": "2026-11-26T22:04:10Z",
-      "version": "1.0.5",
-      "notes": {
-        "en": "Fast 3D on this computer: the models now come out standing, like those of the other engine.",
-        "it": "3D veloce su questo computer: i modelli ora escono in piedi, come quelli dell'altro motore.",
-        "de": "Schnelles 3D auf diesem Computer: Die Modelle stehen jetzt aufrecht, wie die der anderen Engine.",
-        "fr": "3D rapide sur cet ordinateur : les modèles sortent maintenant debout, comme ceux de l'autre moteur.",
-        "es": "3D rápido en este ordenador: los modelos ahora salen de pie, como los del otro motor.",
-        "pt": "3D rápido neste computador: os modelos agora saem em pé, como os do outro motor.",
-        "ja": "このコンピューターで高速3D：もう一方のエンジンと同じく、モデルが立った向きで出力されるようになりました。"
-      }
     }
   ],
   "ui": {
-    "version": "1.0.45",
+    "version": "1.0.46",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "5b1caecbbc461c920edc9a1863ccef5cb0acb06395f6aebae7af44bb2d12c5dd"
+        "sha256": "2a74e9f8f5a71a87dbbfcb84ead495f9d7358994f3fc665c8af3bbad7d5e1504"
       }
     ]
   },
