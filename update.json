@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.44",
-  "notes": "«Prepare…» replaces «Clean up»: it stands the model up, removes bases and ground under it (also by hand, choosing the cut height), makes it one closed solid and checks from five sides that no part is missing; before and after side by side. «Send to AutoSculpt 3D» prepares it by itself. Gallery rebuilt: 1095 models with no bases.",
+  "latest": "1.0.45",
+  "notes": "The engine on this computer now makes the model three times (from the three views of the sheet, or with three different starts from a single photo), compares each with the pictures and keeps only the closest. Free; it takes three times as long. It can be turned off in the window before the model is made.",
   "notes_i18n": {
-    "it": "«Prepara…» al posto di «Pulisci»: raddrizza il modello, toglie basi e terreno sotto (anche a mano, scegliendo l'altezza del taglio), lo rende un solido chiuso e controlla da cinque lati che non manchi nessuna parte; prima e dopo affiancati. «Manda ad AutoSculpt 3D» lo prepara da solo. Galleria rifatta: 1095 modelli senza basi.",
-    "en": "«Prepare…» replaces «Clean up»: it stands the model up, removes bases and ground under it (also by hand, choosing the cut height), makes it one closed solid and checks from five sides that no part is missing; before and after side by side. «Send to AutoSculpt 3D» prepares it by itself. Gallery rebuilt: 1095 models with no bases.",
-    "de": "«Vorbereiten…» ersetzt «Aufräumen»: stellt das Modell auf, entfernt Sockel und Boden (auch von Hand mit gewählter Schnitthöhe), macht einen geschlossenen Körper und prüft von fünf Seiten, dass kein Teil fehlt; vorher und nachher nebeneinander. «An AutoSculpt 3D senden» bereitet es selbst vor. Galerie neu: 1095 Modelle ohne Sockel.",
-    "fr": "« Préparer… » remplace « Nettoyer » : redresse le modèle, retire socle et sol (aussi à la main, en choisissant la hauteur de coupe), en fait un solide fermé et vérifie sous cinq angles qu'aucune partie ne manque ; avant et après côte à côte. « Envoyer à AutoSculpt 3D » le prépare tout seul. Galerie refaite : 1095 modèles sans socle.",
-    "es": "«Preparar…» sustituye a «Limpiar»: endereza el modelo, quita bases y terreno (también a mano, eligiendo la altura del corte), lo convierte en un sólido cerrado y comprueba desde cinco lados que no falte nada; antes y después lado a lado. «Enviar a AutoSculpt 3D» lo prepara solo. Galería rehecha: 1095 modelos sin bases.",
-    "pt": "«Preparar…» substitui «Limpar»: endireita o modelo, tira bases e terreno (também à mão, escolhendo a altura do corte), torna-o um sólido fechado e verifica de cinco lados que não falta nada; antes e depois lado a lado. «Enviar para o AutoSculpt 3D» prepara-o sozinho. Galeria refeita: 1095 modelos sem bases.",
-    "ja": "「整理」が「準備…」になりました：モデルを立て、下の台座や地面を取り除き（切る高さを選んで手動でも可）、閉じた立体にし、5方向から欠けた部分がないか確認します。前後を並べて表示。「AutoSculpt 3Dに送る」は自動で準備します。ギャラリーを作り直し：台座のない1095モデル。"
+    "it": "Il motore su questo computer ora fa il modello tre volte (dalle tre viste della scheda, o con tre partenze diverse da una sola foto), lo confronta con le immagini e tiene solo il più somigliante. Gratis; ci mette tre volte tanto. Si spegne nella finestra prima di creare il modello.",
+    "en": "The engine on this computer now makes the model three times (from the three views of the sheet, or with three different starts from a single photo), compares each with the pictures and keeps only the closest. Free; it takes three times as long. It can be turned off in the window before the model is made.",
+    "de": "Die Engine auf diesem Computer erstellt das Modell jetzt dreimal (aus den drei Ansichten des Blatts oder mit drei verschiedenen Starts aus einem Foto), vergleicht jedes mit den Bildern und behält nur das ähnlichste. Kostenlos; dauert dreimal so lange. Im Fenster vor dem Erstellen abschaltbar.",
+    "fr": "Le moteur sur cet ordinateur fait maintenant le modèle trois fois (depuis les trois vues de la planche, ou avec trois départs différents depuis une seule photo), compare chacun aux images et ne garde que le plus proche. Gratuit ; trois fois plus long. Désactivable dans la fenêtre avant la création.",
+    "es": "El motor de este ordenador ahora hace el modelo tres veces (desde las tres vistas de la hoja, o con tres inicios distintos desde una sola foto), compara cada uno con las imágenes y conserva solo el más parecido. Gratis; tarda tres veces más. Se puede desactivar en la ventana antes de crear el modelo.",
+    "pt": "O motor deste computador agora faz o modelo três vezes (a partir das três vistas da folha, ou com três inícios diferentes a partir de uma só foto), compara cada um com as imagens e mantém só o mais parecido. Grátis; demora três vezes mais. Pode ser desligado na janela antes de criar o modelo.",
+    "ja": "このコンピューターのエンジンはモデルを3回作るようになりました（シートの3つのビューから、または1枚の写真から3つの異なる開始で）。それぞれを画像と比較し、最も近いものだけを残します。無料、時間は3倍。作成前のウィンドウでオフにできます。"
   },
   "history": [
+    {
+      "date": "2026-12-22T10:10:34Z",
+      "version": "1.0.45",
+      "notes": {
+        "it": "Il motore su questo computer ora fa il modello tre volte (dalle tre viste della scheda, o con tre partenze diverse da una sola foto), lo confronta con le immagini e tiene solo il più somigliante. Gratis; ci mette tre volte tanto. Si spegne nella finestra prima di creare il modello.",
+        "en": "The engine on this computer now makes the model three times (from the three views of the sheet, or with three different starts from a single photo), compares each with the pictures and keeps only the closest. Free; it takes three times as long. It can be turned off in the window before the model is made.",
+        "de": "Die Engine auf diesem Computer erstellt das Modell jetzt dreimal (aus den drei Ansichten des Blatts oder mit drei verschiedenen Starts aus einem Foto), vergleicht jedes mit den Bildern und behält nur das ähnlichste. Kostenlos; dauert dreimal so lange. Im Fenster vor dem Erstellen abschaltbar.",
+        "fr": "Le moteur sur cet ordinateur fait maintenant le modèle trois fois (depuis les trois vues de la planche, ou avec trois départs différents depuis une seule photo), compare chacun aux images et ne garde que le plus proche. Gratuit ; trois fois plus long. Désactivable dans la fenêtre avant la création.",
+        "es": "El motor de este ordenador ahora hace el modelo tres veces (desde las tres vistas de la hoja, o con tres inicios distintos desde una sola foto), compara cada uno con las imágenes y conserva solo el más parecido. Gratis; tarda tres veces más. Se puede desactivar en la ventana antes de crear el modelo.",
+        "pt": "O motor deste computador agora faz o modelo três vezes (a partir das três vistas da folha, ou com três inícios diferentes a partir de uma só foto), compara cada um com as imagens e mantém só o mais parecido. Grátis; demora três vezes mais. Pode ser desligado na janela antes de criar o modelo.",
+        "ja": "このコンピューターのエンジンはモデルを3回作るようになりました（シートの3つのビューから、または1枚の写真から3つの異なる開始で）。それぞれを画像と比較し、最も近いものだけを残します。無料、時間は3倍。作成前のウィンドウでオフにできます。"
+      }
+    },
     {
       "date": "2026-12-22T09:57:07Z",
       "version": "1.0.44",
@@ -518,28 +531,15 @@
         "pt": "3D rápido neste computador: os modelos agora saem em pé, como os do outro motor.",
         "ja": "このコンピューターで高速3D：もう一方のエンジンと同じく、モデルが立った向きで出力されるようになりました。"
       }
-    },
-    {
-      "date": "2026-11-26T19:52:26Z",
-      "version": "1.0.5",
-      "notes": {
-        "en": "Fast 3D on this computer: fixed the loading of the engine.",
-        "it": "3D veloce su questo computer: corretto il caricamento del motore.",
-        "de": "Schnelles 3D auf diesem Computer: Laden der Engine korrigiert.",
-        "fr": "3D rapide sur cet ordinateur : chargement du moteur corrigé.",
-        "es": "3D rápido en este ordenador: corregida la carga del motor.",
-        "pt": "3D rápido neste computador: corrigido o carregamento do motor.",
-        "ja": "このコンピューターで高速3D：エンジンの読み込みを修正しました。"
-      }
     }
   ],
   "ui": {
-    "version": "1.0.44",
+    "version": "1.0.45",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "7bbbdffa9054b4a28a3e7398e1f30df09baad0e33400bfe76eb50f5a2362fb56"
+        "sha256": "5b1caecbbc461c920edc9a1863ccef5cb0acb06395f6aebae7af44bb2d12c5dd"
       }
     ]
   },
@@ -630,12 +630,12 @@
     {
       "id": "triposg",
       "name": "TripoSG",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "files": [
         {
           "path": "engine.json",
           "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/engines/triposg/engine.json",
-          "sha256": "4709f5f55f05cc3cc2d2cceb7f105ce6ed4cda8087cf62801ff71e12d0de825c"
+          "sha256": "48f4816414ec07575370f4b8b4f179f1a36ed14a21d0c77674f039084fdf088b"
         },
         {
           "path": "runner.py",
