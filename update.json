@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.48",
-  "notes": "The models you had already generated from a description go into the gallery by themselves («Generated models»).",
+  "latest": "1.0.49",
+  "notes": "The bar under the model is clearer: its commands are grouped in three short menus, View, Change and Model; «Send to AutoSculpt 3D» stays in sight.",
   "notes_i18n": {
-    "en": "The models you had already generated from a description go into the gallery by themselves («Generated models»).",
-    "it": "I modelli che avevi già generato da una descrizione entrano da soli nella galleria («Modelli generati»).",
-    "de": "Bereits aus einer Beschreibung erzeugte Modelle kommen von selbst in die Galerie („Erzeugte Modelle“).",
-    "fr": "Les modèles déjà générés à partir d'une description entrent d'eux-mêmes dans la galerie (« Modèles générés »).",
-    "es": "Los modelos ya generados a partir de una descripción entran solos en la galería («Modelos generados»).",
-    "pt": "Os modelos já gerados a partir de uma descrição entram sozinhos na galeria («Modelos gerados»).",
-    "ja": "説明から生成済みのモデルが自動でギャラリー（「生成したモデル」）に入ります。"
+    "en": "The bar under the model is clearer: its commands are grouped in three short menus, View, Change and Model; «Send to AutoSculpt 3D» stays in sight.",
+    "it": "La barra sotto il modello è più chiara: i comandi stanno in tre menu brevi, Vista, Modifica e Modello; «Manda ad AutoSculpt 3D» resta in vista.",
+    "de": "Die Leiste unter dem Modell ist übersichtlicher: die Befehle stehen in drei kurzen Menüs, Ansicht, Ändern und Modell; «An AutoSculpt 3D senden» bleibt sichtbar.",
+    "fr": "La barre sous le modèle est plus claire : les commandes sont dans trois menus courts, Vue, Modifier et Modèle ; « Envoyer à AutoSculpt 3D » reste visible.",
+    "es": "La barra bajo el modelo es más clara: los comandos están en tres menús cortos, Ver, Modificar y Modelo; «Enviar a AutoSculpt 3D» sigue a la vista.",
+    "pt": "A barra sob o modelo está mais clara: os comandos ficam em três menus curtos, Ver, Alterar e Modelo; «Enviar ao AutoSculpt 3D» continua à vista.",
+    "ja": "モデル下のバーを整理しました。コマンドを「表示」「変更」「モデル」の3つの短いメニューにまとめ、「AutoSculpt 3D へ送る」は常に表示します。"
   },
   "history": [
+    {
+      "date": "2026-12-22T13:24:13Z",
+      "version": "1.0.49",
+      "notes": {
+        "en": "The bar under the model is clearer: its commands are grouped in three short menus, View, Change and Model; «Send to AutoSculpt 3D» stays in sight.",
+        "it": "La barra sotto il modello è più chiara: i comandi stanno in tre menu brevi, Vista, Modifica e Modello; «Manda ad AutoSculpt 3D» resta in vista.",
+        "de": "Die Leiste unter dem Modell ist übersichtlicher: die Befehle stehen in drei kurzen Menüs, Ansicht, Ändern und Modell; «An AutoSculpt 3D senden» bleibt sichtbar.",
+        "fr": "La barre sous le modèle est plus claire : les commandes sont dans trois menus courts, Vue, Modifier et Modèle ; « Envoyer à AutoSculpt 3D » reste visible.",
+        "es": "La barra bajo el modelo es más clara: los comandos están en tres menús cortos, Ver, Modificar y Modelo; «Enviar a AutoSculpt 3D» sigue a la vista.",
+        "pt": "A barra sob o modelo está mais clara: os comandos ficam em três menus curtos, Ver, Alterar e Modelo; «Enviar ao AutoSculpt 3D» continua à vista.",
+        "ja": "モデル下のバーを整理しました。コマンドを「表示」「変更」「モデル」の3つの短いメニューにまとめ、「AutoSculpt 3D へ送る」は常に表示します。"
+      }
+    },
     {
       "date": "2026-12-22T11:00:34Z",
       "version": "1.0.48",
@@ -518,28 +531,15 @@
         "pt": "Modelos mais detalhados: o motor local trabalha por padrão em alta qualidade, a correção com as vistas não suaviza mais o modelo sem necessidade e você é avisado quando o desenho toca a borda da imagem.",
         "ja": "より細かいモデル：ローカルエンジンは標準で高品質になり、ビューによる補正は不要なときにモデルを滑らかにしなくなりました。絵が画像の端に触れているときは警告します。"
       }
-    },
-    {
-      "date": "2026-11-27T11:53:16Z",
-      "version": "1.0.8",
-      "notes": {
-        "en": "New viewer tools: turn a model a quarter at a time (it reaches AutoSculpt 3D as you see it), show its faces, see the pictures it was made from and make it again from them with any engine.",
-        "it": "Nuovi strumenti nel visore: gira il modello di un quarto alla volta (arriva in AutoSculpt 3D come lo vedi), mostra le facce, guarda le immagini da cui è nato e rifallo da quelle con qualsiasi motore.",
-        "de": "Neue Werkzeuge im Viewer: das Modell vierteldrehungsweise drehen (es kommt so in AutoSculpt 3D an, wie du es siehst), die Flächen zeigen, die Ausgangsbilder ansehen und daraus mit einer beliebigen Engine neu erstellen.",
-        "fr": "Nouveaux outils dans la visionneuse : tourner le modèle d'un quart à la fois (il arrive dans AutoSculpt 3D tel que tu le vois), afficher les faces, voir les images d'origine et le refaire à partir d'elles avec n'importe quel moteur.",
-        "es": "Nuevas herramientas en el visor: girar el modelo de un cuarto en cuarto (llega a AutoSculpt 3D como lo ves), mostrar las caras, ver las imágenes de origen y rehacerlo con cualquier motor.",
-        "pt": "Novas ferramentas no visualizador: girar o modelo um quarto de cada vez (chega ao AutoSculpt 3D como você vê), mostrar as faces, ver as imagens de origem e refazê-lo com qualquer motor.",
-        "ja": "ビューアーの新機能：モデルを90度ずつ回転（見たままの向きで AutoSculpt 3D に送られます）、面の表示、元の画像の確認、任意のエンジンでの作り直し。"
-      }
     }
   ],
   "ui": {
-    "version": "1.0.48",
+    "version": "1.0.49",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "387de0cd9c0a87168b1c8d93a725ec949e1a571f8eb5e2df6f6c41f00dc12238"
+        "sha256": "1b3f8bf1bf097c7aab5a0f98379f21c250d167d86a897350f97bcabcbeb2840b"
       }
     ]
   },
