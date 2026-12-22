@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.42",
-  "notes": "The gallery and «Make the library ready» now make 60 cm sculptures (330 facets, sides of at least 10 mm): opened in AutoSculpt 3D they stay as in the preview.",
+  "latest": "1.0.43",
+  "notes": "«Make the library ready» now prepares models without sculpting them: stood up, base removed, one closed solid of about 6000 facets, checked from five sides so nothing is missing. New gallery of 1169 whole models.",
   "notes_i18n": {
-    "en": "The gallery and «Make the library ready» now make 60 cm sculptures (330 facets, sides of at least 10 mm): opened in AutoSculpt 3D they stay as in the preview.",
-    "it": "La galleria e «Prepara la libreria» ora fanno sculture da 60 cm (330 facce, lati di almeno 10 mm): aperte in AutoSculpt 3D restano come nell'anteprima.",
-    "de": "Galerie fertiger Modelle für 60-cm-Skulpturen neu gemacht (330 Facetten, Seiten ab 10 mm): in AutoSculpt 3D geöffnet bleiben sie wie in der Vorschau.",
-    "fr": "Galerie de modèles prêts refaite pour des sculptures de 60 cm (330 facettes, côtés d'au moins 10 mm) : ouverts dans AutoSculpt 3D, ils restent comme dans l'aperçu.",
-    "es": "Galería de modelos listos rehecha para esculturas de 60 cm (330 caras, lados de al menos 10 mm): abiertos en AutoSculpt 3D quedan como en la vista previa.",
-    "pt": "Galeria de modelos prontos refeita para esculturas de 60 cm (330 faces, lados de pelo menos 10 mm): abertos no AutoSculpt 3D ficam como na pré-visualização.",
-    "ja": "完成モデルのギャラリーを 60 cm の彫刻用に作り直しました（330 面、辺は 10 mm 以上）：AutoSculpt 3D で開いてもプレビューのままです。"
+    "it": "«Prepara la libreria» ora prepara i modelli senza farne la scultura: raddrizzati, base tolta, solido chiuso da circa 6000 facce, controllati da cinque lati perché non manchi nulla. Galleria nuova da 1169 modelli interi.",
+    "en": "«Make the library ready» now prepares models without sculpting them: stood up, base removed, one closed solid of about 6000 facets, checked from five sides so nothing is missing. New gallery of 1169 whole models.",
+    "de": "«Bibliothek vorbereiten» bereitet Modelle jetzt vor, ohne sie zu skulptieren: aufgerichtet, Sockel weg, geschlossener Körper mit etwa 6000 Flächen, von fünf Seiten geprüft. Neue Galerie mit 1169 vollständigen Modellen.",
+    "fr": "«Préparer la bibliothèque» prépare maintenant les modèles sans les sculpter : redressés, socle retiré, solide fermé d environ 6000 faces, vérifiés sous cinq angles. Nouvelle galerie de 1169 modèles entiers.",
+    "es": "«Preparar la biblioteca» ahora prepara los modelos sin esculpirlos: enderezados, sin base, sólido cerrado de unas 6000 caras, comprobados desde cinco lados. Nueva galería de 1169 modelos completos.",
+    "pt": "«Preparar a biblioteca» agora prepara os modelos sem os esculpir: endireitados, sem base, sólido fechado de cerca de 6000 faces, verificados de cinco lados. Nova galeria de 1169 modelos inteiros.",
+    "ja": "「ライブラリを準備」は彫刻にせずにモデルを準備します：起こして台座を外し、約6000面の閉じた立体にし、五方向から欠けがないか確認します。1169個の完全なモデルの新しいギャラリー。"
   },
   "history": [
+    {
+      "date": "2026-12-22T08:22:54Z",
+      "version": "1.0.43",
+      "notes": {
+        "it": "«Prepara la libreria» ora prepara i modelli senza farne la scultura: raddrizzati, base tolta, solido chiuso da circa 6000 facce, controllati da cinque lati perché non manchi nulla. Galleria nuova da 1169 modelli interi.",
+        "en": "«Make the library ready» now prepares models without sculpting them: stood up, base removed, one closed solid of about 6000 facets, checked from five sides so nothing is missing. New gallery of 1169 whole models.",
+        "de": "«Bibliothek vorbereiten» bereitet Modelle jetzt vor, ohne sie zu skulptieren: aufgerichtet, Sockel weg, geschlossener Körper mit etwa 6000 Flächen, von fünf Seiten geprüft. Neue Galerie mit 1169 vollständigen Modellen.",
+        "fr": "«Préparer la bibliothèque» prépare maintenant les modèles sans les sculpter : redressés, socle retiré, solide fermé d environ 6000 faces, vérifiés sous cinq angles. Nouvelle galerie de 1169 modèles entiers.",
+        "es": "«Preparar la biblioteca» ahora prepara los modelos sin esculpirlos: enderezados, sin base, sólido cerrado de unas 6000 caras, comprobados desde cinco lados. Nueva galería de 1169 modelos completos.",
+        "pt": "«Preparar a biblioteca» agora prepara os modelos sem os esculpir: endireitados, sem base, sólido fechado de cerca de 6000 faces, verificados de cinco lados. Nova galeria de 1169 modelos inteiros.",
+        "ja": "「ライブラリを準備」は彫刻にせずにモデルを準備します：起こして台座を外し、約6000面の閉じた立体にし、五方向から欠けがないか確認します。1169個の完全なモデルの新しいギャラリー。"
+      }
+    },
     {
       "date": "2026-12-21T21:15:06Z",
       "version": "1.0.42",
@@ -518,28 +531,15 @@
         "pt": "Um segundo motor 3D neste computador: 3D rápido, grátis e offline, para comparar dois modelos das mesmas imagens. Na primeira vez é preciso uma conta gratuita do Hugging Face. Powered by Stability AI.",
         "ja": "このコンピューターに2つ目の3Dエンジン「高速3D」を追加：無料・オフラインで、同じ画像から2つのモデルを比較できます。初回のみ無料の Hugging Face アカウントが必要です。Powered by Stability AI."
       }
-    },
-    {
-      "date": "2026-11-26T18:35:53Z",
-      "version": "1.0.4",
-      "notes": {
-        "en": "Pictures without paying for the API: \"Copy and open Gemini\" copies the prompt and opens Gemini; paste or drag the picture you made there into AutoSculpt Studio and it builds the 3D model from its three views. Works from the phone too.",
-        "it": "Immagini senza pagare le API: «Copia e apri Gemini» copia il prompt e apre Gemini; incolla o trascina in AutoSculpt Studio l'immagine che hai fatto lì e il modello 3D si costruisce dalle sue tre viste. Funziona anche dal telefono.",
-        "de": "Bilder ohne bezahlte API: „Kopieren und Gemini öffnen“ kopiert den Prompt und öffnet Gemini; füge das dort erstellte Bild in AutoSculpt Studio ein oder ziehe es hinein, und das 3D-Modell entsteht aus seinen drei Ansichten. Geht auch vom Handy.",
-        "fr": "Des images sans payer l'API : « Copier et ouvrir Gemini » copie le prompt et ouvre Gemini ; colle ou fais glisser dans AutoSculpt Studio l'image faite là-bas et le modèle 3D se construit à partir de ses trois vues. Marche aussi depuis le téléphone.",
-        "es": "Imágenes sin pagar la API: «Copiar y abrir Gemini» copia el prompt y abre Gemini; pega o arrastra en AutoSculpt Studio la imagen que hiciste allí y el modelo 3D se construye con sus tres vistas. Funciona también desde el teléfono.",
-        "pt": "Imagens sem pagar a API: «Copiar e abrir o Gemini» copia o prompt e abre o Gemini; cole ou arraste no AutoSculpt Studio a imagem feita lá e o modelo 3D é construído a partir das três vistas. Funciona também pelo celular.",
-        "ja": "API の支払いなしで画像を作成：「コピーして Gemini を開く」でプロンプトをコピーして Gemini を開き、そこで作った画像を AutoSculpt Studio に貼り付けるかドラッグすると、3つのビューから 3D モデルを作ります。スマートフォンからも使えます。"
-      }
     }
   ],
   "ui": {
-    "version": "1.0.42",
+    "version": "1.0.43",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "29dee3a087b9cc95dfc4015ee4b62af3c7de264f36a11d99d018d3eef03433de"
+        "sha256": "1bfbb4df4a4d551f4817aae9535fbfa8e00329c0d2f785670d92a8c968815689"
       }
     ]
   },
