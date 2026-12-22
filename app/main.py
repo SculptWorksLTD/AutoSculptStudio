@@ -451,13 +451,17 @@ def gallery_sync(only_pack=None):
                 if only_pack is None:
                     GALLERY_SYNC['state'] = 'error'
                 return False
-        keep = {m['id'] for m in idx['models']}
+        keep = {m['id'] for m in idx['models']} | {m['id'] for m in mine_local()}
         (GALLERY_DIR / 'index.json').write_text(json.dumps(idx), encoding='utf-8')
         if only_pack is None:
             for sub, ext in (('models', '.obj.gz'), ('thumbs', '.jpg')):
                 for f in (GALLERY_DIR / sub).glob('*' + ext) if (GALLERY_DIR / sub).exists() else []:
                     if f.name[:-len(ext)] not in keep:
                         f.unlink(missing_ok=True)
+            try:
+                mine_sync()
+            except Exception as exc:
+                log("library of the owner's models", exc)
             GALLERY_SYNC.update(state='done')
             if idx['models'] and all((m.get('lowpoly') for m in idx['models'])) and LOWPOLY_DIR.exists():
                 for f in list(LOWPOLY_DIR.glob('*.obj')) + list(LOWPOLY_DIR.glob('*.jpg')):
@@ -540,17 +544,34 @@ def gallery_index():
         if not _gallery_started[0] or GALLERY_SYNC['state'] == 'error' or stale:
             gallery_sync_later(0, again=stale)
         out = dict(idx)
+        out['models'] = list(idx['models']) + mine_models()
         out['lowpoly'] = lowpoly_state()['items']
         out['local'] = True
         out['sync'] = dict(GALLERY_SYNC)
         return out
     if gallery_sync(only_pack=-1) and gallery_local_index():
         return gallery_index()
+    try:
+        mine_sync()
+    except Exception as exc:
+        log("library of the owner's models", exc)
+    if mine_models():
+        return {'models': mine_models(), 'packs': [], 'lowpoly': {}, 'local': True, 'sync': dict(GALLERY_SYNC)}
     raise UserError('Cannot reach the model gallery: {error}', error=GALLERY_SYNC.get('error') or '?')
 
 def gallery_model(cat, mid, orig=False):
     if not re.match('^[a-z0-9_]{1,40}$', cat or '') or not re.match('^[a-z0-9_@-]{1,120}$', mid or ''):
         raise UserError('Unknown model')
+    if mid.startswith('my-'):
+        gz = GALLERY_DIR / 'models' / (mid + '.obj.gz')
+        if not gz.exists():
+            mine_fetch(mid)
+        f = GALLERY_DIR / 'models' / (mid + '.obj')
+        if not f.exists() or f.stat().st_mtime < gz.stat().st_mtime:
+            tmp = f.with_name(f.name + '.part')
+            tmp.write_bytes(gzip.decompress(gz.read_bytes()))
+            tmp.replace(f)
+        return f
     idx = gallery_local_index()
     m = next((x for x in idx['models'] if x.get('id') == mid), None) if idx else None
     if not orig and (not (m and m.get('lowpoly'))) and (LOWPOLY_DIR / (mid + '.obj')).exists():
@@ -570,6 +591,126 @@ def gallery_model(cat, mid, orig=False):
             tmp.replace(f)
         return f
     raise UserError('Cannot reach the model gallery: {error}', error='?')
+MINE_ID = re.compile('^my-[0-9a-f]{8,24}$')
+
+def mine_local():
+    f = GALLERY_DIR / 'mine.json'
+    try:
+        d = json.loads(f.read_text(encoding='utf-8')) if f.exists() else []
+        return [m for m in d if isinstance(m, dict) and MINE_ID.match(str(m.get('id', '')))]
+    except Exception:
+        return []
+
+def mine_save(items):
+    GALLERY_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = GALLERY_DIR / 'mine.json.part'
+    tmp.write_text(json.dumps(items, ensure_ascii=False), encoding='utf-8')
+    tmp.replace(GALLERY_DIR / 'mine.json')
+
+def mine_models():
+    return [{'id': m['id'], 'cat': 'mine', 'cat_name': 'Generated models', 'subject': m.get('title') or 'model', 'pose': '', 'faces': m.get('faces') or 0, 'modelFaces': m.get('faces') or 0, 'lowpoly': 1, 'ready': 2, 'mine': True} for m in mine_local() if (GALLERY_DIR / 'models' / (m['id'] + '.obj.gz')).exists()]
+
+def lib_get(path, timeout=60):
+    req = urllib.request.Request(PHONE_URL + path, headers={'User-Agent': 'AutoSculptStudio/' + VERSION})
+    with urlopen(req, timeout) as r:
+        return r.read()
+
+def mine_fetch(mid):
+    if not MINE_ID.match(mid):
+        raise UserError('Unknown model')
+    for kind, sub, ext in (('o', 'models', '.obj.gz'), ('t', 'thumbs', '.jpg')):
+        out = GALLERY_DIR / sub / (mid + ext)
+        if out.exists():
+            continue
+        data = lib_get(f'/lib/{kind}/{mid}', 120)
+        if kind == 'o':
+            gzip.decompress(data)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_name(out.name + '.part')
+        tmp.write_bytes(data)
+        tmp.replace(out)
+
+def mine_sync():
+    items = json.loads(lib_get('/lib/index', 30) or b'[]')
+    if not isinstance(items, list):
+        return
+    items = [m for m in items if isinstance(m, dict) and MINE_ID.match(str(m.get('id', '')))]
+    have = []
+    for m in items:
+        try:
+            mine_fetch(m['id'])
+            have.append({'id': m['id'], 'title': str(m.get('title') or '')[:120], 'faces': int(m.get('faces') or 0)})
+        except Exception as exc:
+            log('library model', m.get('id'), exc)
+    keep = {m['id'] for m in items}
+    for sub, ext in (('models', '.obj.gz'), ('models', '.obj'), ('thumbs', '.jpg')):
+        for f in (GALLERY_DIR / sub).glob('my-*' + ext) if (GALLERY_DIR / sub).exists() else []:
+            if f.name[:-len(ext)] not in keep:
+                f.unlink(missing_ok=True)
+    mine_save(have)
+
+def lib_owner_key():
+    s = load_settings()
+    ph = s.get('phone') or {}
+    if ph.get('key') and ph.get('owner', True):
+        return ph['key']
+    key = ph.get('key') or secrets.token_urlsafe(30)
+    req = urllib.request.Request(PHONE_URL + '/claim', data=b'{}', method='POST', headers={'X-API-Key': key, 'Content-Type': 'application/json', 'User-Agent': 'AutoSculptStudio/' + VERSION})
+    try:
+        with urlopen(req, 20) as r:
+            r.read()
+    except urllib.error.HTTPError as e:
+        if e.code == 403:
+            raise UserError('Only the main computer (the one connected to the phone) can put models in the gallery')
+        raise UserError('The phone service did not answer ({detail})', detail=str(e.code))
+    ph['key'] = key
+    s['phone'] = ph
+    save_settings(s)
+    return key
+
+def lib_call(method, path, data, ctype):
+    key = lib_owner_key()
+    req = urllib.request.Request(PHONE_URL + path, data=data, method=method, headers={'X-API-Key': key, 'Content-Type': ctype, 'User-Agent': 'AutoSculptStudio/' + VERSION})
+    try:
+        with urlopen(req, 120) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        if e.code == 401:
+            raise UserError('Only the main computer (the one connected to the phone) can put models in the gallery')
+        if e.code == 404:
+            raise UserError('The phone service does not have the gallery yet: paste the new worker.js in Cloudflare')
+        raise UserError('The phone service did not answer ({detail})', detail=str(e.code))
+
+def lib_add(b):
+    obj = base64.b64decode(b.get('obj') or '')
+    if not obj or len(obj) > 30000000:
+        raise UserError('The file is too big')
+    thumb = base64.b64decode(b.get('thumb') or '')
+    title = str(b.get('title') or '')[:120]
+    faces = int(b.get('faces') or 0)
+    mid = 'my-' + secrets.token_hex(6)
+    gz = gzip.compress(obj, 9, mtime=0)
+    lib_call('POST', f'/lib/put?id={mid}&kind=o', gz, 'application/gzip')
+    if thumb and len(thumb) < 500000:
+        lib_call('POST', f'/lib/put?id={mid}&kind=t', thumb, 'image/jpeg')
+    lib_call('POST', '/lib/meta', json.dumps({'id': mid, 'title': title, 'faces': faces}).encode(), 'application/json')
+    (GALLERY_DIR / 'models').mkdir(parents=True, exist_ok=True)
+    (GALLERY_DIR / 'thumbs').mkdir(parents=True, exist_ok=True)
+    (GALLERY_DIR / 'models' / (mid + '.obj.gz')).write_bytes(gz)
+    if thumb:
+        (GALLERY_DIR / 'thumbs' / (mid + '.jpg')).write_bytes(thumb)
+    mine_save([{'id': mid, 'title': title, 'faces': faces}] + [m for m in mine_local() if m['id'] != mid])
+    log('Model put in the gallery:', mid, title)
+    return {'id': mid}
+
+def lib_remove(mid):
+    if not MINE_ID.match(mid or ''):
+        raise UserError('Unknown model')
+    lib_call('DELETE', f'/lib/{mid}', None, 'application/json')
+    for sub, ext in (('models', '.obj.gz'), ('models', '.obj'), ('thumbs', '.jpg')):
+        (GALLERY_DIR / sub / (mid + ext)).unlink(missing_ok=True)
+    mine_save([m for m in mine_local() if m['id'] != mid])
+    return {'ok': True}
 
 def folder_bytes(path):
     total = 0
@@ -1728,8 +1869,25 @@ class Handler(BaseHTTPRequestHandler):
                         meta['tags'] = sorted({str(t).strip()[:30] for t in b['tags'] if str(t).strip()})[:20]
                     if 'fav' in b:
                         meta['fav'] = bool(b.get('fav'))
+                    if 'lib' in b:
+                        meta['lib'] = str(b.get('lib') or '')[:30] if MINE_ID.match(str(b.get('lib') or '')) else ''
                     (d / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
                 return self.send_json({'ok': True})
+            if path == '/api/lib/add':
+                try:
+                    return self.send_json(lib_add(b))
+                except UserError as exc:
+                    return self.send_json({'error': exc.text, 'values': exc.values}, 400)
+                except Exception as exc:
+                    log('library add', exc)
+                    return self.send_json({'error': 'The phone service did not answer ({detail})', 'values': {'detail': str(exc)[:120]}}, 400)
+            if path == '/api/lib/remove':
+                try:
+                    return self.send_json(lib_remove(str(b.get('id') or '')))
+                except UserError as exc:
+                    return self.send_json({'error': exc.text, 'values': exc.values}, 400)
+                except Exception as exc:
+                    return self.send_json({'error': 'The phone service did not answer ({detail})', 'values': {'detail': str(exc)[:120]}}, 400)
             if path == '/api/phone/enable':
                 try:
                     return self.send_json(phone_enable(bool(b.get('on'))))

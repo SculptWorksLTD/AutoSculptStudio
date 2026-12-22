@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.46",
-  "notes": "«Make it three times» is on by default only where the engine is quick (Macs with an Apple chip, PCs with an NVIDIA card); on computers without a graphics card it is off and can be turned on by hand.",
+  "latest": "1.0.47",
+  "notes": "New gallery category «Generated models»: the models you make from a description are prepared and put there by themselves, and every computer with AutoSculpt Studio downloads them with the gallery. «Put in the gallery» and «Take out of the gallery» buttons in the viewer.",
   "notes_i18n": {
-    "it": "«Fallo tre volte» è acceso di serie solo dove il motore è veloce (Mac con chip Apple, PC con scheda NVIDIA); sui computer senza scheda grafica è spento e si può accendere a mano.",
-    "en": "«Make it three times» is on by default only where the engine is quick (Macs with an Apple chip, PCs with an NVIDIA card); on computers without a graphics card it is off and can be turned on by hand.",
-    "de": "«Dreimal erstellen» ist nur dort standardmäßig an, wo die Engine schnell ist (Mac mit Apple-Chip, PC mit NVIDIA-Karte); auf Computern ohne Grafikkarte ist es aus und kann von Hand eingeschaltet werden.",
-    "fr": "« Le faire trois fois » est activé par défaut seulement là où le moteur est rapide (Mac avec puce Apple, PC avec carte NVIDIA) ; sur les ordinateurs sans carte graphique il est désactivé et peut être activé à la main.",
-    "es": "«Hacerlo tres veces» está activado de serie solo donde el motor es rápido (Mac con chip Apple, PC con tarjeta NVIDIA); en los ordenadores sin tarjeta gráfica está desactivado y se puede activar a mano.",
-    "pt": "«Fazer três vezes» vem ligado só onde o motor é rápido (Mac com chip Apple, PC com placa NVIDIA); nos computadores sem placa gráfica vem desligado e pode ser ligado à mão.",
-    "ja": "「3回作る」は、エンジンが速い環境（Apple チップの Mac、NVIDIA カードの PC）でのみ最初からオンです。グラフィックカードのないコンピューターではオフで、手動でオンにできます。"
+    "it": "Nuova categoria della galleria «Modelli generati»: i modelli che fai da una descrizione vengono preparati e messi lì da soli, e ogni computer con AutoSculpt Studio li scarica con la galleria. Pulsanti «Metti nella galleria» e «Togli dalla galleria» nel visore.",
+    "en": "New gallery category «Generated models»: the models you make from a description are prepared and put there by themselves, and every computer with AutoSculpt Studio downloads them with the gallery. «Put in the gallery» and «Take out of the gallery» buttons in the viewer.",
+    "de": "Neue Galerie-Kategorie «Generierte Modelle»: Modelle aus einer Beschreibung werden vorbereitet und automatisch dort abgelegt; jeder Computer mit AutoSculpt Studio lädt sie mit der Galerie herunter. Schaltflächen «In die Galerie» und «Aus der Galerie nehmen» im Betrachter.",
+    "fr": "Nouvelle catégorie de la galerie « Modèles générés » : les modèles faits à partir d'une description y sont préparés et mis automatiquement, et chaque ordinateur avec AutoSculpt Studio les télécharge avec la galerie. Boutons « Mettre dans la galerie » et « Retirer de la galerie » dans la visionneuse.",
+    "es": "Nueva categoría de la galería «Modelos generados»: los modelos hechos desde una descripción se preparan y se ponen ahí automáticamente, y cada ordenador con AutoSculpt Studio los descarga con la galería. Botones «Poner en la galería» y «Quitar de la galería» en el visor.",
+    "pt": "Nova categoria da galeria «Modelos gerados»: os modelos feitos a partir de uma descrição são preparados e postos lá automaticamente, e cada computador com AutoSculpt Studio descarrega-os com a galeria. Botões «Pôr na galeria» e «Tirar da galeria» no visualizador.",
+    "ja": "ギャラリーに新しいカテゴリー「生成したモデル」：説明から作ったモデルは準備されて自動でそこに入り、AutoSculpt Studio のあるすべてのコンピューターがギャラリーと一緒にダウンロードします。ビューアーに「ギャラリーに入れる」「ギャラリーから外す」ボタン。"
   },
   "history": [
+    {
+      "date": "2026-12-22T10:45:14Z",
+      "version": "1.0.47",
+      "notes": {
+        "it": "Nuova categoria della galleria «Modelli generati»: i modelli che fai da una descrizione vengono preparati e messi lì da soli, e ogni computer con AutoSculpt Studio li scarica con la galleria. Pulsanti «Metti nella galleria» e «Togli dalla galleria» nel visore.",
+        "en": "New gallery category «Generated models»: the models you make from a description are prepared and put there by themselves, and every computer with AutoSculpt Studio downloads them with the gallery. «Put in the gallery» and «Take out of the gallery» buttons in the viewer.",
+        "de": "Neue Galerie-Kategorie «Generierte Modelle»: Modelle aus einer Beschreibung werden vorbereitet und automatisch dort abgelegt; jeder Computer mit AutoSculpt Studio lädt sie mit der Galerie herunter. Schaltflächen «In die Galerie» und «Aus der Galerie nehmen» im Betrachter.",
+        "fr": "Nouvelle catégorie de la galerie « Modèles générés » : les modèles faits à partir d'une description y sont préparés et mis automatiquement, et chaque ordinateur avec AutoSculpt Studio les télécharge avec la galerie. Boutons « Mettre dans la galerie » et « Retirer de la galerie » dans la visionneuse.",
+        "es": "Nueva categoría de la galería «Modelos generados»: los modelos hechos desde una descripción se preparan y se ponen ahí automáticamente, y cada ordenador con AutoSculpt Studio los descarga con la galería. Botones «Poner en la galería» y «Quitar de la galería» en el visor.",
+        "pt": "Nova categoria da galeria «Modelos gerados»: os modelos feitos a partir de uma descrição são preparados e postos lá automaticamente, e cada computador com AutoSculpt Studio descarrega-os com a galeria. Botões «Pôr na galeria» e «Tirar da galeria» no visualizador.",
+        "ja": "ギャラリーに新しいカテゴリー「生成したモデル」：説明から作ったモデルは準備されて自動でそこに入り、AutoSculpt Studio のあるすべてのコンピューターがギャラリーと一緒にダウンロードします。ビューアーに「ギャラリーに入れる」「ギャラリーから外す」ボタン。"
+      }
+    },
     {
       "date": "2026-12-22T10:33:29Z",
       "version": "1.0.46",
@@ -518,38 +531,25 @@
         "pt": "O motor 3D deste computador agora parte da vista de três quartos da folha, que mostra frente e lado juntos: melhor profundidade. Depois o modelo é corrigido com as três vistas e girado com a frente para você.",
         "ja": "このコンピューターの3Dエンジンは、正面と側面を同時に示すシートの斜め45度のビューから作成するようになりました。奥行きがより正確になります。その後3つのビューすべてでモデルを補正し、正面がこちらを向くように回転します。"
       }
-    },
-    {
-      "date": "2026-11-27T00:17:35Z",
-      "version": "1.0.6",
-      "notes": {
-        "en": "The fast 3D engine has been removed: its files are deleted from this computer by themselves.",
-        "it": "Tolto il motore 3D veloce: i suoi file vengono cancellati da soli da questo computer.",
-        "de": "Die schnelle 3D-Engine wurde entfernt: Ihre Dateien werden automatisch von diesem Computer gelöscht.",
-        "fr": "Le moteur 3D rapide a été retiré : ses fichiers sont supprimés automatiquement de cet ordinateur.",
-        "es": "Se ha quitado el motor 3D rápido: sus archivos se borran solos de este ordenador.",
-        "pt": "O motor 3D rápido foi removido: seus arquivos são apagados sozinhos deste computador.",
-        "ja": "高速3Dエンジンを削除しました。ファイルはこのコンピューターから自動的に削除されます。"
-      }
     }
   ],
   "ui": {
-    "version": "1.0.46",
+    "version": "1.0.47",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "2a74e9f8f5a71a87dbbfcb84ead495f9d7358994f3fc665c8af3bbad7d5e1504"
+        "sha256": "5e404a6ccbbbaa0bb26eaf10363cad47f2ca3c53f9bd1518f1c419c15ae29f6f"
       }
     ]
   },
   "app": {
-    "version": "1.0.26",
+    "version": "1.0.27",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "279992cbb55ecba509e89c168f698c87396df7ef27ec1826145f64ea2a4736db"
+        "sha256": "545d8959d226e52fe9a0aa5cf5be80361c99692522ded296c5f76b0efad8ee0e"
       }
     ]
   },
