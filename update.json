@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.49",
-  "notes": "The bar under the model is clearer: its commands are grouped in three short menus, View, Change and Model; «Send to AutoSculpt 3D» stays in sight.",
+  "latest": "1.0.50",
+  "notes": "Low poly models (Poly Pizza, Quaternius…) are prepared keeping their flat faces: no more small stair-step stripes.",
   "notes_i18n": {
-    "en": "The bar under the model is clearer: its commands are grouped in three short menus, View, Change and Model; «Send to AutoSculpt 3D» stays in sight.",
-    "it": "La barra sotto il modello è più chiara: i comandi stanno in tre menu brevi, Vista, Modifica e Modello; «Manda ad AutoSculpt 3D» resta in vista.",
-    "de": "Die Leiste unter dem Modell ist übersichtlicher: die Befehle stehen in drei kurzen Menüs, Ansicht, Ändern und Modell; «An AutoSculpt 3D senden» bleibt sichtbar.",
-    "fr": "La barre sous le modèle est plus claire : les commandes sont dans trois menus courts, Vue, Modifier et Modèle ; « Envoyer à AutoSculpt 3D » reste visible.",
-    "es": "La barra bajo el modelo es más clara: los comandos están en tres menús cortos, Ver, Modificar y Modelo; «Enviar a AutoSculpt 3D» sigue a la vista.",
-    "pt": "A barra sob o modelo está mais clara: os comandos ficam em três menus curtos, Ver, Alterar e Modelo; «Enviar ao AutoSculpt 3D» continua à vista.",
-    "ja": "モデル下のバーを整理しました。コマンドを「表示」「変更」「モデル」の3つの短いメニューにまとめ、「AutoSculpt 3D へ送る」は常に表示します。"
+    "en": "Low poly models (Poly Pizza, Quaternius…) are prepared keeping their flat faces: no more small stair-step stripes.",
+    "it": "I modelli già low poly (Poly Pizza, Quaternius…) si preparano tenendo le loro facce piatte: niente più striscette a gradini.",
+    "de": "Low-Poly-Modelle (Poly Pizza, Quaternius…) werden mit ihren flachen Flächen vorbereitet: keine kleinen Treppenstreifen mehr.",
+    "fr": "Les modèles low poly (Poly Pizza, Quaternius…) sont préparés en gardant leurs faces planes : plus de petites rayures en escalier.",
+    "es": "Los modelos low poly (Poly Pizza, Quaternius…) se preparan conservando sus caras planas: se acabaron las rayitas escalonadas.",
+    "pt": "Os modelos low poly (Poly Pizza, Quaternius…) são preparados mantendo as faces planas: acabaram as listrinhas em degraus.",
+    "ja": "ローポリモデル（Poly Pizza、Quaternius など）は平らな面を保ったまま準備されます。階段状の細い縞はもう出ません。"
   },
   "history": [
+    {
+      "date": "2026-12-22T15:51:35Z",
+      "version": "1.0.50",
+      "notes": {
+        "en": "Low poly models (Poly Pizza, Quaternius…) are prepared keeping their flat faces: no more small stair-step stripes.",
+        "it": "I modelli già low poly (Poly Pizza, Quaternius…) si preparano tenendo le loro facce piatte: niente più striscette a gradini.",
+        "de": "Low-Poly-Modelle (Poly Pizza, Quaternius…) werden mit ihren flachen Flächen vorbereitet: keine kleinen Treppenstreifen mehr.",
+        "fr": "Les modèles low poly (Poly Pizza, Quaternius…) sont préparés en gardant leurs faces planes : plus de petites rayures en escalier.",
+        "es": "Los modelos low poly (Poly Pizza, Quaternius…) se preparan conservando sus caras planas: se acabaron las rayitas escalonadas.",
+        "pt": "Os modelos low poly (Poly Pizza, Quaternius…) são preparados mantendo as faces planas: acabaram as listrinhas em degraus.",
+        "ja": "ローポリモデル（Poly Pizza、Quaternius など）は平らな面を保ったまま準備されます。階段状の細い縞はもう出ません。"
+      }
+    },
     {
       "date": "2026-12-22T13:24:13Z",
       "version": "1.0.49",
@@ -518,28 +531,15 @@
         "pt": "Novidades: descrições prontas dos temas que vendem e as três vistas da folha limpas antes do 3D (fundo, sombras, pontos, mesma altura).",
         "ja": "新機能：売れる題材の説明文、3D の前に 3 つのビューをきれいに（背景、影、点、高さをそろえる）。"
       }
-    },
-    {
-      "date": "2026-11-27T12:28:54Z",
-      "version": "1.0.9",
-      "notes": {
-        "en": "More detailed models: the local engine now works at high quality by default, the correction with the views no longer smooths the model when it is not needed, and you are warned when the drawing touches the edge of the picture.",
-        "it": "Modelli più dettagliati: il motore locale lavora di serie in qualità alta, la correzione con le viste non smussa più il modello quando non serve e vieni avvisato quando il disegno tocca il bordo dell'immagine.",
-        "de": "Detailliertere Modelle: die lokale Engine arbeitet standardmäßig in hoher Qualität, die Korrektur mit den Ansichten glättet das Modell nicht mehr unnötig, und du wirst gewarnt, wenn die Zeichnung den Bildrand berührt.",
-        "fr": "Modèles plus détaillés : le moteur local travaille par défaut en haute qualité, la correction avec les vues ne lisse plus le modèle sans raison et vous êtes averti quand le dessin touche le bord de l'image.",
-        "es": "Modelos más detallados: el motor local trabaja por defecto en calidad alta, la corrección con las vistas ya no suaviza el modelo sin necesidad y se avisa cuando el dibujo toca el borde de la imagen.",
-        "pt": "Modelos mais detalhados: o motor local trabalha por padrão em alta qualidade, a correção com as vistas não suaviza mais o modelo sem necessidade e você é avisado quando o desenho toca a borda da imagem.",
-        "ja": "より細かいモデル：ローカルエンジンは標準で高品質になり、ビューによる補正は不要なときにモデルを滑らかにしなくなりました。絵が画像の端に触れているときは警告します。"
-      }
     }
   ],
   "ui": {
-    "version": "1.0.49",
+    "version": "1.0.50",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "1b3f8bf1bf097c7aab5a0f98379f21c250d167d86a897350f97bcabcbeb2840b"
+        "sha256": "293eb1b801ec3abe7433bbb6df2ff92e2eef5d3c9cdfc5591af4f318a8b49168"
       }
     ]
   },
