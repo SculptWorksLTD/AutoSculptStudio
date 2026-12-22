@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.47",
-  "notes": "New gallery category «Generated models»: the models you make from a description are prepared and put there by themselves, and every computer with AutoSculpt Studio downloads them with the gallery. «Put in the gallery» and «Take out of the gallery» buttons in the viewer.",
+  "latest": "1.0.48",
+  "notes": "The models you had already generated from a description go into the gallery by themselves («Generated models»).",
   "notes_i18n": {
-    "it": "Nuova categoria della galleria «Modelli generati»: i modelli che fai da una descrizione vengono preparati e messi lì da soli, e ogni computer con AutoSculpt Studio li scarica con la galleria. Pulsanti «Metti nella galleria» e «Togli dalla galleria» nel visore.",
-    "en": "New gallery category «Generated models»: the models you make from a description are prepared and put there by themselves, and every computer with AutoSculpt Studio downloads them with the gallery. «Put in the gallery» and «Take out of the gallery» buttons in the viewer.",
-    "de": "Neue Galerie-Kategorie «Generierte Modelle»: Modelle aus einer Beschreibung werden vorbereitet und automatisch dort abgelegt; jeder Computer mit AutoSculpt Studio lädt sie mit der Galerie herunter. Schaltflächen «In die Galerie» und «Aus der Galerie nehmen» im Betrachter.",
-    "fr": "Nouvelle catégorie de la galerie « Modèles générés » : les modèles faits à partir d'une description y sont préparés et mis automatiquement, et chaque ordinateur avec AutoSculpt Studio les télécharge avec la galerie. Boutons « Mettre dans la galerie » et « Retirer de la galerie » dans la visionneuse.",
-    "es": "Nueva categoría de la galería «Modelos generados»: los modelos hechos desde una descripción se preparan y se ponen ahí automáticamente, y cada ordenador con AutoSculpt Studio los descarga con la galería. Botones «Poner en la galería» y «Quitar de la galería» en el visor.",
-    "pt": "Nova categoria da galeria «Modelos gerados»: os modelos feitos a partir de uma descrição são preparados e postos lá automaticamente, e cada computador com AutoSculpt Studio descarrega-os com a galeria. Botões «Pôr na galeria» e «Tirar da galeria» no visualizador.",
-    "ja": "ギャラリーに新しいカテゴリー「生成したモデル」：説明から作ったモデルは準備されて自動でそこに入り、AutoSculpt Studio のあるすべてのコンピューターがギャラリーと一緒にダウンロードします。ビューアーに「ギャラリーに入れる」「ギャラリーから外す」ボタン。"
+    "en": "The models you had already generated from a description go into the gallery by themselves («Generated models»).",
+    "it": "I modelli che avevi già generato da una descrizione entrano da soli nella galleria («Modelli generati»).",
+    "de": "Bereits aus einer Beschreibung erzeugte Modelle kommen von selbst in die Galerie („Erzeugte Modelle“).",
+    "fr": "Les modèles déjà générés à partir d'une description entrent d'eux-mêmes dans la galerie (« Modèles générés »).",
+    "es": "Los modelos ya generados a partir de una descripción entran solos en la galería («Modelos generados»).",
+    "pt": "Os modelos já gerados a partir de uma descrição entram sozinhos na galeria («Modelos gerados»).",
+    "ja": "説明から生成済みのモデルが自動でギャラリー（「生成したモデル」）に入ります。"
   },
   "history": [
+    {
+      "date": "2026-12-22T11:00:34Z",
+      "version": "1.0.48",
+      "notes": {
+        "en": "The models you had already generated from a description go into the gallery by themselves («Generated models»).",
+        "it": "I modelli che avevi già generato da una descrizione entrano da soli nella galleria («Modelli generati»).",
+        "de": "Bereits aus einer Beschreibung erzeugte Modelle kommen von selbst in die Galerie („Erzeugte Modelle“).",
+        "fr": "Les modèles déjà générés à partir d'une description entrent d'eux-mêmes dans la galerie (« Modèles générés »).",
+        "es": "Los modelos ya generados a partir de una descripción entran solos en la galería («Modelos generados»).",
+        "pt": "Os modelos já gerados a partir de uma descrição entram sozinhos na galeria («Modelos gerados»).",
+        "ja": "説明から生成済みのモデルが自動でギャラリー（「生成したモデル」）に入ります。"
+      }
+    },
     {
       "date": "2026-12-22T10:45:14Z",
       "version": "1.0.47",
@@ -518,28 +531,15 @@
         "pt": "Novas ferramentas no visualizador: girar o modelo um quarto de cada vez (chega ao AutoSculpt 3D como você vê), mostrar as faces, ver as imagens de origem e refazê-lo com qualquer motor.",
         "ja": "ビューアーの新機能：モデルを90度ずつ回転（見たままの向きで AutoSculpt 3D に送られます）、面の表示、元の画像の確認、任意のエンジンでの作り直し。"
       }
-    },
-    {
-      "date": "2026-11-27T06:44:01Z",
-      "version": "1.0.7",
-      "notes": {
-        "en": "The 3D engine on this computer now starts from the three-quarter view of the reference sheet, which shows front and side together: better depth. The model is then corrected with all three views and turned with its front towards you.",
-        "it": "Il motore 3D su questo computer ora parte dalla vista di tre quarti della scheda, che mostra insieme fronte e fianco: profondità migliore. Poi il modello viene corretto con tutte e tre le viste e girato con il fronte verso di te.",
-        "de": "Die 3D-Engine auf diesem Computer startet jetzt von der Dreiviertelansicht des Blatts, die Vorder- und Seitenansicht zusammen zeigt: bessere Tiefe. Danach wird das Modell mit allen drei Ansichten korrigiert und mit der Vorderseite zu dir gedreht.",
-        "fr": "Le moteur 3D de cet ordinateur part maintenant de la vue de trois quarts de la planche, qui montre la face et le côté ensemble : meilleure profondeur. Le modèle est ensuite corrigé avec les trois vues et tourné face à toi.",
-        "es": "El motor 3D de este ordenador ahora parte de la vista de tres cuartos de la hoja, que muestra frente y lado a la vez: mejor profundidad. Luego el modelo se corrige con las tres vistas y se gira con el frente hacia ti.",
-        "pt": "O motor 3D deste computador agora parte da vista de três quartos da folha, que mostra frente e lado juntos: melhor profundidade. Depois o modelo é corrigido com as três vistas e girado com a frente para você.",
-        "ja": "このコンピューターの3Dエンジンは、正面と側面を同時に示すシートの斜め45度のビューから作成するようになりました。奥行きがより正確になります。その後3つのビューすべてでモデルを補正し、正面がこちらを向くように回転します。"
-      }
     }
   ],
   "ui": {
-    "version": "1.0.47",
+    "version": "1.0.48",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "5e404a6ccbbbaa0bb26eaf10363cad47f2ca3c53f9bd1518f1c419c15ae29f6f"
+        "sha256": "387de0cd9c0a87168b1c8d93a725ec949e1a571f8eb5e2df6f6c41f00dc12238"
       }
     ]
   },
