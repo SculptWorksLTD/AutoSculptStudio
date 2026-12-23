@@ -3174,6 +3174,8 @@ def main():
         info = NSBundle.mainBundle().infoDictionary()
         info['CFBundleName'] = APP_NAME
         icon = os.environ.get('AUTOSCULPT_ICON')
+        if Path(__file__).with_name('icon.png').exists():
+            icon = str(Path(__file__).with_name('icon.png'))
         if icon and Path(icon).exists():
             from AppKit import NSApplication, NSImage
             NSApplication.sharedApplication().setApplicationIconImage_(NSImage.alloc().initWithContentsOfFile_(icon))

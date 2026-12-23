@@ -1,17 +1,30 @@
 {
   "product": "AutoSculpt Studio",
-  "latest": "1.0.50",
-  "notes": "Low poly models (Poly Pizza, Quaternius…) are prepared keeping their flat faces: no more small stair-step stripes.",
+  "latest": "1.0.51",
+  "notes": "New program icon: a hexagon in the style of the FerroAcciaio mark.",
   "notes_i18n": {
-    "en": "Low poly models (Poly Pizza, Quaternius…) are prepared keeping their flat faces: no more small stair-step stripes.",
-    "it": "I modelli già low poly (Poly Pizza, Quaternius…) si preparano tenendo le loro facce piatte: niente più striscette a gradini.",
-    "de": "Low-Poly-Modelle (Poly Pizza, Quaternius…) werden mit ihren flachen Flächen vorbereitet: keine kleinen Treppenstreifen mehr.",
-    "fr": "Les modèles low poly (Poly Pizza, Quaternius…) sont préparés en gardant leurs faces planes : plus de petites rayures en escalier.",
-    "es": "Los modelos low poly (Poly Pizza, Quaternius…) se preparan conservando sus caras planas: se acabaron las rayitas escalonadas.",
-    "pt": "Os modelos low poly (Poly Pizza, Quaternius…) são preparados mantendo as faces planas: acabaram as listrinhas em degraus.",
-    "ja": "ローポリモデル（Poly Pizza、Quaternius など）は平らな面を保ったまま準備されます。階段状の細い縞はもう出ません。"
+    "it": "Nuova icona del programma: esagono nello stile del marchio FerroAcciaio.",
+    "en": "New program icon: a hexagon in the style of the FerroAcciaio mark.",
+    "de": "Neues Programmsymbol: ein Sechseck im Stil der Marke FerroAcciaio.",
+    "fr": "Nouvelle icône du programme : un hexagone dans le style de la marque FerroAcciaio.",
+    "es": "Nuevo icono del programa: un hexágono al estilo de la marca FerroAcciaio.",
+    "pt": "Novo ícone do programa: um hexágono no estilo da marca FerroAcciaio.",
+    "ja": "新しいプログラムアイコン：FerroAcciaio のマークと同じスタイルの六角形。"
   },
   "history": [
+    {
+      "date": "2026-12-23T07:21:13Z",
+      "version": "1.0.51",
+      "notes": {
+        "it": "Nuova icona del programma: esagono nello stile del marchio FerroAcciaio.",
+        "en": "New program icon: a hexagon in the style of the FerroAcciaio mark.",
+        "de": "Neues Programmsymbol: ein Sechseck im Stil der Marke FerroAcciaio.",
+        "fr": "Nouvelle icône du programme : un hexagone dans le style de la marque FerroAcciaio.",
+        "es": "Nuevo icono del programa: un hexágono al estilo de la marca FerroAcciaio.",
+        "pt": "Novo ícone do programa: um hexágono no estilo da marca FerroAcciaio.",
+        "ja": "新しいプログラムアイコン：FerroAcciaio のマークと同じスタイルの六角形。"
+      }
+    },
     {
       "date": "2026-12-22T15:51:35Z",
       "version": "1.0.50",
@@ -518,38 +531,30 @@
         "pt": "Novidades: silhuetas das imagens sobre o modelo (onde está grosso ou fino demais), três variantes de uma descrição à escolha, o crédito restante na Meshy e na Tripo antes de encomendar, «Limpar» (endireitar, remover a base, fechar buracos) e os trabalhos noturnos: uma fila de temas prontos de manhã.",
         "ja": "新機能：モデルに重ねた画像の輪郭（太すぎ・細すぎの箇所）、説明から3つのバリエーションを選択、注文前にMeshyとTripoの残りクレジットを表示、「クリーンアップ」（立たせる・台座除去・穴埋め）、夜間ジョブ：朝には完成する題材のキュー。"
       }
-    },
-    {
-      "date": "2026-11-27T13:30:45Z",
-      "version": "1.0.10",
-      "notes": {
-        "en": "New: ready descriptions of the subjects that sell, and the three views of the sheet cleaned before the 3D (ground, shadows, specks, same height).",
-        "it": "Novità: descrizioni pronte dei soggetti che si vendono, e le tre viste della scheda pulite prima del 3D (fondo, ombre, puntini, stessa altezza).",
-        "de": "Neu: fertige Beschreibungen der Motive, die sich verkaufen, und die drei Ansichten des Blatts vor dem 3D bereinigt (Hintergrund, Schatten, Punkte, gleiche Höhe).",
-        "fr": "Nouveau : descriptions prêtes des sujets qui se vendent, et les trois vues de la planche nettoyées avant la 3D (fond, ombres, points, même hauteur).",
-        "es": "Novedades: descripciones listas de los temas que se venden y las tres vistas de la hoja limpias antes del 3D (fondo, sombras, puntos, misma altura).",
-        "pt": "Novidades: descrições prontas dos temas que vendem e as três vistas da folha limpas antes do 3D (fundo, sombras, pontos, mesma altura).",
-        "ja": "新機能：売れる題材の説明文、3D の前に 3 つのビューをきれいに（背景、影、点、高さをそろえる）。"
-      }
     }
   ],
   "ui": {
-    "version": "1.0.50",
+    "version": "1.0.51",
     "files": [
       {
         "path": "AutoSculptStudio.html",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/ui/AutoSculptStudio.html",
-        "sha256": "293eb1b801ec3abe7433bbb6df2ff92e2eef5d3c9cdfc5591af4f318a8b49168"
+        "sha256": "eb399f74988a38ac482ed236acd59cb9f1bd35c1b18dab89e33c51f132a93428"
       }
     ]
   },
   "app": {
-    "version": "1.0.27",
+    "version": "1.0.28",
     "files": [
       {
         "path": "main.py",
         "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/main.py",
-        "sha256": "545d8959d226e52fe9a0aa5cf5be80361c99692522ded296c5f76b0efad8ee0e"
+        "sha256": "0de3f88d33cbc858554111f1a3479c72ffc6b35fffeec765137113a501e19352"
+      },
+      {
+        "path": "icon.png",
+        "url": "https://raw.githubusercontent.com/SculptWorksLTD/AutoSculptStudio/main/app/icon.png",
+        "sha256": "21db260f740403db7f6d65fac2114247559d1a47fc13f927b06f856d78a917a3"
       }
     ]
   },
